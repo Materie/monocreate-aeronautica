@@ -26,7 +26,9 @@ This bounded Windows entry supports the measured Prism 12.0.0 executable only.
 Before launching, ensure this instance uses an already-installed suitable Java
 21 runtime. The Pre-Load companion runs BEFORE Prism's later Java validation;
 automatic Java installation cannot bootstrap this entry. No Java, account,
-global-launcher, memory or personal JVM paths/settings are embedded in this ZIP.
+global-launcher or personal JVM paths/settings are embedded in this ZIP.
+Fresh instances use a 1024 MiB minimum / 8192 MiB maximum heap and ZGC.
+These are instance defaults; existing instances' JVM/memory choices are preserved.
 Use Prism's ordinary instance Java settings if the inherited selection is absent
 or unsuitable. Do not disable either hook to bypass a stopped launch.
 
@@ -134,7 +136,9 @@ def generate(source, tools_path, tools_hash, jdk, output, channel="stable"):
     archive(output / "updater-source.zip", source_files)
     cfg = ("[General]\nConfigVersion=1.3\nInstanceType=OneSix\n"
            "name=MonoCreate Aeronautica - staged setup\n"
-           "UseLatestMinecraftVersion=false\nOverrideCommands=true\n"
+            "UseLatestMinecraftVersion=false\nOverrideCommands=true\n"
+            "OverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=8192\n"
+            "OverrideJavaArgs=true\nJvmArgs=-XX:+UseZGC\n"
            "PreLoadCommand=" + ini_command(hook("pre-load")) + "\n"
            "PreLaunchCommand=" + ini_command(hook("pre-launch")) + "\n").encode()
     metadata = (json.dumps({"formatVersion": 1, "components": [

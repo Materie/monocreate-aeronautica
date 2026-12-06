@@ -99,3 +99,5 @@ On failed tool replacement, restore only its backed-up entry/tool preimages, kee
 diagnostics and verify old installation state. Preserve later edits separately.
 Restoring tooling/binaries cannot reverse world changes. Actual backup/update and
 runtime acceptance remain separately authorized; this is not a safety guarantee.
+
+Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.

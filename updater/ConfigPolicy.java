@@ -94,13 +94,17 @@ public final class ConfigPolicy {
     public static final class Policy {
         private final byte[] bytes;
         private final List<Rule> rules;
-        private Policy(byte[] bytes, List<Rule> rules) { this.bytes = bytes.clone(); this.rules = List.copyOf(rules); }
+        private final boolean tuning;
+        private Policy(byte[] bytes, List<Rule> rules, boolean tuning) {
+            this.bytes = bytes.clone(); this.rules = List.copyOf(rules); this.tuning = tuning;
+        }
         public String digest() { return ReleaseTarget.sha256(bytes); }
     }
     /** Strict schema 1; target producer supplies the entire cumulative rule set, not a migration chain. */
     public static Policy parse(byte[] bytes) throws IOException {
         var m = ReleaseTarget.parse(bytes, "MCA-POLICY-1");
-        require("selected-v1".equals(m.get("profile")), "Unsupported/missing policy profile");
+        require(Set.of("selected-v1", PostReleaseSettings.PROFILE).contains(m.getOrDefault("profile", "")),
+                "Unsupported/missing policy profile");
         List<Rule> rules = new ArrayList<>();
         Set<String> paths = new HashSet<>();
         for (var row : new TreeMap<>(m).entrySet()) {
@@ -133,7 +137,7 @@ public final class ConfigPolicy {
             }
             rules.add(new Rule(v[0], v[1], v[2], v[3], desired, retired, Set.copyOf(known)));
         }
-        return new Policy(bytes, rules);
+        return new Policy(bytes, rules, PostReleaseSettings.PROFILE.equals(m.get("profile")));
     }
     private static boolean reserved(String p) {
         String n = p.toLowerCase(Locale.ROOT);
@@ -142,7 +146,8 @@ public final class ConfigPolicy {
                 "config/monocreate-dungeons.properties", "config/monocreate-meteorites.properties",
                 "config/monocreate-wandering-traders.json", "config/monocreate-trade-offset.properties",
                 "config/iris.properties")
-                .stream().anyMatch(s -> s.equals(n) || s.startsWith(n + "/") || n.startsWith(s + "/"));
+                .stream().anyMatch(s -> s.equals(n) || s.startsWith(n + "/") || n.startsWith(s + "/"))
+                || n.equals(PostReleaseSettings.VEINMINER.toLowerCase(Locale.ROOT));
     }
     public static Plan preview(ReleaseTarget.CompleteTarget target, byte[] bytes, Context context,
             Snapshot snapshot) throws IOException {
@@ -152,7 +157,10 @@ public final class ConfigPolicy {
                 "Target must declare " + OPERATION);
         ReleaseTarget.Asset asset = target.assets().get(target.metadata().get("policy"));
         ReleaseTarget.verifyAsset(asset, new ByteArrayInputStream(bytes));
-        return preview(parse(bytes), context, snapshot, target.identity().descriptorHash());
+        Policy policy = parse(bytes);
+        require(!policy.tuning || target.envelope().operations(context.role()).contains(PostReleaseSettings.OPERATION),
+                "Tuning profile requires " + PostReleaseSettings.OPERATION);
+        return preview(policy, context, snapshot, target.identity().descriptorHash());
     }
     // Package-private fixture seam; production callers use verified CompleteTarget above.
     static Plan preview(Policy policy, Context context, Snapshot snapshot, String targetDigest) throws IOException {
@@ -174,10 +182,15 @@ public final class ConfigPolicy {
             if (context.fresh())
                 b.edit("config/iris.properties", "bytes", "seed", raw -> raw == null
                         ? RequiredProperties.transform(null, Map.of("enableShaders", "false")) : raw);
-            b.edit("options.txt", "options", "mixed", RequiredOptions::notes);
+            b.edit("options.txt", "options", "mixed", raw ->
+                    RequiredOptions.defaults(raw, policy.tuning && context.fresh()));
         }
-        for (var helper : RequiredProperties.Helper.values())
+        for (var helper : RequiredProperties.Helper.values()) {
+            if (policy.tuning && helper == RequiredProperties.Helper.METEORITES) continue;
             b.edit(helper.path, "properties", "mixed", raw -> RequiredProperties.helperTransform(raw, helper));
+        }
+        if (policy.tuning)
+            b.edit(PostReleaseSettings.VEINMINER, "bytes", "mixed", PostReleaseSettings::noMetrics);
         b.edit("config/fml.toml", "toml", "mixed", raw -> RequiredToml.fml(raw, "fresh-integrated"));
         if (context.role().equals(ReleaseTarget.SERVER))
             b.edit("server.properties", "server-properties", "operator-seed", raw -> {

@@ -1,68 +1,49 @@
-# MonoCreate Aeronautica 1.1
+# MonoCreate Aeronautica 1.2
 
-Original Materie/AI-assisted release notes, 2026-12-06; MIT for this document.
+Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
 Publisher/support: Materie, contact@materie.dev.
-Unofficial Minecraft pack; no Mojang/Microsoft, Prism, NeoForge or mod-author endorsement.
 
-## Downloads and identity
+CTOV and the Villages integration are unchanged. This release removes Zombie
+Awareness and MonoCreate Meteorites. New terrain uses ordinary AE2 meteorite
+placement: no protected centre or guaranteed introductory meteor. Existing
+terrain/worlds are not regenerated; obsolete helper configuration is left alone.
+CoroUtil remains required by What Are They Up To.
 
-Use **Prism-Setup.zip** for a NEW normal-Prism instance, or **Server-Setup.zip**
-for manually initiated Windows administration outside the server directory.
-Read their setup/recovery guidance before accepting installation or updates.
-Stable discovery uses the new **v1.1** release's latest `channel.mca`. Existing
-testing entries remain on testing. Old testing releases/assets are preserved,
-not overwritten or promoted.
+Adds Dio's Pressure Plates 1.0.1 and Dio's Lib 9.7.38 (compatible beta).
+Updates VeinMiner and its enchantment addon to 2.14.1 and Distant Horizons to
+3.4.0. VeinMiner metrics are disabled; unrelated settings and enchantment gates
+are preserved.
 
-The clean public delivery tag is **v1.1**. Its discovery file selects the existing
-**test-2026.12.06-rc3** target to preserve exact tested identity and pinned links.
-The updater's offers/installed identity therefore still display rc3, not 1.1.
-This release does not regenerate the accepted target or rename its binaries.
-Minecraft 1.21.1 / NeoForge 21.1.266.
+Clients add Fusion 1.3.17 and Seamless Glowing Ores 9.1.0, glow-only, matching
+retained Seamless Ores 5.1.0. Fresh clients enable the glow pack. Existing users
+can enable it in Resource Packs; their selection is not reset. BetterF3's pack
+layout is seeded only when its config is absent.
 
-- Envelope SHA-256: `02e38251fe61c19a738dd82ada83988ccb3172f961188f472cd0486717ffce05`
-- Descriptor SHA-256: `e6bb40a8053dabfa2ee29c46ccfaa1369b9ba5ab9f5fc06d6d45ba73395e8525`
-- Updater SHA-256: `232bd61e0f0b3d3db865dff7908571f6ce9d37dc12c0115140fc0940aad0a73c`
-- Matching updater source SHA-256: `3732091bbc4dc92e3af57723db6bfd33ab9737d39b8606e5578f1643dd4fb120`
+Fresh Prism imports use Java 21, ZGC and an 8192 MiB maximum / 1024 MiB minimum
+heap. Select an installed Java 21 in Prism before first launch. Existing instance
+Java arguments and memory choices are preserved, not automatically upgraded.
 
-The v1.1 SHA256SUMS covers all its other release assets, including unchanged copies
-of the accepted tools, target metadata, release bundle and matching source.
-Testing setup ZIPs remain on the old release, not in the v1.1 asset list.
-Exact component/source links, scoped notices and build instructions remain
-available in HOSTED-COMPONENTS.json, DISTRIBUTION.md and the supplied source archives.
-Local MIT applies only to identified original material, not upstream dependencies.
-Create Food matching GPL source and Tide MPL file-scoped source/notices remain paired.
-Sensor Lamp remains a separately reviewed official-download reference.
+## Existing v1.1 installations
 
-## Accepted scope
+Refresh the launch/admin entry BEFORE updating; see ENTRY-REFRESH.md and the
+Entry-Refresh.zip package. Old entries safely refuse the new tuning policy.
+Do not disable checks, replace receipts, clear pending state, or extract a fresh
+setup over an existing installation. The exact internal rc3 predecessor used by
+v1.1 is supported; other older targets must first complete their supported route.
+The normal updater retains its affected-file backups and stopped-server coherent
+backup requirements. Entry refresh is a separate manual maintenance step.
 
-- Actual normal-Prism onboarding/fresh solo on rc1, followed in the same retained
-  instance by 265-to-266 update, repaired rc3 component declarations, continued
-  solo/save and next-launch rc3 recognition. Personal options/Java/heap preserved.
-- Actual rc3 dedicated fresh setup/start/join and representative portals,
-  Sensor Lamp and trader checks; saved/stopped normally.
-- Actual stopped dedicated same-target update/played-world coherent backup/restart,
-  separate rc1-to-rc2-to-rc3 installer updates, payload failure/refusal, verified
-  affected-file manual restoration, retry and save/stop.
-- Exact exported-source rebuild correspondence and offline refusal/recovery coverage.
+## Validation boundary
 
-The stable setup wrappers change only channel selection, display/guidance and
-provenance. Executables, hooks, source, tool notices, target and gameplay bytes
-are unchanged. The new wrappers receive archive/delta and local loopback discovery
-checks, not a repeated actual Prism import/gameplay or complete world-restore trial.
+Packaging, matching-source rebuild, role graphs, settings-policy preservation,
+entry-refresh fixtures and updater discovery are checked offline. The earlier
+v1.1 client/server acceptance remains evidence for unchanged behavior, not proof
+of this release's new integrations. Owner local launch and singleplayer acceptance
+is pending at preparation time. No new dedicated-server runtime trial, exhaustive
+gameplay certification, actual full-world restore or live-world migration is claimed.
+In particular DH/rendering, pressure plates, VeinMiner gameplay and new-terrain AE2
+generation are not certified merely by a successful launch.
 
-## Support and limits
-
-Windows; measured Prism 12.0.0; installed Java 21; client tested at 8192 MiB maximum
-heap (4096 MiB failed). Dedicated gameplay used 6 GiB. Preserve operator sizing;
-16 GiB preservation fixtures were not runtime sizing tests.
-Checking defaults on, can be disabled, and updates need consent. Complete suitable
-clients can Play offline; fresh install requires official downloads.
-Servers require admin stop/consent, verified backup and manual restart.
-
-Exact fresh/same-target/rc1/rc2 starts only; see UPDATE-SUCCESSOR.md for actual versus
-offline direct-update coverage and rc1's manual entry-refresh prerequisite.
-No arbitrary historical upgrades/downgrades, automatic rollback, process exclusion,
-automatic migration/reset, exhaustive gameplay guarantee or full-world restore claim.
-Budget full backup/history, caches/expansion, workspace and preimages on each volume;
-backup capacity checks do not reserve all later working space. No automatic pruning.
-Private production-server retention/reset/transition is separate from delivery.
+Dependencies use unchanged official downloads, not bundled dependency JARs or
+textures. Existing scoped notices and matching component/tool sources remain.
+Sensor Lamp's separate review is unchanged. MIT covers original pack work only.

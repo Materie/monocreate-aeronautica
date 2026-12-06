@@ -1,24 +1,25 @@
 {
   "authorship": "Original Materie work with AI assistance, 2026-12-02 through 2026-12-06",
   "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
-  "updater_jar_sha256": "232bd61e0f0b3d3db865dff7908571f6ce9d37dc12c0115140fc0940aad0a73c",
+  "updater_jar_sha256": "90d7cde5eb3fcc5e0953b019b2634f14651921353a313e512b287e1e34fe3c62",
   "java_source_sha256": {
     "CompanionController.java": "a644424a2f257097d5bae4b9e3ea2710aa14128de0afe996c97d951803889d82",
     "CompanionWindow.java": "a89aa5fae82e7d19302680d659adc25a6d12bf496e4c4c95efd2c8fde86b688d",
-    "ConfigPolicy.java": "3487389dac95a4e40190f9a5098d99f40e4a1e1bfda6e3b1431e28ff96c23016",
+    "ConfigPolicy.java": "7ad4fbc4755d52bda3b96d6daf4f74bf1f44c15706928f160bc22da04458cf0b",
     "InstallState.java": "a8b08becb8a5c71d29782e82514d90f9bac72360d4c7b85c4e91788c7daeaa06",
-    "PackwizAdapter.java": "b24c054d633384f055278024fba8da9da435e67c54594fa59ec1169bcd10adbb",
+    "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
+    "PostReleaseSettings.java": "20d2bde4d008f78bcf298d63ce6f4ad381609e312a6bd6b6a26896205ab5bba9",
     "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
-    "PrismOnboarding.java": "60c81b2a2a897d15f6ef0c6cc69a4f2bd262d77074d84b471cd2fe29aba456ee",
+    "PrismOnboarding.java": "27b6633b0ea2b46649b82b271f2f9ed8f18b3ae55eaf29db71f684c28dd987af",
     "PrismPlatform.java": "a728b88169e897c946b72342bceb5761ba075bcbfea03475c109578dffd06bed",
     "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
     "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
-    "RequiredOptions.java": "5ef32a0453db66361a608fa19043540a49f96fee566406442e29663b18e93094",
+    "RequiredOptions.java": "a7e756f1cfbe40e3aad1394c6bd4b7f52a122a0e2feeafd42786d8784c0edcb0",
     "RequiredProperties.java": "0e48973b00cd347353de1335d6ac337f67bd3b0c3d5eadd85c03190762791a6a",
     "RequiredToml.java": "a6175a71dfe5de8f54ab742ddd6f039e5ccee33378c7a195c9e9af34cee58396",
     "ServerAdoption.java": "b680aa75fb6e5b12a3d73b4f90468c2a989e5a562e63e09ce16271d8658d0b2a",
     "ServerBackup.java": "54dad17ff64e923a7a8acd235b1c91e8bee89abcce8da2c458841add08bcba8b",
-    "ServerEntry.java": "cf6d418ede6d22399f8f16cebf0dbfa1b184db41fcdd13abd2f8517a9f86312d",
+    "ServerEntry.java": "809ea12b39d9731ae83459c71a0d87aabd1af7d96b6aa8a1d6bc8869a74ae496",
     "ServerPlatform.java": "caf956b855cf35d7ea3120c0783626fa0e353399917cd1b2086dbf229b3df4ba",
     "ToolMaintenance.java": "a5e46d90878ae6944b9550b8f57eedf4487c4d997cbae606c166ecc17034b6aa"
   },
@@ -92,6 +93,7 @@
     "PRISM-PLATFORM.md",
     "PROVENANCE.json",
     "PackwizAdapter.java",
+    "PostReleaseSettings.java",
     "PracticalUpdate.java",
     "PrismOnboarding.java",
     "PrismPlatform.java",
@@ -110,6 +112,7 @@
     "ServerPlatform.java",
     "TARGET-SCHEMA.md",
     "TOOL-MAINTENANCE.md",
+    "TUNING.md",
     "ToolMaintenance.java",
     "build.py",
     "prism_onboarding.py",
@@ -117,5 +120,7 @@
     "update-server.cmd"
   ],
   "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds",
-  "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only."
+  "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only.",
+  "tuning_authorship": "Original Materie/AI-assisted changes, 2026-12-06; MIT; measured interface identifiers only",
+  "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage"
 }

@@ -1,5 +1,5 @@
 {
-  "provenance": "Exact component identifiers/hashes; new repair routes require publication verification before testing-pointer exposure",
+  "provenance": "Unchanged hosted component routes except omitted meteorite helper; no new component publication",
   "license": "Each component's own scoped licenses/notices/matching source; no blanket grant",
   "repositories": {
     "monocreate-aeronautica-loot-enchantment-caps": {
@@ -119,48 +119,6 @@
           "sha256": "d8adbd7aedf85c92d74c5187686d2a10da03b2778d6e24661134fb3ef0a62b72",
           "bytes": 15184,
           "http_status": 200
-        }
-      }
-    },
-    "monocreate-aeronautica-meteorites": {
-      "destination": "Materie/monocreate-aeronautica-meteorites",
-      "tag": "v1.0.2",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-meteorites/archive/refs/tags/v1.0.2.zip",
-      "source_files_sha256": {
-        "BUILD-DEPENDENCIES.json": "6eabdbc3113cf14c8ae49f40fdbbb92953cf9b88e628e65436a70508a0787c79",
-        "DISTRIBUTION.md": "dc15429f20a77d85364d0fa138f90135e14d3a58d9707058530b48f6974fe050",
-        "EXPORT-PROVENANCE.json": "70b25aff171a522a2473c000491e8a9dbd7119c51744330c988910952f1d9a77",
-        "LICENSE": "763f217b09e23c53843f71546a257984754f2ca7b901974fb2d1f9b91c722fba",
-        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
-        "PACKAGING-PROVENANCE.json": "e318b32227351eaa843cc5c7fff61703d5c103230212f843eab0b8cdae5c2866",
-        "PROVENANCE.md": "7bc225c2c58bd412656b02998d23e9bcefb9f95ddff8d961ba3d00db8528e6dc",
-        "README.md": "5b26154a6cdfe3b4f117ae8639d909716ef5406df38344ae8d65b8d3562cf405",
-        "SHA256SUMS": "a8a95dc6d36f2a508acf78f1b7430e7e03a4ff3a57a933546c59f841f2372ec4",
-        "SOURCE-MANIFEST.json": "d9702b02017dd9dca654069854e98083995ca03cce52ba946e6fc1d93b08e236",
-        "build.py": "6efaa1d3e1050cf8db37f1a2714787e36009dea31d214992c02c75c8279a268b",
-        "src/main/java/local/monocreate/meteorites/MeteorConfig.java": "d99a3e65e34e04abf7d3f69aeced803d3d88a73bac368b58d6cd5ed851e40aed",
-        "src/main/java/local/monocreate/meteorites/MeteorPolicy.java": "87189763746a86d409fdeb6bf0556dc94e3fa2751c7dd90725d03748187d9464",
-        "src/main/java/local/monocreate/meteorites/ZonedMeteorites.java": "08395365109e0061bd6d841f4eab10bc122519dd894a7cfb72d861b51cacb50e",
-        "src/main/java/local/monocreate/meteorites/mixin/ChunkGeneratorMixin.java": "5aaf598b317e0bf685b9fd9bb804b7ca87a8ee02e29f65fbeafcc6b1df298814",
-        "src/main/java/local/monocreate/meteorites/mixin/MeteoritePiecesAccess.java": "828ce3cdd9af64ff501811a813cf282477c08a2d0ab08c19bfdc60b30115bd79",
-        "src/main/java/local/monocreate/meteorites/mixin/StructureManagerAccess.java": "659348baae16ecb0ecb1bc2b3689a5a9437dc1f7ab5d02629cb252318a7f605d",
-        "src/main/java/local/monocreate/meteorites/mixin/StructureSetMixin.java": "350e14ae60229c30f99b07bde3a08004fe8a70f3e4551f9676c78cb378085756",
-        "src/main/resources/META-INF/MANIFEST.MF": "172b7aa6ab69ed805e5a9b5bbdbc6e770091086734509d44117852fc10592f6b",
-        "src/main/resources/META-INF/neoforge.mods.toml": "4e45c8f0163740a7b093e87a5af8ed8cb603b0cd3d1ba280a30d8fe63bf35608",
-        "src/main/resources/monocreate-meteorites.mixins.json": "65efb083e7767103564768651c68b7b5625db65f1ca15127a6dad6a5fc7f3136",
-        "test_portable.py": "2f964b362ce0fdef17aad8c850003a5f5b089f14bbf3f160317ca19b5a32141d",
-        "tests/MeteorPolicyTest.java": "24217a759d71734f1a59dd2a21a28ca188972b25eb281be16a251d01ec5617d1"
-      },
-      "assets": {
-        "monocreate-aeronautica-meteorites-1.0.2-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.2/monocreate-aeronautica-meteorites-1.0.2-source.zip",
-          "sha256": "2d157a9aa0ce0f86bfbe8ad47f783cd647f869e83fb08593b0a7086f0dab7786",
-          "bytes": 27082
-        },
-        "monocreate-aeronautica-meteorites-1.0.2.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.2/monocreate-aeronautica-meteorites-1.0.2.jar",
-          "sha256": "1a4f5dfdb1403a9f98ae850ebef275fcfe1c3daaa2a11cc0c15d3bf0af9fe202",
-          "bytes": 16714
         }
       }
     },

@@ -138,3 +138,5 @@ backup/recovery checks and a post-metadata continuation guard. See
 `PRISM-PLATFORM.md` for supported pins, exact executable/phase checks and required
 Pre-Load plus Pre-Launch entry wiring. It does not replace Prism, download loader
 libraries or silently enable the legacy check hook as a companion.
+
+Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.

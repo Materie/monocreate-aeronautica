@@ -1,0 +1,10 @@
+{
+  "previous": {
+    "updater.jar": "232bd61e0f0b3d3db865dff7908571f6ce9d37dc12c0115140fc0940aad0a73c",
+    "updater-source.zip": "3732091bbc4dc92e3af57723db6bfd33ab9737d39b8606e5578f1643dd4fb120"
+  },
+  "replacement": {
+    "updater.jar": "90d7cde5eb3fcc5e0953b019b2634f14651921353a313e512b287e1e34fe3c62",
+    "updater-source.zip": "08d8fd443611e6b539e0c12902ff1206998d9932cf7531aa4738bc0939232c8a"
+  }
+}

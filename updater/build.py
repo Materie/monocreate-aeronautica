@@ -9,7 +9,8 @@ import zipfile
 SOURCES = ("PracticalUpdate.java", "ServerAdoption.java", "RequiredToml.java", "RequiredProperties.java",
            "ReleaseTarget.java", "ConfigPolicy.java", "RequiredOptions.java", "InstallState.java", "PackwizAdapter.java",
               "ToolMaintenance.java", "CompanionController.java", "CompanionWindow.java", "PrismPlatform.java",
-                 "ReleaseTransport.java", "PrismOnboarding.java", "ServerBackup.java", "ServerPlatform.java", "ServerEntry.java")
+                  "ReleaseTransport.java", "PrismOnboarding.java", "ServerBackup.java", "ServerPlatform.java", "ServerEntry.java",
+                  "PostReleaseSettings.java")
 MANIFEST = b"Manifest-Version: 1.0\r\nMain-Class: dev.materie.monocreate.setup.PrismOnboarding\r\n\r\n"
 
 

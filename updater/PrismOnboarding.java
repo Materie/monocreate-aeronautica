@@ -20,7 +20,8 @@ public final class PrismOnboarding {
     }
     static ReleaseTarget.Capabilities capabilities() {
         return new ReleaseTarget.Capabilities(1, Runtime.version().feature(), Set.of(1), Set.of(1),
-                Set.of("payloads", ConfigPolicy.OPERATION, "curseforge-metadata-v1", PrismPlatform.OPERATION),
+                 Set.of("payloads", ConfigPolicy.OPERATION, PostReleaseSettings.OPERATION,
+                        "curseforge-metadata-v1", PrismPlatform.OPERATION),
                 Set.of(1), Set.of("0.0.3"), Set.of("0.5.14"), Set.of("packwiz-1"));
     }
     private static void require(boolean yes, String why) throws IOException {

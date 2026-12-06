@@ -12,6 +12,7 @@ import java.util.*;
 final class RequiredOptions {
     static final String NOTES = "file/monocreate-aeronautica-tide-notes.zip";
     static final String OLD_NOTES = "file/monocreate_tide_notes";
+    static final String GLOW = "file/SeamlessGlowingOres-Glow.zip";
     private record Span(int start, int end) {}
     private final String text, eol;
     private final Map<String, String> rawValues = new TreeMap<>();
@@ -48,12 +49,16 @@ final class RequiredOptions {
         return Collections.unmodifiableMap(result);
     }
     static byte[] notes(byte[] raw) throws IOException {
+        return defaults(raw, false);
+    }
+    static byte[] defaults(byte[] raw, boolean freshGlow) throws IOException {
         var doc = new RequiredOptions(raw == null ? new byte[0] : raw);
         Map<String, List<String>> wanted = new TreeMap<>();
         List<String> packs = new ArrayList<>(doc.rawValues.containsKey("resourcePacks")
                 ? array(doc.rawValues.get("resourcePacks")) : List.of());
         packs.remove(OLD_NOTES);
         if (!packs.contains(NOTES)) packs.add(NOTES);
+        if (freshGlow && !packs.contains(GLOW)) packs.add(GLOW);
         wanted.put("resourcePacks", List.copyOf(packs));
         if (doc.rawValues.containsKey("incompatibleResourcePacks")) {
             List<String> incompatible = new ArrayList<>(array(doc.rawValues.get("incompatibleResourcePacks")));

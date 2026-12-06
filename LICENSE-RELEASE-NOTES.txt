@@ -28,3 +28,5 @@ Additional original scopes: TESTING-CANDIDATE.md and HOSTED-COMPONENTS.json.
 UPDATE-SUCCESSOR.md: original Materie/AI-assisted guidance, 2026-12-06, scoped MIT.
 
 rc3 loader declaration repair guidance: original Materie/AI-assisted work, 2026-12-06; scoped MIT. Existing component licenses remain unchanged.
+
+1.2 delivery prose and Refresh-Entry.ps1: original Materie/AI-assisted work, 2026-12-06; MIT. Upstream scopes unchanged.

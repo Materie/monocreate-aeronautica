@@ -121,3 +121,5 @@ No automatic rollback or generic full-world restore is claimed.
 
 Actual GUI import, every-launch behavior, online delivery and gameplay/solo
 remain hosted/client acceptance; fixtures/archive inspection do not establish them.
+
+Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.

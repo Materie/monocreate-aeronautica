@@ -146,3 +146,5 @@ a specifically supported pending recovery state, otherwise require manual restor
 Multi-file writes are not atomic; this library supplies neither journal nor rollback.
 Runtime resource activation/priority, synced settings, WorldOptions, function
 permission and effective joined/gameplay values need later actual acceptance.
+
+Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.

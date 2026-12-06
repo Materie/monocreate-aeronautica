@@ -1,48 +1,95 @@
-# Dedicated-server setup and updates
+# MonoCreate Aeronautica 1.2
 
 Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
+Publisher/support: Materie, contact@materie.dev.
 
-Use Windows and suitable installed Java 21+. Extract v1.1's **Server-Setup.zip** OUTSIDE
-the server directory. Keep its matched `update-server.cmd` and `updater.jar`
-together; JAVA_HOME is used before PATH. Run `update-server.cmd --help` for syntax.
-Use stable discovery (the default), not `--channel testing`, for normal delivery.
-The v1.1 delivery channel selects the unchanged rc3 internal target; admin previews
-and installed status therefore identify rc3, not 1.1.
-Read SERVER-ENTRY.md and the included source's SERVER-BACKUP.md.
+CTOV and the Villages integration are unchanged. This release removes Zombie
+Awareness and MonoCreate Meteorites. New terrain uses ordinary AE2 meteorite
+placement: no protected centre or guaranteed introductory meteor. Existing
+terrain/worlds are not regenerated; obsolete helper configuration is left alone.
+CoroUtil remains required by What Are They Up To.
 
-Fresh setup requires an existing empty target and explicit JVM/memory arguments.
-There is no automatic memory default, EULA acceptance or server start.
-Dedicated gameplay was tested at 6 GiB; 16 GiB preservation was a synthetic
-settings fixture, not a runtime sizing recommendation.
-Unknown existing servers/worlds are not automatically adopted or reset.
+Adds Dio's Pressure Plates 1.0.1 and Dio's Lib 9.7.38 (compatible beta).
+Updates VeinMiner and its enchantment addon to 2.14.1 and Distant Horizons to
+3.4.0. VeinMiner metrics are disabled; unrelated settings and enchantment gates
+are preserved.
 
-For every managed update, including same-target updates:
-- Stop the server and all writers, and keep them stopped. Confirmation is not
-  automatic process/service exclusion.
-- Select private workspace and backup paths outside the server/public exports.
-  Confirm the world, additional dimension/world roots and external launch/tool inputs.
-- Budget space on **every involved volume** for the full coherent backup, retained
-  `.mca` history, downloads and expansion, installer workspace and affected/loader
-  preimages. Backup capacity checks do not reserve space for later installation.
-  No automatic pruning or universal disk-full prevention is provided.
-- Review the frozen identity, operations, settings and backup roots. PATHS, STOPPED
-  and INSTALL/UPDATE are separate session-only confirmations; blank/wrong input cancels.
-- A complete coherent stopped-server backup must precede update mutation. Keep
-  world, matching installation, private settings/operator state and confirmed
-  external roots together as one recovery set.
+Clients add Fusion 1.3.17 and Seamless Glowing Ores 9.1.0, glow-only, matching
+retained Seamless Ores 5.1.0. Fresh clients enable the glow pack. Existing users
+can enable it in Resource Packs; their selection is not reset. BetterF3's pack
+layout is seeded only when its config is absent.
 
-Configured worlds currently require a supported relative path inside the server.
-Unsupported wrappers/external configured worlds/unknown states refuse. Mod-specific
-external data must be identified by the administrator; it cannot all be auto-discovered.
-Pinned official installers and stock packwiz perform installation.
-Existing accepted JVM, EULA and launch choices are preserved.
+Fresh Prism imports use Java 21, ZGC and an 8192 MiB maximum / 1024 MiB minimum
+heap. Select an installed Java 21 in Prism before first launch. Existing instance
+Java arguments and memory choices are preserved, not automatically upgraded.
 
-The server remains stopped on success and failure. After verified success, check
-identity, effective settings/resources, launch choices and EULA before manually
-starting. On failure preserve diagnostics/backups and follow RECOVERY-SUPPORT.md.
-`--status "<server>"` is offline/read-only; `--recover "<server>"` acknowledges
-verified state but does not restore files.
+## Existing v1.1 installations
 
-Disposable dedicated startup/join/gameplay and stopped-update/backup/manual
-recovery/restart passed within RELEASE-NOTES.md's scope. No production/private-world
-migration, reset, remote access or full-world restore is implied by delivery.
+Refresh the launch/admin entry BEFORE updating; see ENTRY-REFRESH.md and the
+Entry-Refresh.zip package. Old entries safely refuse the new tuning policy.
+Do not disable checks, replace receipts, clear pending state, or extract a fresh
+setup over an existing installation. The exact internal rc3 predecessor used by
+v1.1 is supported; other older targets must first complete their supported route.
+The normal updater retains its affected-file backups and stopped-server coherent
+backup requirements. Entry refresh is a separate manual maintenance step.
+
+## Validation boundary
+
+Packaging, matching-source rebuild, role graphs, settings-policy preservation,
+entry-refresh fixtures and updater discovery are checked offline. The earlier
+v1.1 client/server acceptance remains evidence for unchanged behavior, not proof
+of this release's new integrations. Owner local launch and singleplayer acceptance
+is pending at preparation time. No new dedicated-server runtime trial, exhaustive
+gameplay certification, actual full-world restore or live-world migration is claimed.
+In particular DH/rendering, pressure plates, VeinMiner gameplay and new-terrain AE2
+generation are not certified merely by a successful launch.
+
+Dependencies use unchanged official downloads, not bundled dependency JARs or
+textures. Existing scoped notices and matching component/tool sources remain.
+Sensor Lamp's separate review is unchanged. MIT covers original pack work only.
+
+# Refresh a v1.1 updater entry
+
+Original Materie/AI-assisted guidance and script, 2026-12-06; MIT.
+
+Download Entry-Refresh.zip from the same 1.2 release and verify it against that
+release's SHA256SUMS. Extract it into a separate folder, NOT over an instance.
+Stop Minecraft/server AND this installation's companion and maintenance tools.
+Keep them stopped during refresh. This is an explicit maintenance operation,
+not automatic updater self-update and not an installation repair.
+
+In Windows PowerShell, run the extracted script using ONE of:
+
+```powershell
+.\Refresh-Entry.ps1 -Role Client -EntryDirectory "<instance>\.minecraft\.mca\entry" -Stopped
+.\Refresh-Entry.ps1 -Role Server -EntryDirectory "<separate server admin tools folder>" -Stopped
+```
+
+Use Prism's instance-folder command to locate the correct instance. Client entry
+contains companion.jar and updater-source.zip. Server entry is the external
+folder containing update-server.cmd, updater.jar and updater-source.zip, NOT the
+server's mods folder or managed .mca history.
+
+The script accepts only the exact released v1.1 updater/source pair (or the exact
+already refreshed pair), validates its bundled replacement hashes, and backs up
+both old files to a uniquely named directory inside the entry. It changes only
+those two files. Keep the reported backup. Unknown, missing, mixed or modified
+entries refuse before replacement. Do not bypass this refusal.
+
+Hooks, channels, instance.cfg, Java/memory settings, worlds, configs, receipts,
+pending markers and server launch/EULA settings stay unchanged. Fresh-only ZGC/
+8 GiB defaults therefore do not overwrite an existing instance's choices.
+
+If replacement fails, keep everything stopped. Restore BOTH original files from
+the reported backup directory to their original names before retrying or playing.
+No automatic rollback or exclusion of other processes is promised; -Stopped is
+your confirmation, not a process lock. Do not clear failed/pending update state.
+
+After successful refresh, launch the SAME Prism instance. Enable checking if
+disabled, review Update now and consent to the ordinary update. Server admins
+use the refreshed update-server.cmd with their usual target/workspace/backup
+arguments; stable is the default. The server stays stopped until manually started.
+If this entry uses the testing channel, it remains on testing: do not expect the
+stable release without a separately reviewed channel decision.
+
+See updater/SERVER-ENTRY.md and SERVER-BACKUP.md in updater-source.zip for commands and stopped-server backup requirements. No automatic start or EULA acceptance.

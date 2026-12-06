@@ -18,7 +18,8 @@ public final class PackwizAdapter implements InstallState.Adapter {
     }
     public Set<String> operations() {
         Set<String> operations = new HashSet<>(environment.operations());
-        operations.add("curseforge-metadata-v1"); return Set.copyOf(operations);
+        operations.add("curseforge-metadata-v1");
+        operations.add(PostReleaseSettings.OPERATION); return Set.copyOf(operations);
     }
     public Set<String> affected() { return environment.affected(); }
     public String binding() { return environment.binding(); }
