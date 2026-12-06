@@ -11,7 +11,7 @@ redistribution permission. Prism and NeoForge remain installed dependencies.
 entry supplies the actual Prism executable, version, hook phase and expected
 instance-local Pre-Load AND post-metadata guard commands; both installed hooks
 are checked before mutation. Only the measured Windows Prism 12.0.0 executable,
-Minecraft 1.21.1 and transitions from NeoForge 21.1.264/265 into selected 21.1.265
+Minecraft 1.21.1 and the exact NeoForge pairs 264->265, same-265, 265->266 and same-266
 are currently recognized. Reverse transitions remain unverified and are refused.
 Other platforms/builds/loaders, arbitrary major upgrades, custom component patches,
 disabled components, automatic Minecraft-version updates and late/manual hook
@@ -72,3 +72,10 @@ does not invalidate an otherwise correct installed Minecraft/NeoForge pin.
 
 Actual client trials must use NEW named test instances in EXISTING normal Prism,
 never another isolated launcher profile or account import/setup.
+
+
+## Bounded 266 extension (2026-12-06)
+
+Original Materie/AI-assisted work, MIT. Supported exact pairs: 264->265, same-265, 265->266, same-266; no reverse/skipped transition.
+Both roles support fresh target setup. Runtime acceptance remains separate.
+Existing old entries need the explicit reviewed manual entry/tool refresh before previewing a new platform pair; B does not replace stable entry.

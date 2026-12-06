@@ -13,3 +13,5 @@ Server-Setup-Testing.zip is the separate manually initiated admin entry.
 Read INSTALL.md, SERVER.md, RECOVERY-SUPPORT.md and DISTRIBUTION.md first.
 Component sources are recorded in HOSTED-COMPONENTS.json with exact commits/hashes.
 No worlds, accounts, private planning, dependency dumps or runtime captures ship.
+
+Current successor details and the existing-entry maintenance prerequisite: UPDATE-SUCCESSOR.md.

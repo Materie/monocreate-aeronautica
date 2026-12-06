@@ -24,3 +24,5 @@ Scope: root README.md, INSTALL.md, SERVER.md, RECOVERY-SUPPORT.md and DISTRIBUTI
 No component or upstream material is relicensed. See updater/LICENSE and tool-notices/.
 
 Additional original scopes: TESTING-CANDIDATE.md and HOSTED-COMPONENTS.json.
+
+UPDATE-SUCCESSOR.md: original Materie/AI-assisted guidance, 2026-12-06, scoped MIT.

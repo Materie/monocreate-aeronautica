@@ -1,7 +1,7 @@
 {
   "authorship": "Original Materie work with AI assistance, 2026-12-02 through 2026-12-06",
   "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
-  "updater_jar_sha256": "df60d86343cf5dfa2c6af8f127c169a85f3bdf1cbad2338955ddaa676c8dfd04",
+  "updater_jar_sha256": "232bd61e0f0b3d3db865dff7908571f6ce9d37dc12c0115140fc0940aad0a73c",
   "java_source_sha256": {
     "CompanionController.java": "a644424a2f257097d5bae4b9e3ea2710aa14128de0afe996c97d951803889d82",
     "CompanionWindow.java": "a89aa5fae82e7d19302680d659adc25a6d12bf496e4c4c95efd2c8fde86b688d",
@@ -10,7 +10,7 @@
     "PackwizAdapter.java": "b24c054d633384f055278024fba8da9da435e67c54594fa59ec1169bcd10adbb",
     "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
     "PrismOnboarding.java": "60c81b2a2a897d15f6ef0c6cc69a4f2bd262d77074d84b471cd2fe29aba456ee",
-    "PrismPlatform.java": "859668b8d0fdc3cc40bf61681bffc80cab4f9fb479c3def08dfe6a7f4d47887f",
+    "PrismPlatform.java": "a728b88169e897c946b72342bceb5761ba075bcbfea03475c109578dffd06bed",
     "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
     "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
     "RequiredOptions.java": "5ef32a0453db66361a608fa19043540a49f96fee566406442e29663b18e93094",
@@ -19,7 +19,7 @@
     "ServerAdoption.java": "b680aa75fb6e5b12a3d73b4f90468c2a989e5a562e63e09ce16271d8658d0b2a",
     "ServerBackup.java": "54dad17ff64e923a7a8acd235b1c91e8bee89abcce8da2c458841add08bcba8b",
     "ServerEntry.java": "cf6d418ede6d22399f8f16cebf0dbfa1b184db41fcdd13abd2f8517a9f86312d",
-    "ServerPlatform.java": "c0fc6dda6caf78f1ddd1bd8d39580ce4f6c3ebdb27f399d0ea191f90cfbabdc7",
+    "ServerPlatform.java": "caf956b855cf35d7ea3120c0783626fa0e353399917cd1b2086dbf229b3df4ba",
     "ToolMaintenance.java": "a5e46d90878ae6944b9550b8f57eedf4487c4d997cbae606c166ecc17034b6aa"
   },
   "build": "Python 3.11+; Temurin 21.0.13+9 targeting Java 21; python build.py --jdk <JDK> --output <NEW-output>",
@@ -50,9 +50,9 @@
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "PRISM-PLATFORM.md": {
-      "before": "a5ec179460adc2aad72c329ddd50ca78bc9b00e2a7780dd03a09585cf26e75a9",
-      "after": "e932c6c35f36aa6ecb731c37ad851c3d2d4d00e6f303c5e2a8aeab3c9318d3ee",
-      "scope": "Original technical documentation: replace private task-number vocabulary"
+      "before": "e932c6c35f36aa6ecb731c37ad851c3d2d4d00e6f303c5e2a8aeab3c9318d3ee",
+      "after": "9445431acdd9d7880104d864e358fee33f13dc284bf825675453880c6bd17431",
+      "scope": "Original bounded 266 support/maintenance guidance"
     },
     "README.md": {
       "before": "9f3e73f120dd1d58866d5be542f3e19f90c86ce7a0747634e512b79e127a0b2a",
@@ -60,9 +60,9 @@
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "SERVER-PLATFORM.md": {
-      "before": "c4a7c590a09e152d26025ba4e366e4a4f66dce1519450ebd3135c64c6b7689f2",
-      "after": "8c6591ca54066532998d6c5d3ac0d1c42711721dff6bb8ade80f87188fb55ea6",
-      "scope": "Original technical documentation: replace private task-number vocabulary"
+      "before": "8c6591ca54066532998d6c5d3ac0d1c42711721dff6bb8ade80f87188fb55ea6",
+      "after": "553313770c69c708d59dbc5983ca8d39001d00dea45d16b5d2d3a7e76f261cac",
+      "scope": "Original bounded 266 support/maintenance guidance"
     },
     "TARGET-SCHEMA.md": {
       "before": "a58ca44fd95d0481933385eb230ba147d1be6bb9d030713ebfee9b8251e9cd34",
@@ -116,5 +116,6 @@
     "selected-policy.mca",
     "update-server.cmd"
   ],
-  "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds"
+  "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds",
+  "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only."
 }

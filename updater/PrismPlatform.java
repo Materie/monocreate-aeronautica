@@ -217,8 +217,13 @@ public final class PrismPlatform {
         return new Metadata(mc,neo,version);
     }
     static void versions(String mc, String neo) throws IOException {
-        require(mc.equals("1.21.1") && Set.of("21.1.264","21.1.265").contains(neo),
-                "Unsupported platform transition; only Minecraft 1.21.1 / NeoForge 21.1.264–265 are bounded here");
+        require(mc.equals("1.21.1") && Set.of("21.1.264","21.1.265","21.1.266").contains(neo),
+                "Unsupported platform transition; only Minecraft 1.21.1 / NeoForge 21.1.264–266 are bounded here");
+    }
+    // Original local extension, 2026-12-06, MIT. Explicit pairs, not a version range.
+    static boolean supportedTransition(String old, String next) {
+        return (next.equals("21.1.265") && Set.of("21.1.264","21.1.265").contains(old))
+                || (next.equals("21.1.266") && Set.of("21.1.265","21.1.266").contains(old));
     }
     public static final class Plan {
         private final Path root, parent;
@@ -232,9 +237,10 @@ public final class PrismPlatform {
             this.identity = identity; this.minecraft = minecraft; this.neoforge = neoforge;
             require(identity.role().equals(ReleaseTarget.CLIENT), "Prism platform is client-only");
             versions(minecraft,neoforge); context(root,context); patches(parent);
-            require(neoforge.equals("21.1.265"), "Only transitions into selected NeoForge 21.1.265 are supported; reverse transition is unverified");
             before = read(parent,"mmc-pack.json"); cfg = read(parent,"instance.cfg");
             Metadata old = metadata(before); versions(old.minecraft,old.neoforge);
+            require(supportedTransition(old.neoforge,neoforge),
+                    "Supported transitions: 264->265, same-265, 265->266, same-266; reverse/skip transitions require review");
             require(old.minecraft.equals(minecraft), "Major Minecraft upgrades require an explicit scope decision");
             String s = text(before);
             after = old.neoforge.equals(neoforge) ? before.clone() : utf8(s.substring(0,old.loaderVersion.start)

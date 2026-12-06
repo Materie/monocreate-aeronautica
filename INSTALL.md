@@ -37,3 +37,5 @@ updater/MAINTENANCE.txt and RECOVERY-SUPPORT.md.
 Actual hosted installation, final ZIP import, same-instance loader/update behavior,
 continued solo play and grouped gameplay acceptance remain unverified for this
 revised delivery. Earlier bounded tests are not a full-pack acceptance claim.
+
+Use Java 21 and a tested 8192 MiB client maximum heap with sufficient system memory; 4096 MiB failed in solo testing. See UPDATE-SUCCESSOR.md for existing-entry refresh.

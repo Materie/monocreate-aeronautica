@@ -17,9 +17,10 @@ public final class ServerPlatform {
     public static final String OPERATION = "dedicated-neoforge-v1";
     public static final String RECEIPT = ".mca/server/platform.mca";
     private static final String JOURNAL = "server-platform";
-    private static final String VERSION = "21.1.265";
-    private static final String OFFICIAL = "https://maven.neoforged.net/releases/net/neoforged/neoforge/"
-            + VERSION + "/neoforge-" + VERSION + "-installer.jar";
+    private static String official(String version) {
+        return "https://maven.neoforged.net/releases/net/neoforged/neoforge/"
+                + version + "/neoforge-" + version + "-installer.jar";
+    }
     /** java is the installer JVM only. Existing server JVM/arguments are never replaced.
      * freshJvmArguments is explicit operator input, not an updater memory default.
      * launchFile is a root-local .bat/.cmd; existing scripts need exactly one supported
@@ -145,19 +146,21 @@ public final class ServerPlatform {
         private final String javaHash, digest;
         private final boolean fresh;
         private final Runner runner;
+        private final String version;
         private Plan(Path input, ReleaseTarget.CompleteTarget target, Context c, Runner runner,
                 boolean fixture) throws Exception {
             root = input.toRealPath(); context = c; this.target = target; this.runner = runner;
+            version = target.platform().neoforge();
             check(target.identity().role().equals(ReleaseTarget.SERVER), "Dedicated platform is server-only");
-            check(target.platform().minecraft().equals("1.21.1") && target.platform().neoforge().equals(VERSION)
+            check(target.platform().minecraft().equals("1.21.1") && Set.of("21.1.265","21.1.266").contains(version)
                     && target.platform().javaMinimum() == 21 && Runtime.version().feature() >= 21,
-                    "Supported dedicated target: Minecraft 1.21.1 / NeoForge 21.1.265 / Java 21; review other transitions");
+                    "Supported dedicated target: Minecraft 1.21.1 / NeoForge 21.1.265 or 266 / Java 21; review other transitions");
             check(c != null && c.launchFile() != null && c.launchFile().matches("[A-Za-z0-9_-]+\\.(bat|cmd)"),
                     "Select one root-local Windows launch .bat/.cmd; custom/external wrappers need review");
             check(fixture || System.getProperty("os.name").startsWith("Windows"), "Dedicated adapter supports Windows only");
             installer = target.assets().get(target.metadata().get("loader"));
-            check(installer != null && installer.id().equals("loader-neoforge-" + VERSION)
-                    && (fixture || installer.locator().equals(OFFICIAL)), "Installer must be target-pinned official NeoForge input");
+            check(installer != null && installer.id().equals("loader-neoforge-" + version)
+                    && (fixture || installer.locator().equals(official(version))), "Installer must be target-pinned official NeoForge input");
             check(Files.isRegularFile(c.java()) && Files.isRegularFile(c.installer()), "Staged installer and local Java required");
             check(c.java().toRealPath().equals(Path.of(ProcessHandle.current().info().command()
                     .orElseThrow(() -> new IOException("Cannot identify current suitable Java"))).toRealPath()),
@@ -177,7 +180,7 @@ public final class ServerPlatform {
                 String java = c.java().toRealPath().toString();
                 check(java.chars().noneMatch(x -> "\"%\r\n".indexOf(x) >= 0), "Java path cannot be safely quoted in Windows script");
                 nextJvm = bytes(c.freshJvmArguments());
-                nextLaunch = bytes("@echo off\r\n\"" + java + "\" @user_jvm_args.txt @" + args(VERSION) + " %*\r\n");
+                nextLaunch = bytes("@echo off\r\n\"" + java + "\" @user_jvm_args.txt @" + args(version) + " %*\r\n");
             } else {
                 check(jvm != null, "Existing user_jvm_args.txt required; no JVM/memory reset is supported");
                 String s = new String(launch,StandardCharsets.UTF_8);
@@ -185,10 +188,10 @@ public final class ServerPlatform {
                 var matcher = java.util.regex.Pattern.compile("@libraries/net/neoforged/neoforge/(21\\.1\\.[0-9]+)/win_args\\.txt(?=[\\s\"]|$)").matcher(s);
                 check(matcher.find(), "Unsupported launch wrapper; expected explicit @libraries/.../win_args.txt token");
                 String old = matcher.group(1); int start = matcher.start(), end = matcher.end();
-                check(Set.of("21.1.264", VERSION).contains(old) && !matcher.find(),
-                        "Only dedicated 21.1.264 -> 21.1.265 and same-265 transitions are supported");
+                check(PrismPlatform.supportedTransition(old,version) && !matcher.find(),
+                        "Supported dedicated transitions: 264->265, same-265, 265->266, same-266");
                 check(baseline.containsKey(args(old)), "Selected existing loader argument file is missing; review/restore before updating");
-                nextLaunch = bytes(s.substring(0,start) + "@" + args(VERSION) + s.substring(end));
+                nextLaunch = bytes(s.substring(0,start) + "@" + args(version) + s.substring(end));
                 nextJvm = jvm;
             }
             digest = hash(PrismPlatform.wire("MCA-SERVER-PLAN-1",Map.of(
@@ -260,8 +263,8 @@ public final class ServerPlatform {
                 Path work = journal.resolve("installer-work"); Files.createDirectory(work);
                 p.runner.run(p.context.java(),p.context.installer(),work,journal.resolve("installer.log"));
                 Map<String,String> outputs = libraries(work);
-                check(outputs.containsKey(args(VERSION)) && outputs.containsKey(
-                        "libraries/net/neoforged/neoforge/" + VERSION + "/neoforge-" + VERSION + "-server.jar"),
+                check(outputs.containsKey(args(p.version)) && outputs.containsKey(
+                        "libraries/net/neoforged/neoforge/" + p.version + "/neoforge-" + p.version + "-server.jar"),
                         "Installer omitted required NeoForge launch inputs");
                 // Never deploy installer-generated run scripts, JVM defaults or EULA.
                 // Stage all preimages before touching ANY installed loader file.
@@ -292,7 +295,7 @@ public final class ServerPlatform {
                 matches(root,outputs);
                 Map<String,String> receipt = new TreeMap<>();
                 receipt.put("root",b64(root.toString())); receipt.put("descriptor",t.identity().descriptorHash());
-                receipt.put("envelope",t.identity().envelopeHash()); receipt.put("neoforge",VERSION);
+                receipt.put("envelope",t.identity().envelopeHash()); receipt.put("neoforge",p.version);
                 receipt.putAll(ReleaseTarget.parse(inventory("MCA-LIBRARIES-1",outputs),"MCA-LIBRARIES-1"));
                 PracticalUpdate.write(PracticalUpdate.path(root,RECEIPT),PrismPlatform.wire("MCA-SERVER-INSTALLED-1",receipt));
             }
@@ -307,12 +310,14 @@ public final class ServerPlatform {
     static void verifyInstalled(Path root, ReleaseTarget.Identity identity) throws IOException {
         byte[] raw = read(root,RECEIPT); if (raw == null) return; // Earlier backend consumers.
         var m = new TreeMap<>(ReleaseTarget.parse(raw,"MCA-SERVER-INSTALLED-1"));
+        String version = m.remove("neoforge");
         check(identity.role().equals(ReleaseTarget.SERVER) && b64(root.toRealPath().toString()).equals(m.remove("root"))
                 && identity.descriptorHash().equals(m.remove("descriptor"))
-                && identity.envelopeHash().equals(m.remove("envelope")) && VERSION.equals(m.remove("neoforge")),
+                && identity.envelopeHash().equals(m.remove("envelope"))
+                && Set.of("21.1.265","21.1.266").contains(version == null ? "" : version),
                 "Dedicated platform receipt identity mismatch");
         var files = parseInventory(PrismPlatform.wire("MCA-LIBRARIES-1",m),"MCA-LIBRARIES-1");
-        check(files.containsKey(args(VERSION)) && files.values().stream().noneMatch("absent"::equals),
+        check(files.containsKey(args(version)) && files.values().stream().noneMatch("absent"::equals),
                 "Incomplete dedicated platform receipt");
         check(files.keySet().stream().allMatch(p -> p.startsWith("libraries/")), "Invalid installed loader output scope");
         matches(root,files);

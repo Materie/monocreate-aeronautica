@@ -7,8 +7,8 @@ Version identifiers and the official route are compatibility facts, not a grant.
 ## Bounded API
 
 `ServerPlatform.plan(root, CompleteTarget, Context)` is read-only. Windows,
-Minecraft 1.21.1, target NeoForge 21.1.265, Java 21 minimum only. Fresh installation,
-21.1.264 → 21.1.265 and same-265 are supported implementation paths; other
+Minecraft 1.21.1, target NeoForge 21.1.265 or 21.1.266, Java 21 minimum only. Fresh installation,
+21.1.264 → 21.1.265, same-265, 21.1.265 → 21.1.266 and same-266 are supported implementation paths; other
 transitions/custom wrappers refuse before mutation. Actual installer/launch
 acceptance is separate, not established by synthetic fixtures.
 
@@ -16,7 +16,7 @@ Context supplies the already downloaded target-pinned official installer, local
 installer JVM (the current suitable Java executable), selected root-local `.bat`/`.cmd`
 launch file and explicit fresh JVM
 arguments. Installer bytes/size must match `CompleteTarget`'s loader asset, whose
-locator must be the exact official NeoForge Maven 21.1.265 installer URL.
+locator must be the exact official NeoForge Maven installer URL for that exact target.
 There is no latest-version lookup or downloader in this adapter. The production
 admin entry must stage via shared verified transport, confirm the actual launch
 script/JVM/argument files and obtain session-local consent. No inherited runtime
@@ -107,3 +107,10 @@ root, adding their usual arguments. On any failure, keep stopped and follow the
 named backup's recovery guide first. Actual installer output layout, supported
 transition, startup/join and continued-world behavior still need authorized
 runtime acceptance.
+
+
+## Bounded 266 extension (2026-12-06)
+
+Original Materie/AI-assisted work, MIT. Supported exact pairs: 264->265, same-265, 265->266, same-266; no reverse/skipped transition.
+Both roles support fresh target setup. Runtime acceptance remains separate.
+Existing old entries need the explicit reviewed manual entry/tool refresh before previewing a new platform pair; B does not replace stable entry.

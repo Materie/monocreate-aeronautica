@@ -1,51 +1,48 @@
-# Testing candidate — test-2026.12.06-rc1
+# Testing successor — test-2026.12.06-rc2
 
 Original Materie/AI-assisted release guidance, 2026-12-06; scoped MIT.
-Publisher/support: Materie, contact@materie.dev. Branding approved by publisher.
-This candidate is NOT promoted or gameplay-accepted. Hosting remains subject to
-specific approval; URLs below are proposed main destinations, not availability claims.
+Publisher/support: Materie, contact@materie.dev. NOT promoted or runtime accepted.
 
-## Discovery and identity
+This successor declares the exact published test-2026.12.06-rc1 descriptor as a supported
+predecessor. Both roles retain every mod/resource destination, payload hash, policy
+and component/source identity. Only the official NeoForge loader changes from
+21.1.265 to 21.1.266, with original bounded client/server adapter support and updated
+updater/source archives. No dependency JAR is mirrored.
 
-Main project: https://github.com/Materie/monocreate-aeronautica
-Candidate tag: test-2026.12.06-rc1; publish only as prerelease, make_latest=false.
-Testing discovery: https://github.com/Materie/monocreate-aeronautica/releases/download/testing-channel/channel.mca
-The separate testing-channel prerelease contains ONLY the reviewed discovery record.
-It pins the candidate tag and envelope SHA-256; subsequent reads stay at that tag.
-Do not use moving branch files. Never replace candidate assets in place.
-The packaged entry/channel.mca selects testing, NOT normal latest.
+## Explicit maintenance prerequisite for existing rc1 entries
 
-Future promotion must preserve this candidate tag, envelope/descriptor and payload
-bytes, after acceptance and separate approval. Stable discovery may then be added
-as channel.mca on the promoted candidate release (channel=stable, same identity).
-Marking that release accepted/latest is separate approval, not part of testing.
-The testing pointer may move only through a separately reviewed candidate approval;
-already accepted operations retain their exact target. GitHub tags/assets are not
-write-protected; stored hashes detect drift but are not a signing infrastructure.
+The older entry rejects 266 during preview; its B child does not self-update the
+stable entry. With Minecraft and this instance's companion/maintenance tools
+stopped, back up .minecraft/.mca/entry/companion.jar and updater-source.zip.
+Use the separately hash-verified updater.jar and updater-source.zip from this
+exact release to refresh those two entry files. Keep both Prism hooks, the channel,
+instance.cfg, Java/memory choices, saves and all installation receipts unchanged.
+This is the explicit manual-maintenance fallback, not a normal automated stable
+entry update or permission to clear failed/pending installation state.
+An older standalone server admin entry likewise needs the reviewed exact updater
+and source/tool refresh before it can prepare 266. Server runtime remains untested.
 
-## Clean-download acceptance (not execution permission)
+After the entry refresh, launch the SAME Prism instance, enable testing checks,
+review Update now and the exact target/platform/settings preview, confirm stopped
+processes and consent. The update must back up platform/state and pass the quiet
+post-resolution guard before continuing into the game. Reopen the same solo world.
+No old instance/world import, world migration, routine solo backup prompt or reset.
+This successor has NO payload removals/renames: those retained checks remain
+synthetic evidence, not invented production history.
 
-19: use the exact Prism-Setup-Testing.zip; new named instance in EXISTING normal
-Prism 12.0.0, existing accounts handled by Prism only, already suitable Java 21.
-Use a fresh empty per-instance cache, no private cache map or copied installed mods.
-Verify the downloaded files against SHA256SUMS before import. Confirm both hooks,
-fresh Install/consent/completion, checking choices/offline Play and solo settings/
-resources; then approved same-instance update/loader/failure tests. No existing
-instance/world/global setting changes or account-file access.
+Use already suitable Java 21 and a tested 8192 MiB maximum client heap, with enough
+available system memory. Inherited 4096 MiB failed during this pack's solo trial.
+This recommendation is bounded trial evidence, not a universal performance claim.
 
-20: use Server-Setup-Testing.zip outside a new empty approved server directory;
-select --channel testing explicitly, external private workspace/backup destination
-and explicit JVM arguments. --help is offline. EULA acceptance/start/join and actual
-stopped-server backup/update/recovery require separate runtime approval.
+New setup uses Prism-Setup-Testing.zip in existing normal Prism 12.0.0.
+Its 265 bootstrap metadata is transitioned to the accepted 266 target in Pre-Load,
+before platform resolution. No accounts/global settings/personal paths are bundled.
 
-Both roles must resolve test-2026.12.06-rc1 and the envelope/descriptor hashes in the
-approval record. Download official dependencies only through declared routes.
-Required denied/missing/restricted files block Install: preserve named error/logs,
-do not rehost, bypass hashes, substitute versions or report partial completion.
-Obtain an authorized route or rebuild/reinspect/reapprove a new candidate.
-Verify all component source/notice URLs, redirects, bytes and tools after hosting.
-No current network availability or final runtime acceptance is claimed.
-
-Only empty and same-target starts are declared by this first candidate. Synthetic
-historical jumps are not public supported predecessors. Future public update targets
-must declare the exact accepted baseline and pass affected acceptance.
+Publication needs separate exact approval. Proposed destination:
+https://github.com/Materie/monocreate-aeronautica/releases/tag/test-2026.12.06-rc2
+Publish only as a prerelease, make_latest=false; preserve rc1 assets/tag/source.
+Move ONLY the separate testing-channel discovery asset after rc2 verification.
+Normal stable/latest discovery must remain unchanged. No promotion is implied.
+Required official downloads still block installation if denied/missing/hash-mismatched.
+All existing scoped notices and matching GPL/MPL component/tool source remain.
+Sensor Lamp is separately reviewed, not newly remediated or cleared here.
