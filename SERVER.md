@@ -1,47 +1,48 @@
 # Dedicated-server setup and updates
 
-Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document only.
-No remote-server access, migration or reset is performed by this package.
+Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
 
-Use the approved matched `update-server.cmd` and `updater.jar` beside each other,
-OUTSIDE the server directory. Windows and suitable Java 21+ are required.
-The command uses JAVA_HOME first, then PATH. Run `--help` for syntax.
-Read updater/SERVER-ENTRY.md and updater/SERVER-BACKUP.md before acceptance.
+Use Windows and suitable installed Java 21+. Extract v1.1's **Server-Setup.zip** OUTSIDE
+the server directory. Keep its matched `update-server.cmd` and `updater.jar`
+together; JAVA_HOME is used before PATH. Run `update-server.cmd --help` for syntax.
+Use stable discovery (the default), not `--channel testing`, for normal delivery.
+The v1.1 delivery channel selects the unchanged rc3 internal target; admin previews
+and installed status therefore identify rc3, not 1.1.
+Read SERVER-ENTRY.md and the included source's SERVER-BACKUP.md.
 
-For fresh setup, select an existing empty directory and give explicit JVM/memory
-arguments. There is no automatic memory default. Unknown existing servers/worlds
-are not automatically adopted or reset. Existing accepted JVM/EULA/launch choices
-are preserved; the updater does not accept the EULA or start the server.
+Fresh setup requires an existing empty target and explicit JVM/memory arguments.
+There is no automatic memory default, EULA acceptance or server start.
+Dedicated gameplay was tested at 6 GiB; 16 GiB preservation was a synthetic
+settings fixture, not a runtime sizing recommendation.
+Unknown existing servers/worlds are not automatically adopted or reset.
 
-For a managed update:
+For every managed update, including same-target updates:
+- Stop the server and all writers, and keep them stopped. Confirmation is not
+  automatic process/service exclusion.
+- Select private workspace and backup paths outside the server/public exports.
+  Confirm the world, additional dimension/world roots and external launch/tool inputs.
+- Budget space on **every involved volume** for the full coherent backup, retained
+  `.mca` history, downloads and expansion, installer workspace and affected/loader
+  preimages. Backup capacity checks do not reserve space for later installation.
+  No automatic pruning or universal disk-full prevention is provided.
+- Review the frozen identity, operations, settings and backup roots. PATHS, STOPPED
+  and INSTALL/UPDATE are separate session-only confirmations; blank/wrong input cancels.
+- A complete coherent stopped-server backup must precede update mutation. Keep
+  world, matching installation, private settings/operator state and confirmed
+  external roots together as one recovery set.
 
-- Stop the server and all writers and keep them stopped. Confirmation is not a
-  service/process-exclusion system.
-- Select private workspace and backup storage outside the server and public exports.
-  Confirm the configured world, all additional dimensions/world roots and external
-  launch/tool inputs. Undeclared mod-specific external data is not discoverable by
-  a general backup promise.
-- Review exact identity, operations, file/key changes, loader/launch choices,
-  backup roots and capacity. Blank/wrong input cancels. PATHS, STOPPED and the
-  displayed INSTALL/UPDATE action are separate session-only confirmations.
-- Every accepted managed update, including same-target updates, requires a completed
-  coherent stopped-server backup before loader/payload/config mutation. It covers
-  the server and confirmed external roots. Preserve the matching installation,
-  private configuration/operator state and world as one recovery set.
+Configured worlds currently require a supported relative path inside the server.
+Unsupported wrappers/external configured worlds/unknown states refuse. Mod-specific
+external data must be identified by the administrator; it cannot all be auto-discovered.
+Pinned official installers and stock packwiz perform installation.
+Existing accepted JVM, EULA and launch choices are preserved.
 
-The current policy requires a supported relative configured world inside the server
-root. Unsupported external configured worlds/launch wrappers/unknown states refuse.
-The updater uses pinned official installers and stock packwiz, not a parallel
-payload copier. It leaves the server stopped on success AND failure.
-
-After success, verify installed identity, effective settings/resources, JVM/memory,
-EULA and launch choice before manually starting. After failure, do not start or
-blindly retry; follow RECOVERY-SUPPORT.md and the specific backup's RESTORE.txt.
+The server remains stopped on success and failure. After verified success, check
+identity, effective settings/resources, launch choices and EULA before manually
+starting. On failure preserve diagnostics/backups and follow RECOVERY-SUPPORT.md.
 `--status "<server>"` is offline/read-only; `--recover "<server>"` acknowledges
-only verified restored/unchanged/completed state, never restores files itself.
+verified state but does not restore files.
 
-Actual revised official-installer/startup/join, coherent backup and stopped-update
-acceptance remain outstanding. Private-server retention versus reset is undecided
-and is neither required nor authorized by this delivery preparation.
-
-For this candidate use --channel testing explicitly; see TESTING-CANDIDATE.md.
+Disposable dedicated startup/join/gameplay and stopped-update/backup/manual
+recovery/restart passed within RELEASE-NOTES.md's scope. No production/private-world
+migration, reset, remote access or full-world restore is implied by delivery.

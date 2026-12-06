@@ -1,34 +1,28 @@
-# Testing repair — test-2026.12.06-rc3
+# Supported update routes
 
-Original Materie/AI-assisted release guidance, 2026-12-06; scoped MIT.
-Publisher/support: Materie, contact@materie.dev. NOT promoted/runtime accepted.
+Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
 
-rc2 reached NeoForge 266 but failed discovery because seven custom JARs still
-declared exactly NeoForge 265. This candidate replaces those seven components
-with newly versioned runtime/source pairs declaring [21.1.265,21.1.266].
-All their production classes and gameplay resources are byte-identical to the
-published parents; matching exported sources rebuild the new archives exactly.
-Metadata admission is NOT proof of actual 266 gameplay compatibility.
+The public **v1.1** delivery selects immutable target **test-2026.12.06-rc3**
+and NeoForge 21.1.266. The updater's installed identity remains rc3, not 1.1.
+Seven component metadata patches broaden exact-265 requirements to
+[21.1.265,21.1.266] with unchanged parent gameplay classes/resources.
+The updater/source/policy and official dependencies are unchanged from rc2.
 
-Supported starts are fresh/same-target and exact published rc1/rc2 descriptors.
-Remain in the SAME testing instance/world. rc2 users need no further companion
-refresh. rc1 users need the explicit reviewed manual entry/source refresh to this
-release's unchanged rc2-era updater before the 265->266 platform preview.
+| Starting state | Route / evidence boundary |
+| --- | --- |
+| Fresh | Declared; actual normal-Prism rc1 import/install and rc3 dedicated fresh setup passed. Stable-channel wrapper is packaging/loopback checked, not a new full-game import trial. |
+| Exact rc1 | Direct rc1-to-rc3 declared/offline checked. Actual client/server trials used rc1-to-rc2-to-rc3; no pristine direct rc1-to-rc3 full-game claim. rc1 stable entry requires explicit reviewed companion/source refresh before 265-to-266. |
+| Exact rc2 | Direct rc2-to-rc3 declared and actually exercised on client/server. No additional entry refresh needed. |
+| Exact rc3 | Same-target supported; actual stopped dedicated same-target update/backup/restart and next-launch client recognition passed. |
+| Other versions, reverse/downgrade or undeclared skips | Not supported by this release; refuse rather than edit receipts or invent predecessors. |
+
+Both predecessor descriptors are hash-bound in the envelope, not accepted by name
+alone. rc2 was a known-failing game candidate before its component declarations
+were repaired; it is retained history, not a recommended playable release.
+
+Use the CLIENT/SERVER section of MAINTENANCE.txt for incompatible entry maintenance.
 Never disable dependency checks, edit installed JARs or rewrite installation receipts.
-Review/consent to the seven old-name removals/new-name additions and affected files.
-Keep personal settings, extras, saved worlds, Java and memory choices.
-
-Use suitable Java 21 and a tested 8192 MiB maximum client heap with enough available
-system memory. 4096 MiB failed during this pack's solo trial. Continue the retained
-solo world after update; save/quit normally and check the next-launch companion.
-Actual dedicated setup/update/backup/server/gameplay acceptance remains separate.
-
-All existing scoped licenses/notices and matching source are retained. Sensor Lamp
-is excluded from this repair. No external dependency JAR is bundled/rehosted.
-HOSTED-COMPONENTS.json records exact proposed version/source routes and hashes;
-new component assets must be published/verified BEFORE this candidate is exposed.
-
-Proposed publication: Materie/monocreate-aeronautica, tag test-2026.12.06-rc3, prerelease
-make_latest=false, plus ONLY the separate testing-channel/channel.mca pointer.
-Preserve all rc1/rc2 and older component source/tags/assets. No stable/latest
-promotion, world migration/reset or live-server access is implied.
+Review and consent to old-filename retirements and new managed files.
+Testing entries retain their testing channel; promotion does not rewrite them.
+Private-world retention/reset/transition requires a separate decision and maintenance
+window, not this release or an automatic world copy.

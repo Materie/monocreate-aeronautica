@@ -1,19 +1,28 @@
 # MonoCreate Aeronautica
 
-Original Materie/AI-assisted release notes, 2026-12-06; scoped MIT.
+Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
+Publisher/support: Materie, contact@materie.dev.
 Not an official Minecraft product; not associated with Mojang/Microsoft,
 Prism Launcher, NeoForge or the included mods' authors.
-Publisher/support: Materie, contact@materie.dev.
 
-This is a hash-pinned TESTING candidate, not an accepted/promoted pack.
-Main hosting awaits exact publication approval. See TESTING-CANDIDATE.md for
-proposed discovery, identity, download checks and remaining acceptance.
-Use Prism-Setup-Testing.zip for a NEW instance in existing normal Prism.
-Server-Setup-Testing.zip is the separate manually initiated admin entry.
+Public delivery **v1.1**: Minecraft 1.21.1 / NeoForge 21.1.266.
+The clean v1.1 GitHub release delivers the accepted immutable target
+**test-2026.12.06-rc3**; the updater still displays that internal identity.
+Delivery does not rename the target or rebuild its gameplay/updater binaries.
+
+After promotion, use the [latest release](https://github.com/Materie/monocreate-aeronautica/releases/latest):
+- **Prism-Setup.zip**: import as a NEW instance in your existing normal Prism.
+- **Server-Setup.zip**: extract outside the server directory; run the manual admin entry.
+- **RELEASE-NOTES.md**: tested scope, exact identity, update routes and limitations.
+- **SHA256SUMS**: checksums for the v1.1 release assets.
+
 Read INSTALL.md, SERVER.md, RECOVERY-SUPPORT.md and DISTRIBUTION.md first.
-Component sources are recorded in HOSTED-COMPONENTS.json with exact commits/hashes.
-No worlds, accounts, private planning, dependency dumps or runtime captures ship.
+Java 21 must already be installed; the tested client maximum heap is 8192 MiB.
+The separate launch companion checks by default, asks before updating and permits
+offline Play for complete suitable installations. Servers never update/start automatically.
 
-Current successor details and the existing-entry maintenance prerequisite: UPDATE-SUCCESSOR.md.
-
-Current testing repair: rc3 corrects seven custom loader declarations; see UPDATE-SUCCESSOR.md. rc2 did not pass startup.
+The older `*-Testing.zip` assets and TESTING-CANDIDATE.md are retained history,
+not the normal stable-channel setup instructions. Testing entries remain on testing;
+promotion does not silently switch existing entries.
+Component/source routes are in HOSTED-COMPONENTS.json; updater source and scoped
+tool notices accompany the setup downloads. No worlds/accounts/private planning ship.
