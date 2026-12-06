@@ -26,3 +26,5 @@ No component or upstream material is relicensed. See updater/LICENSE and tool-no
 Additional original scopes: TESTING-CANDIDATE.md and HOSTED-COMPONENTS.json.
 
 UPDATE-SUCCESSOR.md: original Materie/AI-assisted guidance, 2026-12-06, scoped MIT.
+
+rc3 loader declaration repair guidance: original Materie/AI-assisted work, 2026-12-06; scoped MIT. Existing component licenses remain unchanged.

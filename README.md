@@ -15,3 +15,5 @@ Component sources are recorded in HOSTED-COMPONENTS.json with exact commits/hash
 No worlds, accounts, private planning, dependency dumps or runtime captures ship.
 
 Current successor details and the existing-entry maintenance prerequisite: UPDATE-SUCCESSOR.md.
+
+Current testing repair: rc3 corrects seven custom loader declarations; see UPDATE-SUCCESSOR.md. rc2 did not pass startup.

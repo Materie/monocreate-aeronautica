@@ -1,44 +1,104 @@
 {
-  "provenance": "Exact component identifiers/measurements; public verification recorded 2026-12-06",
+  "provenance": "Exact component identifiers/hashes; new repair routes require publication verification before testing-pointer exposure",
   "license": "Each component's own scoped licenses/notices/matching source; no blanket grant",
   "repositories": {
     "monocreate-aeronautica-loot-enchantment-caps": {
       "destination": "Materie/monocreate-aeronautica-loot-enchantment-caps",
-      "tag": "v0.1.0",
-      "commit": "0a00e3cd9bef21a99addc84c8337c5168d5a285e",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/archive/0a00e3cd9bef21a99addc84c8337c5168d5a285e.zip",
+      "tag": "v0.1.1",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/archive/refs/tags/v0.1.1.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "2089dc9206d8ad6f99335b0a635ffb368c682fba785ea885be908aa09218f1ef",
+        "DISTRIBUTION.md": "9ec93739fb66c4de41b4d3e8587e73962dacb1586c21305ae2203e7721f023d9",
+        "EXPORT-PROVENANCE.json": "0f5fe6d8e8bd428ad584a766f78393f95820efdce53f6aa1b7b4bf6ac5c63da7",
+        "LICENSE": "96a32956de3ee2d71f7bab2bee2634ff868d84084d1e347e40377aa02780e9b5",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "641d7167e030b905988206b1d30a29310e7eb2967389bd88635ba76b018778fd",
+        "PROVENANCE.md": "581b26afca13a5a8db65e42027a441517ee04c42550991e1d425c1ac4f6816f9",
+        "README.md": "cc36afcd21a42058e480521cb3c846d4d8276cfaa7a54f1d247acd5d555ceceb",
+        "RELEASE-NOTES.md": "310ac0e4d1bc25609fd7685611ddb6792cdf4a8bd838a5dc807c38042f630efc",
+        "RETIRED-WDA-RESOURCES.json": "92a478ae4db53ace862d46898a2c68268c08882aa95433a3c91732052599e8a5",
+        "SHA256SUMS": "653e04fe810b4b3d027777346acb3dda57f9f34f0425bb1d7f8fadcbafd5ecf7",
+        "SOURCE-MANIFEST.json": "51e274675335e983a7168a9b470591a1f818abaa25c667dc3c9752988de529ca",
+        "build.py": "a9cc31cfaaff5d01c644b265fde5029c09264de0367184d3e711cbc0af971e25",
+        "src/main/java/local/monocreate/acquisition/AcquisitionCaps.java": "dcc50c153d66b054e97aaac6f6872aae17f7ffebd85f7a50911e20ae6812f872",
+        "src/main/java/local/monocreate/acquisition/OriginalPrefills.java": "e8ff41a9c5cfb4bb1e32aec22a6dd11fac11c01570052b62d3fdf6e06162ce31",
+        "src/main/java/local/monocreate/acquisition/SpawnEquipment.java": "84be9748fb89d3510426a52ba32fdd6e285cb1fe23712c403662384a8a677ba9",
+        "src/main/java/local/monocreate/acquisition/mixin/LivingLootMixin.java": "41408b4181c216a903b2fb206a504d3389251d6f4663619cc2ac72d0a29737a8",
+        "src/main/java/local/monocreate/acquisition/mixin/LootFillMixin.java": "f9f2859dec64f4c525280afec7fc47a21b280a7660ea31b84cf1451a6d21e7f9",
+        "src/main/java/local/monocreate/acquisition/mixin/MerchantOutputMixin.java": "6ff540956539577cda7b71f7ac4380d5a8f6599fb604c274252de1097dfcda2c",
+        "src/main/java/local/monocreate/acquisition/mixin/OriginalPrefillMixin.java": "24448ddb28c8b7545a28802c0d73193138731479746d10a7a9299c6503d4b910",
+        "src/main/java/local/monocreate/acquisition/mixin/ResourceTemplateMixin.java": "664273083cbb5fb2661ba771c80fa56c9b82284b39ad20f9a0249ac09e0c984d",
+        "src/main/resources/META-INF/MANIFEST.MF": "51b6d211a461039ad64b8b09eabb809673e8affd06b605f5efefa6b5ebe2f742",
+        "src/main/resources/META-INF/neoforge.mods.toml": "e93a5f726b56d160bee9aa33e75a6b7bc1cf2b922f4138658c515bf46829958b",
+        "src/main/resources/monocreate-acquisition-caps.mixins.json": "fa6692d325e29161589d40e5e7bfea3fa4d6ac9a73feeea9ecf3f9d4c7ac7b3d",
+        "test_boundaries.py": "6750d28bf91792cba0e4a668a818ce5d1f5259a78ededaaadb92fc8ec672b1d7",
+        "tests/CapModelTest.java": "7c1396bfb9a8a7a61bcd2f873e39688268aa675f4a236f37e499f550c751787d",
+        "tests/stubs/net/minecraft/core/component/DataComponentType.java": "a1c2db520a7f3ed71cfc9c23cdd6e0cc4286268844b4a0f2e9ebae1341aea661",
+        "tests/stubs/net/minecraft/core/component/DataComponents.java": "7564b41849c18c7a3c229fbf463aaf3d0210ae4d6c5e5e86e7c9fc929a76e5d6",
+        "tests/stubs/net/minecraft/world/item/ItemStack.java": "c3ad0a4ebf260b5a7181af7752c45f9746ca1b6334c002caf74020ff578dc740",
+        "tests/stubs/net/minecraft/world/item/enchantment/ItemEnchantments.java": "36735c3c4cf88c1f6aab143db86327cfd839e389812e6d269df6698183a430c8",
+        "verify_hooks.py": "f75f161ca545bc527e65b57916d10babbb3169ef8b261bb9e97e5b2fa5b030da"
+      },
       "assets": {
-        "monocreate-aeronautica-loot-enchantment-caps-0.1.0-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.0/monocreate-aeronautica-loot-enchantment-caps-0.1.0-source.zip",
-          "sha256": "0807c676ef3f370f84e180d78d4e392a265e4be59be89e7b18a9b4bbbc4eb4f3",
-          "bytes": 33327,
-          "http_status": 200
+        "monocreate-aeronautica-loot-enchantment-caps-0.1.1-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.1/monocreate-aeronautica-loot-enchantment-caps-0.1.1-source.zip",
+          "sha256": "ed455bba141413d684052399d53ddf35628e0fdbda79233ffba72aebbcf92184",
+          "bytes": 33898
         },
-        "monocreate-aeronautica-loot-enchantment-caps-0.1.0.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.0/monocreate-aeronautica-loot-enchantment-caps-0.1.0.jar",
-          "sha256": "25f51772a7d4fe1e07ea4f930cef1fc6e72e55db39b1c54c3f3edc9c12133690",
-          "bytes": 14870,
-          "http_status": 200
+        "monocreate-aeronautica-loot-enchantment-caps-0.1.1.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.1/monocreate-aeronautica-loot-enchantment-caps-0.1.1.jar",
+          "sha256": "6808a3b8fe9c3d1c1df7fa3b2243554ab9ca550b2a0192ea69c6a8863c8e87a8",
+          "bytes": 15197
         }
       }
     },
     "monocreate-aeronautica-dungeons": {
       "destination": "Materie/monocreate-aeronautica-dungeons",
-      "tag": "v1.0.1",
-      "commit": "43e47958c34e8438e4bc2f0d78cb8b4708d397f7",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-dungeons/archive/43e47958c34e8438e4bc2f0d78cb8b4708d397f7.zip",
+      "tag": "v1.0.2",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-dungeons/archive/refs/tags/v1.0.2.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "2089dc9206d8ad6f99335b0a635ffb368c682fba785ea885be908aa09218f1ef",
+        "DISTRIBUTION.md": "001e44732e0fd47a87379dea583be0a7e9282f8d3b33b5cdf3694416ce7145e2",
+        "EXPORT-PROVENANCE.json": "f5ae2a9cbbb6d57e827ca4916ce8ab49c4fd0c793bd9ec48747c95d59935e227",
+        "LICENSE": "763f217b09e23c53843f71546a257984754f2ca7b901974fb2d1f9b91c722fba",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "2f5fa2fdd1c2ebb8dd4d22c6d35590278e7f995afcc20c6bff2a2e7acf4d1b85",
+        "PROVENANCE.md": "83a777e7b27edc99f67f1a312a8fe7ef2e629e21c01d14183e0e6aa8651236bf",
+        "README.md": "6eae73be5bd9a5dad64cce46f76df426596f34e3f5d03b417dd037d40c9c2062",
+        "SHA256SUMS": "3c7b53a8d400f56b2eaf9a1910afe736fab11a7fdd7e9eaf3f89609d009acf8f",
+        "SOURCE-MANIFEST.json": "d79a032cbb9990fc755206248724e11141952d3f9affbca13a2dfba0a27efb1f",
+        "build.py": "6efaa1d3e1050cf8db37f1a2714787e36009dea31d214992c02c75c8279a268b",
+        "src/main/java/local/monocreate/dungeons/DungeonCatalogue.java": "7d1ef94a9d02d05caa69f3419914e9d2084a03a71da8afb62b50b3cd5406b3bc",
+        "src/main/java/local/monocreate/dungeons/DungeonConfig.java": "df41c7d60d134ed105b9e53c7459b595110e2c66556ee6c4789a840629978fea",
+        "src/main/java/local/monocreate/dungeons/DungeonPolicy.java": "473ad7ea739ef8fa1b42444e501162ea552db4c0af35c06051bd721c0902901e",
+        "src/main/java/local/monocreate/dungeons/ShiftedPlacement.java": "d32cd8533afcff788894b839d5b224a383ed727fed3e86ef256546084f038c33",
+        "src/main/java/local/monocreate/dungeons/ZonedDungeons.java": "e8c52542921600f9271521229fab09a7f8f3e32ec738435760f68ee814263936",
+        "src/main/java/local/monocreate/dungeons/mixin/ChunkGeneratorMixin.java": "229443df35a4d3380b673a3d426e4fdf3c42dee9b159eb4d5111e34f892fbe1d",
+        "src/main/java/local/monocreate/dungeons/mixin/PlacementAccess.java": "188e5d6e9b86ed9806aad4d130164da3125e0274242a4905ff2d37cc37bc66b3",
+        "src/main/java/local/monocreate/dungeons/mixin/StructureManagerAccess.java": "a174683c962559a39f96fc3290b60d02dbde94a91d91631e4e6d87c32668e4d5",
+        "src/main/java/local/monocreate/dungeons/mixin/StructureSetMixin.java": "67b7d1b4017ae63078a042352f2008c12ce13836373c91c3d8cc30520ddc0bf7",
+        "src/main/resources/META-INF/MANIFEST.MF": "172b7aa6ab69ed805e5a9b5bbdbc6e770091086734509d44117852fc10592f6b",
+        "src/main/resources/META-INF/neoforge.mods.toml": "d6f6f4e33fed928e15c76c874e93f5b5e4e866045c91035f1257fb9d14370f6c",
+        "src/main/resources/data/monocreate_dungeons/worldgen/structure_set/air.json": "90dbf778cfbdff51778d90aae887ac84d8bfdc8588add15617d1ed5a205b4716",
+        "src/main/resources/data/monocreate_dungeons/worldgen/structure_set/huge.json": "fc2355f85b2b5d2c52068d8aaebe17984487ad68e2a21436655de68dd652acb5",
+        "src/main/resources/data/monocreate_dungeons/worldgen/structure_set/medium.json": "68ce97969def995450b51419a29bc59831290b14484ebd340dafdfc791ecd487",
+        "src/main/resources/data/monocreate_dungeons/worldgen/structure_set/small.json": "d09f5ab1f30764d90cdc277063d36092f6f0aae95d968e8ca1da4a24695ba012",
+        "src/main/resources/dungeon-tiers.tsv": "75944b0d34c7836780c0e11af6b3e31196ea6b4091434a65766f77611fc48abe",
+        "src/main/resources/monocreate-dungeons.mixins.json": "09a6c0dec8222f33183446ddad32a4dc403c608562036995e06deffc6de471a0",
+        "test_portable.py": "2f964b362ce0fdef17aad8c850003a5f5b089f14bbf3f160317ca19b5a32141d",
+        "tests/DungeonPolicyTest.java": "145f6fd21406bbb1f83dc457a84dae99a1ef52154297353f9eaa7edc61340f73",
+        "tests/NativePlacementTest.java": "7b8f18f9ea221acced329ce32728b915a84f3c3917c365314c733681815185b7"
+      },
       "assets": {
-        "monocreate-aeronautica-dungeons-1.0.1-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.1/monocreate-aeronautica-dungeons-1.0.1-source.zip",
-          "sha256": "824f410837cd980c3ac34966fdfc2795f90014ee16bdb73d5af2b38eb814076a",
-          "bytes": 36756,
-          "http_status": 200
+        "monocreate-aeronautica-dungeons-1.0.2-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.2/monocreate-aeronautica-dungeons-1.0.2-source.zip",
+          "sha256": "c76bb681718ed033f9be7fdb2381d72976095bcd44b67fff54802ffa39fe1ff6",
+          "bytes": 37330
         },
-        "monocreate-aeronautica-dungeons-1.0.1.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.1/monocreate-aeronautica-dungeons-1.0.1.jar",
-          "sha256": "7782cb5fcc6a37a8cbc62e714c55752793b59cdbe772d6fc900938df42ccd29b",
-          "bytes": 30101,
-          "http_status": 200
+        "monocreate-aeronautica-dungeons-1.0.2.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.2/monocreate-aeronautica-dungeons-1.0.2.jar",
+          "sha256": "8cfb12a89667ebc230527fe375781fcfdef25d384696fd1cc3596200fdc37448",
+          "bytes": 30421
         }
       }
     },
@@ -64,81 +124,278 @@
     },
     "monocreate-aeronautica-meteorites": {
       "destination": "Materie/monocreate-aeronautica-meteorites",
-      "tag": "v1.0.1",
-      "commit": "abfa6b6ff0a8403c4f520d81556bd10e0bf0f82a",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-meteorites/archive/abfa6b6ff0a8403c4f520d81556bd10e0bf0f82a.zip",
+      "tag": "v1.0.2",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-meteorites/archive/refs/tags/v1.0.2.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "6eabdbc3113cf14c8ae49f40fdbbb92953cf9b88e628e65436a70508a0787c79",
+        "DISTRIBUTION.md": "dc15429f20a77d85364d0fa138f90135e14d3a58d9707058530b48f6974fe050",
+        "EXPORT-PROVENANCE.json": "70b25aff171a522a2473c000491e8a9dbd7119c51744330c988910952f1d9a77",
+        "LICENSE": "763f217b09e23c53843f71546a257984754f2ca7b901974fb2d1f9b91c722fba",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "e318b32227351eaa843cc5c7fff61703d5c103230212f843eab0b8cdae5c2866",
+        "PROVENANCE.md": "7bc225c2c58bd412656b02998d23e9bcefb9f95ddff8d961ba3d00db8528e6dc",
+        "README.md": "5b26154a6cdfe3b4f117ae8639d909716ef5406df38344ae8d65b8d3562cf405",
+        "SHA256SUMS": "a8a95dc6d36f2a508acf78f1b7430e7e03a4ff3a57a933546c59f841f2372ec4",
+        "SOURCE-MANIFEST.json": "d9702b02017dd9dca654069854e98083995ca03cce52ba946e6fc1d93b08e236",
+        "build.py": "6efaa1d3e1050cf8db37f1a2714787e36009dea31d214992c02c75c8279a268b",
+        "src/main/java/local/monocreate/meteorites/MeteorConfig.java": "d99a3e65e34e04abf7d3f69aeced803d3d88a73bac368b58d6cd5ed851e40aed",
+        "src/main/java/local/monocreate/meteorites/MeteorPolicy.java": "87189763746a86d409fdeb6bf0556dc94e3fa2751c7dd90725d03748187d9464",
+        "src/main/java/local/monocreate/meteorites/ZonedMeteorites.java": "08395365109e0061bd6d841f4eab10bc122519dd894a7cfb72d861b51cacb50e",
+        "src/main/java/local/monocreate/meteorites/mixin/ChunkGeneratorMixin.java": "5aaf598b317e0bf685b9fd9bb804b7ca87a8ee02e29f65fbeafcc6b1df298814",
+        "src/main/java/local/monocreate/meteorites/mixin/MeteoritePiecesAccess.java": "828ce3cdd9af64ff501811a813cf282477c08a2d0ab08c19bfdc60b30115bd79",
+        "src/main/java/local/monocreate/meteorites/mixin/StructureManagerAccess.java": "659348baae16ecb0ecb1bc2b3689a5a9437dc1f7ab5d02629cb252318a7f605d",
+        "src/main/java/local/monocreate/meteorites/mixin/StructureSetMixin.java": "350e14ae60229c30f99b07bde3a08004fe8a70f3e4551f9676c78cb378085756",
+        "src/main/resources/META-INF/MANIFEST.MF": "172b7aa6ab69ed805e5a9b5bbdbc6e770091086734509d44117852fc10592f6b",
+        "src/main/resources/META-INF/neoforge.mods.toml": "4e45c8f0163740a7b093e87a5af8ed8cb603b0cd3d1ba280a30d8fe63bf35608",
+        "src/main/resources/monocreate-meteorites.mixins.json": "65efb083e7767103564768651c68b7b5625db65f1ca15127a6dad6a5fc7f3136",
+        "test_portable.py": "2f964b362ce0fdef17aad8c850003a5f5b089f14bbf3f160317ca19b5a32141d",
+        "tests/MeteorPolicyTest.java": "24217a759d71734f1a59dd2a21a28ca188972b25eb281be16a251d01ec5617d1"
+      },
       "assets": {
-        "monocreate-aeronautica-meteorites-1.0.1-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.1/monocreate-aeronautica-meteorites-1.0.1-source.zip",
-          "sha256": "fb3479b6f52744a8d023d7218c763dae980f10788b1026656c5af17d7ae9a027",
-          "bytes": 26508,
-          "http_status": 200
+        "monocreate-aeronautica-meteorites-1.0.2-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.2/monocreate-aeronautica-meteorites-1.0.2-source.zip",
+          "sha256": "2d157a9aa0ce0f86bfbe8ad47f783cd647f869e83fb08593b0a7086f0dab7786",
+          "bytes": 27082
         },
-        "monocreate-aeronautica-meteorites-1.0.1.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.1/monocreate-aeronautica-meteorites-1.0.1.jar",
-          "sha256": "ac2c1fe10f7f81a42fc5374c5b37217dfe3c32acb7e9de000211b55e4626dccb",
-          "bytes": 16396,
-          "http_status": 200
+        "monocreate-aeronautica-meteorites-1.0.2.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.2/monocreate-aeronautica-meteorites-1.0.2.jar",
+          "sha256": "1a4f5dfdb1403a9f98ae850ebef275fcfe1c3daaa2a11cc0c15d3bf0af9fe202",
+          "bytes": 16714
         }
       }
     },
     "monocreate-aeronautica-pack-compat": {
       "destination": "Materie/monocreate-aeronautica-pack-compat",
-      "tag": "v1.1.0",
-      "commit": "af398edadfaff773c539bf931e6e5037df64f393",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-pack-compat/archive/af398edadfaff773c539bf931e6e5037df64f393.zip",
+      "tag": "v1.1.1",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-pack-compat/archive/refs/tags/v1.1.1.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "8ce30f52e5fde26fd39a2f4465ff601a29c11da2f000e5931510c869eb9ab0dc",
+        "DISTRIBUTION.md": "8ca01f31f39f5ffa8ed1cb0b54253b1cb11f08a80a8bb4cd6d3eff9525853f3c",
+        "EXPORT-PROVENANCE.json": "30d58c857bd8fcc409a1b2bc9015234719db8716f190ffdaf4fbb5b0a275a946",
+        "LICENSE": "72376d703ce131c690522998e6659a1981733ba56761f6227d6ffa987bff2ec5",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "d05ee9bc514fc7d203b84006378a2e018c0004dc40dd5761ae65042a8b89dd30",
+        "PLACARD-PROVENANCE.md": "f72977278a3d76684fdcd634b8b1b88c942f1b4467c257b8564a174e90d7fd42",
+        "README.md": "0262bfd371df83f66f7e3af840ae035de46e25e2536ed47398b1d5f4991bbf8d",
+        "SHA256SUMS": "0f210607021792f54a32fd8c3205e6f9518c745278d15e1907358a03012ec1e0",
+        "SOURCE-MANIFEST.json": "732d852d7e91625640a26b845f66d76d94acd5679888d353448ad44d04ff71b2",
+        "build.py": "6efaa1d3e1050cf8db37f1a2714787e36009dea31d214992c02c75c8279a268b",
+        "compatibility.json": "2998d54c5334416c529f23f6974ceb6c2d7780c820b927e8bd8688e78b81c9bb",
+        "notices/expanded-delight-0.1.4.txt": "a94948c7953e170e3bb59198145b0561f4af573ab68ab72c51e4a7da6d84e137",
+        "src/main/java/local/monocreate/compat/PackCompat.java": "8ff1d47890608be7f8f37546a91e6b6d240dbe31915114230fffc29b61945d74",
+        "src/main/resources/META-INF/MANIFEST.MF": "172b7aa6ab69ed805e5a9b5bbdbc6e770091086734509d44117852fc10592f6b",
+        "src/main/resources/META-INF/neoforge.mods.toml": "eb623a59b031470875b607883d5a47f3af20b21b4d8d49a0192923fe212c056b",
+        "src/main/resources/compat/data/createdeco/recipe/placard.json": "2bdde3b6f22a3e977dd307099b3b749f2af0500a65647ae68378542742120d6b",
+        "src/main/resources/compat/data/expandeddelight/loot_modifiers/add_loot_sniffer_digging.json": "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629",
+        "src/main/resources/compat/data/expandeddelight/loot_modifiers/add_loot_village_desert_house.json": "3624dad86594d8a0bd1538601ac85ce840c6863581f26ca354b2e6b4b112c872",
+        "src/main/resources/compat/data/expandeddelight/loot_modifiers/add_loot_village_plains_house.json": "450dc0c2562073362d7aefd30e1b94c15c3915f531b111faf25f48065f964c65",
+        "src/main/resources/compat/data/expandeddelight/loot_modifiers/add_loot_village_savanna_house.json": "d53f10a177ee817529924e6f3c90fd338c5cf696f5b7a0bd48ebb8c963f39d94",
+        "src/main/resources/compat/data/expandeddelight/loot_modifiers/add_loot_village_snowy_house.json": "41cc1ff4ce747cd016af9d413ab29464eaf383d64bbabdbdc61e11cc3737101d",
+        "src/main/resources/compat/data/expandeddelight/loot_modifiers/add_loot_village_taiga_house.json": "c9eb6d5ea8cc87975ea77c309970d43a9b33293f89ab6545c9b49a5035c08665",
+        "src/main/resources/compat/pack.mcmeta": "53d3cbebd541ca0ba37f1da5703e9c238880791319e791cf33524f287c45d945",
+        "test_portable.py": "2f964b362ce0fdef17aad8c850003a5f5b089f14bbf3f160317ca19b5a32141d"
+      },
       "assets": {
-        "monocreate-aeronautica-pack-compat-1.1.0-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.0/monocreate-aeronautica-pack-compat-1.1.0-source.zip",
-          "sha256": "e469ab95c49b8e57ba6f6eeb296367d992cecaecaf6c2243076d8c199d5bb7a3",
-          "bytes": 24450,
-          "http_status": 200
+        "monocreate-aeronautica-pack-compat-1.1.1-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.1/monocreate-aeronautica-pack-compat-1.1.1-source.zip",
+          "sha256": "45e1d5f5396ced8b8d729d22de2d7ddf49a975422950efd082bce044f71cc58e",
+          "bytes": 25027
         },
-        "monocreate-aeronautica-pack-compat-1.1.0.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.0/monocreate-aeronautica-pack-compat-1.1.0.jar",
-          "sha256": "4acef7ea0c9d54ec6235868c3a838f6e08bc5256492e4a598cf28db725a8098e",
-          "bytes": 8457,
-          "http_status": 200
+        "monocreate-aeronautica-pack-compat-1.1.1.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.1/monocreate-aeronautica-pack-compat-1.1.1.jar",
+          "sha256": "921bf77531378f28ddc2c6273b6a1f9064bfa2633b81029621b31abd86dfb995",
+          "bytes": 8774
         }
       }
     },
     "monocreate-aeronautica-villager-safety": {
       "destination": "Materie/monocreate-aeronautica-villager-safety",
-      "tag": "v0.1.0",
-      "commit": "bbc8c95754fa5090db6fe61fa689b147b84d9c73",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-villager-safety/archive/bbc8c95754fa5090db6fe61fa689b147b84d9c73.zip",
+      "tag": "v0.1.1",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-villager-safety/archive/refs/tags/v0.1.1.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "f63c4c6ddc274b9770f65d92ff981f450236242a8f6370c69eddc412921a3da6",
+        "DISTRIBUTION.md": "d33fd939437b585bb8d7b4849ae6cd309290a6a787e12a30bb004d3c1410431e",
+        "LICENSE": "86bb251ed4d90d80e8a6a1eca1b6345d0a5f0d8be8b6d8891fc8e1aec2498eba",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "f1bc84a7547300ebc9968a10a2037a39adbc26f59437434eb6ad5309282da5bd",
+        "PROVENANCE.md": "16e2244ba7f5ca6dd6515b730756d022273173fdecbbbb10d1d908fd68d5d82f",
+        "README.md": "4cdd311273c67e27ccae4a3cc6f7ab182770624b18bed86330986626179ed609",
+        "SHA256SUMS": "ba25f429bda267e7f1372e16b38a8fc940ef6c153030bd614cdfb2a59ea74ce5",
+        "build.py": "40e97ed8ad082155b08ebe445e2ff4210438b58502b6af37b95350d066ee9bf8",
+        "src/main/java/local/monocreate/villagersafety/VillagerSafety.java": "888bf6320fc844e4eae60b57c5f02d4999ad66c8b64b63a5b0ffc61b850080e8",
+        "src/main/resources/META-INF/neoforge.mods.toml": "7dd6fdc67f3ca1c9dfe00d840559190160d5c16520261c92f08c30aa8bb6e21c",
+        "tests/VillagerSafetyTest.java": "604fb5b5ec05dcf717ef7093f310449605200951a7c151500f294818caa3c174",
+        "tests/doubles/net/minecraft/server/level/ServerLevel.java": "823cea85fd1789637dd1f7b44f3371dc3b6ae7f4838dc26910b9565c6dffa908",
+        "tests/doubles/net/minecraft/server/level/ServerPlayer.java": "515077273d9b83c7a93fa681b978d6bd3e3aa3f53262b15b14e9b53112aca9bd",
+        "tests/doubles/net/minecraft/world/entity/LivingEntity.java": "4ed57d6b578ade00775de93bc6fc6f34b3c890d4d44541d308a00d4157a5744e",
+        "tests/doubles/net/minecraft/world/entity/npc/Villager.java": "851797ae89d8f628f7efbf69de985ac6ec02353f6e53fcd89d5af23b2ed996ec",
+        "tests/doubles/net/neoforged/bus/api/EventPriority.java": "14b095fc75be0724f52ca83cb720b25fbd4b1f990f1cff2818a542643877dd06",
+        "tests/doubles/net/neoforged/fml/common/Mod.java": "3e4b9ed35e6349b62326f4f202a47c887443cc85105dcd310087c28625d60210",
+        "tests/doubles/net/neoforged/neoforge/common/NeoForge.java": "49d182c5f74e170914353681ca386a3077bab8f6b0fbdd5902a781c142d850e1",
+        "tests/doubles/net/neoforged/neoforge/event/entity/living/LivingIncomingDamageEvent.java": "3f183960241fdb84fbbe2ea3815723154ac4d07a4774fdb377a6ed101a041457"
+      },
       "assets": {
-        "monocreate-aeronautica-villager-safety-0.1.0-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.0/monocreate-aeronautica-villager-safety-0.1.0-source.zip",
-          "sha256": "63d600383351ee7e4c278079b6439635f2908784b55c9930f374275f975ece1c",
-          "bytes": 14054,
-          "http_status": 200
+        "monocreate-aeronautica-villager-safety-0.1.1-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.1/monocreate-aeronautica-villager-safety-0.1.1-source.zip",
+          "sha256": "53f6d9196b800ff9e513be1b75e89a464b234839b0880fbc43dfeb9bedc4e9d3",
+          "bytes": 14649
         },
-        "monocreate-aeronautica-villager-safety-0.1.0.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.0/monocreate-aeronautica-villager-safety-0.1.0.jar",
-          "sha256": "10715d708685e80fc02652ec016845b7ee4359a2c1e590dc22f96752fd3f75b4",
-          "bytes": 4516,
-          "http_status": 200
+        "monocreate-aeronautica-villager-safety-0.1.1.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.1/monocreate-aeronautica-villager-safety-0.1.1.jar",
+          "sha256": "196a4cf4842b7e61ed396aedb1d378792eabd354a6e11e5556f43cabad0fe34e",
+          "bytes": 4844
         }
       }
     },
     "monocreate-aeronautica-villages": {
       "destination": "Materie/monocreate-aeronautica-villages",
-      "tag": "v1.6.12",
-      "commit": "2459af5e8141498884985ba509c53bc798f412d3",
-      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-villages/archive/2459af5e8141498884985ba509c53bc798f412d3.zip",
+      "tag": "v1.6.13",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-villages/archive/refs/tags/v1.6.13.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "4e6db3770ddf7381d9c23ede6a750371119b9f279f5ab2d966c31cc7a9df9c3d",
+        "DEPENDENCY-SCOPE.md": "cd1eab24aebd0d2b0e07124272f75f27ddf1e6eeb06474dafd92c57219695728",
+        "DISTRIBUTION.md": "f82647ce3115aa917723e4be63908f8bd340bae3f9936a14944e8ca0c58d0ce7",
+        "EXPORT-PROVENANCE.json": "52c5866153f1b89752a49f043f6d79777de10c01167c91d7e5ed07c00ba7a11b",
+        "INFILL-SPECIFICATION.md": "db9d50cb31ebea94bd718acd1fe839263a0f6a497ce8a262b3779b1f4c4e60eb",
+        "LICENSE": "9ddec7667d8870774b0818e61ec99e603085b8288d78a66dce6d8c60bc051f8d",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "c4a9caf0f4b859ca91d7386d3521ca2adddc48b0872805020e0be362bee8d20a",
+        "PROVENANCE.md": "b3efe6fd0422fcebe64ddc0d57a6d0352ee4f1ec4706896bf8f4b555d6fe84f4",
+        "README.md": "ec077928564bd2ded8a1369ad49856d59dfda4caed830674624b0672e0eafd4d",
+        "RELEASE-NOTES.md": "6d63fe68a18a0db025aab61fbc68862a3a156a325533f0c4f23b3acfa33b1210",
+        "SHA256SUMS": "877e29a1411d8c2e48394c117f0c6707f29169d3cad6a19f7d955ad98f787b61",
+        "SOURCE-MANIFEST.json": "9f6187ede91acdac148dc1af94b97ef0e399cec41300ce7ab3b7984edc18b8fb",
+        "THIRD-PARTY-NOTICES.txt": "07a23b8e08de273d5c30b75540aa9d95cb24af70c4070818fde04eb12b0b570d",
+        "authored_infill.py": "8739b27689f3d352c072a5ce9c81122ebbc8252e790b298bf914b76ea1668161",
+        "build.py": "14e2d79549ec309c6d31c1a34e34f7dc61c01fa73e5cd4f10bb58c3cf1abb3a0",
+        "generate_assets.py": "4d61fc97268f4de1b76ab6a206e6bb681c9168b6c4f9e1f31a10efa0ecc2fd74",
+        "nbt_codec.py": "00eae5ac28a5034d3177c75948f6ffbed8b0c12390fb33c4a6f416a73ee69b60",
+        "notices/natures-spirit-data-MIT.txt": "42adbca87dd4ae3a87f0a0492c83bba64c8fbefb56043bc2041734dca5e3b74b",
+        "src/main/java/local/monocreate/villages/AuthoredPerimeter.java": "f8619d969ac3b848524de700c7c42b371c884b5b5354fad6e0d12824b12f1066",
+        "src/main/java/local/monocreate/villages/BuildingCatalog.java": "a1bf64c3b943d324bea6195dc4927855ce35bca6118b704efd58ca5be922d4df",
+        "src/main/java/local/monocreate/villages/CatalogValidation.java": "61e551f9fb325affc8bc844bcb1dd03323f61ca99059a70d13e7542d6313f5ae",
+        "src/main/java/local/monocreate/villages/CornerAccess.java": "3336690d40095e83c754aa5deff855d7d0694a23e42f3d39508241aa4a36a7ca",
+        "src/main/java/local/monocreate/villages/DenseVillageLayout.java": "967bfea63d1b769088256a7babfd36c9fe0a2b23b2e048b5fd1264a3c9728b15",
+        "src/main/java/local/monocreate/villages/FenceSafety.java": "5c5ab2129c2b11e24387db9611bfa88d1e06cb497372e25bddfbe51db76dd525",
+        "src/main/java/local/monocreate/villages/FortPreviewCommand.java": "3b5422a841ed24fdf6f0ae6ad6fff5318180c4ea366106184db0319082c8d424",
+        "src/main/java/local/monocreate/villages/FortifiedTargets.java": "18e33f912b874eba9c7c49ddb0f1c672ecdf0742cd4ec118b19f7abe0ed486c6",
+        "src/main/java/local/monocreate/villages/FortifiedVillageCommand.java": "dc497c580d20873fe8b72dbaff80c7c95a894f7bae1e918b3557f01a6c5fe65b",
+        "src/main/java/local/monocreate/villages/GateMechanics.java": "4ed9271fb87baecaa19714efdfeb48355e7156cee405acfe02163ea755cdfc01",
+        "src/main/java/local/monocreate/villages/GateScanQueue.java": "bccffa658d41c20f19859750b1f61ecf849f6da80e2100878c565eb147cfce2d",
+        "src/main/java/local/monocreate/villages/PenStockingRules.java": "4b6c900baa101d124e4c81efcc17d69c7b2141c772051fef1d50859f97d1b983",
+        "src/main/java/local/monocreate/villages/PlannedFenceSafety.java": "2acaf78a42cc57e2005bd824dd91918777acee277a2d5742a37962d203291494",
+        "src/main/java/local/monocreate/villages/PortableBlockData.java": "8113ad1506c3d8f33e8850d5a41b578116c18d51ff021d1946df18a401d09f7f",
+        "src/main/java/local/monocreate/villages/ProtectionGeometry.java": "06c13f5630600ac6d7e74545ce91585071c31f6b56519749322fc7447631678d",
+        "src/main/java/local/monocreate/villages/ProtectionIndex.java": "33d9a161e9baec245c3e95c2566966c9b677752ec14cddd14a8908fa34ed8a37",
+        "src/main/java/local/monocreate/villages/RegionalRaidPolicy.java": "bbab0df983e700e44887a3a100e2c2bc97fc100e587391a2db8bb244bfaaecc2",
+        "src/main/java/local/monocreate/villages/RegionalRaids.java": "e99ade64ff5fb09e0f97565dfc2e7231574f0ea21beeec7e94ab49ddc046f557",
+        "src/main/java/local/monocreate/villages/RuntimeBuildingDiscovery.java": "e20119a97b927e329c3a18d35ce60851d79d7eb786345ce372e6a999f5f6a48b",
+        "src/main/java/local/monocreate/villages/SavedVillagePlan.java": "dd741ba9b0b532695b2558778069685e224c1319cbf2c9777c0dc82e14e89f6b",
+        "src/main/java/local/monocreate/villages/SupportedVillageView.java": "a148b0db2f2052bbbbd750bed27c6adaa6060a7dc0af9db9ce451674738be515",
+        "src/main/java/local/monocreate/villages/TemplateAttachments.java": "3502e531e0b5f55ccd7357516d8164cecbc8bf81edcdf028897c03c15f3232fa",
+        "src/main/java/local/monocreate/villages/TemplateDetails.java": "f6745e6ca2cc7b1c5163e84f5a3c76b1fb4be1e3e1550cda1744e6759b7a47b3",
+        "src/main/java/local/monocreate/villages/TownSquare.java": "c1f9a69f7d1d4754b42c5ff22306eb852fa203c1adbebcff4827dc9e205f74a6",
+        "src/main/java/local/monocreate/villages/VillageConfig.java": "4389b4b242b89ec75e90ebff92f284bc073f50058c1fa0ed47dfac4adb4f7bf3",
+        "src/main/java/local/monocreate/villages/VillageRules.java": "ca095c4b56793b4b95b477b2d422cfbf2c23ef88ffa13564ab07fa608ad7915f",
+        "src/main/java/local/monocreate/villages/VillageWorldgen.java": "da32c031cb2385cf5d4c81bfa9752be6351603310ba395d6d68acbeb2f6e1b33",
+        "src/main/java/local/monocreate/villages/WalledLayout.java": "23f327f170197b043c6795de0ea8b36553c27ec8f038d90eb8cb651feebb1e66",
+        "src/main/java/local/monocreate/villages/WalledSearchCursor.java": "c92e21954d770b70ed4096fb62041fdf616417be419804952fae1adeab9c6cc2",
+        "src/main/java/local/monocreate/villages/WalledVillagePiece.java": "bffaad9d1a1d2180ab90926f65f3cb79f652d6652ba9c574e284355a74e5e182",
+        "src/main/java/local/monocreate/villages/WalledVillageSearch.java": "f937a07f8278fdba7c4dae1a541971cdf65337c1d4d0da24add91bb7e034c6f9",
+        "src/main/java/local/monocreate/villages/WalledVillageStructure.java": "c7c3de086704d6dda4b70f35beef3ebcbe62ef82244488edc8247ae40a91e8d6",
+        "src/main/java/local/monocreate/villages/WindowClimbingRules.java": "870bcafda791453e001385dac79174ed9edd9d9dee1707742834af13e2190c1c",
+        "src/main/java/local/monocreate/villages/WindowClimbingSafety.java": "4c643702fa9715574229866dfaf98ea8f3091d53b54d7b5dfb03720270565318",
+        "src/main/java/local/monocreate/villages/ZonedVillages.java": "4da8d38ad569dd37ffafcd02bbcede5861b09e0af68dabeb340fd0f7b7343261",
+        "src/main/java/local/monocreate/villages/mixin/AsyncSearchChunkAccess.java": "f8bc3bb1e31f66c50387f50f34aaf33828fd3c91156eedd7162e7574c81d1ff1",
+        "src/main/java/local/monocreate/villages/mixin/ChunkGeneratorMixin.java": "fc9e10a92354a3efc0b43d9623b389f9a9a988a453d4b519bb16722adf21ff4e",
+        "src/main/java/local/monocreate/villages/mixin/JumpControlMixin.java": "20f9feb2e79228c6b3a5b1e47805e838d0afb6aa27d48c97aedc4392d74a6a19",
+        "src/main/java/local/monocreate/villages/mixin/LivingEntityMixin.java": "eb1674711528de9528b8a977dfd8c6b885b12ce438eea4cda6c5a485f4dddcc1",
+        "src/main/java/local/monocreate/villages/mixin/RegionalRaidMixin.java": "b762a4b308d434d82b5a64c1efd74b6a951b521d6f2586875174961d738b2b35",
+        "src/main/java/local/monocreate/villages/mixin/RegionalRaidsMixin.java": "5c235eeba11ad5c36bff2a13cdc0986124af81c8935f0a3915aebcc31ee0852e",
+        "src/main/java/local/monocreate/villages/mixin/StructureManagerAccess.java": "7f0caf6c4e67bd70ae9d63d78b2402ef13c92dd5b25ba8c9d9a0029d33bc6323",
+        "src/main/java/local/monocreate/villages/mixin/WalkNodeEvaluatorMixin.java": "23c9c32ab0624812afd045a611fa40baa6637e7432a765b6915fc7cdd7dac5f8",
+        "src/main/resources/META-INF/MANIFEST.MF": "172b7aa6ab69ed805e5a9b5bbdbc6e770091086734509d44117852fc10592f6b",
+        "src/main/resources/META-INF/neoforge.mods.toml": "5a9a2ade88f1a948c5140707a9a42df36c33f7d16aac7759f6338881a98d8bf6",
+        "src/main/resources/data/minecraft/tags/worldgen/structure/village.json": "6faed53613b7ed8093d4435d2e86039aa22b90f4a28c0f831bcf5427815e7625",
+        "src/main/resources/data/monocreate_villages/structure/authored/access_v1/rail_east.nbt": "d4dfb556dbcb96cbb7ff644870da23d45184ee954ce918b5305c9cb6b6b08475",
+        "src/main/resources/data/monocreate_villages/structure/authored/access_v1/rail_north.nbt": "733f37534a8f8d048957bd5d2d9b20fa637ea2e0a5c50ed692eed378eda9d0cb",
+        "src/main/resources/data/monocreate_villages/structure/authored/access_v1/rail_south.nbt": "4edcfad70f6ee33c7ab5719423e871f0ace7dfc2c64259c6d30c9877df060ae3",
+        "src/main/resources/data/monocreate_villages/structure/authored/access_v1/rail_west.nbt": "2f1d13e876520a214b674e6db5d0e38200af8a55492437643a256becbd489f57",
+        "src/main/resources/data/monocreate_villages/structure/authored/access_v1/stairs.nbt": "4573cd4a3f50b8d861d0e15c465e3a061c9752530ca1871d0f7ecb29f44a1653",
+        "src/main/resources/data/monocreate_villages/structure/authored/square_v1/lamp_ne.nbt": "51138e0a1cd038867068d5adc176a5ce51adc6156cb99746b1ef6fd1f2029a2f",
+        "src/main/resources/data/monocreate_villages/structure/authored/square_v1/lamp_nw.nbt": "60eae4ac8b8f434423eda604f8b60618b3c78fe4b457bd4423d474c69479e719",
+        "src/main/resources/data/monocreate_villages/structure/authored/square_v1/lamp_se.nbt": "6437d3479043f6dcc2db5809678344b9dfa4be8933296f13ef148953c844fb89",
+        "src/main/resources/data/monocreate_villages/structure/authored/square_v1/lamp_sw.nbt": "fe2603f4a3d71e4df41091ab0b8c11721cee86ddec267a6f42a0061d1e40c209",
+        "src/main/resources/data/monocreate_villages/structure/authored/square_v1/well.nbt": "6731ce56d213311e7261389cbeb71676ce439523a1718e460d7b834051811550",
+        "src/main/resources/data/monocreate_villages/structure/authored/v1/corner.nbt": "12910a848f36ad6849c58976a3ae81eab84d04943d171fe94029b40bdd48ec76",
+        "src/main/resources/data/monocreate_villages/structure/authored/v1/gatehouse.nbt": "c1cfa28c272e7941cc850d3ad37fa6873c6826289c491e339b05dc278569dd84",
+        "src/main/resources/data/monocreate_villages/structure/authored/v1/wall_high.nbt": "2f1efc4b39a2602339a9b27c1fd65b8ff909c286c8d74dd7311aae0ea5a5d666",
+        "src/main/resources/data/monocreate_villages/structure/authored/v1/wall_low.nbt": "267d8653fe48402f25e2e095f0c93f7af5a34ebf56b05544b57f304d8d5a310e",
+        "src/main/resources/data/monocreate_villages/structure/authored/v1/wall_straight.nbt": "7e1a98643c2c642a683d6253afebf96f6b2d9d64fd716fedd577212536b693f7",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/desert/farm_3x5.nbt": "7e713b76beb8c4b423e29e2f25bbfe93add9726d1ea3466e92093f6991490aaf",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/desert/farm_5x5.nbt": "6475113129909a142192fbd596f5252a3be0523ed443d54f88afee45d9aef4eb",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/desert/flowers_0.nbt": "e394c5082195c3f9f26f9f7a44135d8d00ea4d13acce212d959dcc91519560b5",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/desert/flowers_1.nbt": "b40efc70ed542f3a5d7c539d00091e9174bd5fc252e7596752cde2bd413bd63a",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/desert/flowers_2.nbt": "fd20e349c78410181664ac8ce1829939f6be3974cfd1712bb3535eb554b74569",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/desert/pen_4x4.nbt": "dcf94c6f477e79ecbd175c12212994b05670ab5cb05e3046d1cd99ec6b8bb3e6",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/plains/farm_3x5.nbt": "b58e1b89dfa13747f887f6b5f6869e223b4ecbf3ea92e5a6018ee11822797488",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/plains/farm_5x5.nbt": "ae764b4be8c1b80893c82d9581c7f4127394fc3b3f913e52ac4bba88d0e375db",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/plains/flowers_0.nbt": "e394c5082195c3f9f26f9f7a44135d8d00ea4d13acce212d959dcc91519560b5",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/plains/flowers_1.nbt": "b40efc70ed542f3a5d7c539d00091e9174bd5fc252e7596752cde2bd413bd63a",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/plains/flowers_2.nbt": "fd20e349c78410181664ac8ce1829939f6be3974cfd1712bb3535eb554b74569",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/plains/pen_4x4.nbt": "a6bdaefa8ac9aa3d5c257495f2d1fe730eff73d507821506bcdd515e82074888",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/savanna/farm_3x5.nbt": "7a1b136eaa213661ac56352536827bea57584e23bb4c19fe7d2ef9fda267b32e",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/savanna/farm_5x5.nbt": "14706d735f1453e1b4f7fcb79a350e45f850dfecbcf494bd51e8e6385402337f",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/savanna/flowers_0.nbt": "e394c5082195c3f9f26f9f7a44135d8d00ea4d13acce212d959dcc91519560b5",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/savanna/flowers_1.nbt": "b40efc70ed542f3a5d7c539d00091e9174bd5fc252e7596752cde2bd413bd63a",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/savanna/flowers_2.nbt": "fd20e349c78410181664ac8ce1829939f6be3974cfd1712bb3535eb554b74569",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/savanna/pen_4x4.nbt": "c4fea9890fcf59a74dd035d0fd19e40b787eba107991c2fabf4d4d442351480e",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/snowy/farm_3x5.nbt": "91253760702aa03df10694e56990793fc4f4adc5061812aee92600499c257ee9",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/snowy/farm_5x5.nbt": "85379a2ef24ea3bed8c12b008960dc410fac801964912d5af6393d7b3cc75864",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/snowy/flowers_0.nbt": "e394c5082195c3f9f26f9f7a44135d8d00ea4d13acce212d959dcc91519560b5",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/snowy/flowers_1.nbt": "b40efc70ed542f3a5d7c539d00091e9174bd5fc252e7596752cde2bd413bd63a",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/snowy/flowers_2.nbt": "fd20e349c78410181664ac8ce1829939f6be3974cfd1712bb3535eb554b74569",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/snowy/pen_4x4.nbt": "5124a78d7729aa7e39766ecb001d23ed5bfcb8c233c2d9987bfa1f8700d40f96",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/taiga/farm_3x5.nbt": "91df5c819bd929990cf1927d91b3a5f4d9d6f32ae129cf265157a52ac00dfb0d",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/taiga/farm_5x5.nbt": "53b8817f5d9cf6811049423b4e77b7ba259cecac4731e35ac0ca1d059c001a38",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/taiga/flowers_0.nbt": "e394c5082195c3f9f26f9f7a44135d8d00ea4d13acce212d959dcc91519560b5",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/taiga/flowers_1.nbt": "b40efc70ed542f3a5d7c539d00091e9174bd5fc252e7596752cde2bd413bd63a",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/taiga/flowers_2.nbt": "fd20e349c78410181664ac8ce1829939f6be3974cfd1712bb3535eb554b74569",
+        "src/main/resources/data/monocreate_villages/structure/infill/authored_v2/taiga/pen_4x4.nbt": "c9c2a2c9738ee07718b07058839a4fcdc102890e31b14b46f334c213ed6f113e",
+        "src/main/resources/data/monocreate_villages/structure/infill/farm_3x5.nbt": "b58e1b89dfa13747f887f6b5f6869e223b4ecbf3ea92e5a6018ee11822797488",
+        "src/main/resources/data/monocreate_villages/structure/infill/farm_5x5.nbt": "ae764b4be8c1b80893c82d9581c7f4127394fc3b3f913e52ac4bba88d0e375db",
+        "src/main/resources/data/monocreate_villages/structure/infill/garden_3x3.nbt": "e394c5082195c3f9f26f9f7a44135d8d00ea4d13acce212d959dcc91519560b5",
+        "src/main/resources/data/monocreate_villages/structure/infill/pen_4x4.nbt": "a6bdaefa8ac9aa3d5c257495f2d1fe730eff73d507821506bcdd515e82074888",
+        "src/main/resources/data/monocreate_villages/tags/worldgen/biome/walled_village.json": "9f2e4f8badf95943949561ad484da182fdf2a83e17dd3da3a0f5726e57ca7d3c",
+        "src/main/resources/data/monocreate_villages/tags/worldgen/structure/walled_villages.json": "286d081f51a08f12edd09495d101716dcdb08748244c529296db6b7eae070324",
+        "src/main/resources/data/monocreate_villages/worldgen/structure/walled_village.json": "eae39184be3186fb2df9120b4eb72ee948de94fe6cc40edc8808a663d78832a6",
+        "src/main/resources/data/monocreate_villages/worldgen/structure_set/walled_villages.json": "396069144a0cbcdcf1834182db91c24788bf9addd4505b3a37c8f2465a6fbc3e",
+        "src/main/resources/monocreate-villages.mixins.json": "2e8bca6b36c42a0fb6a1f6bc9081037f3b930a4a89dc7ffc1b416a7b9e56b429",
+        "test_assets.py": "6a3dac0d955e43baed11d23a87d83ad7cdf6efbefd32c036edf473ffcb4630e5",
+        "test_layout7_boundary.py": "7805e853e9b4b6ffb9ddf8b6a263573a72ee79c061e23e4e6457f70ab6a04ec3",
+        "test_preview_portability.py": "1950aadf0729dc5d274e447174daa6d20444dbf2ad12f06784414e4bfe268d91",
+        "test_search_contract.py": "a8f7a224326576faf1ac2008482a104dfb8095a48439cce70ed6397e313ed4a1",
+        "tests/FenceSafetyTest.java": "2c804dba9d3d24edb86ca65d13bc2c23e19697a0d16a128651edacf3ba074025",
+        "tests/GateScanQueueTest.java": "bcd368d176ffa599ff26a3f4534bfceefb6a8bcbbfc070ec962e99b2e96482ae",
+        "tests/PenStockingTest.java": "6d79066f5076bd2a735bbcc7e93cce8c7c5f61c455cd8d2684c4336e2483ff93",
+        "tests/ProtectionPrototypeTest.java": "7149b657bd5bd6b18a8709fc4d1e5e31f533f790d1dbad5c3fe550e7f55c7876",
+        "tests/RegionalRaidPolicyTest.java": "b31ff4f4674dae1a492c839bc3173b5ab74629805bb0086fe507bd77aac6fb88",
+        "tests/SavedPlanTest.java": "a592ffb39ce2e8067111276702426352128a196c8c490b12dff4596b18798545",
+        "tests/SupportedViewTest.java": "7ada7b3cf1798cfb9426d7ae4d5add236180e3014d57daf45584ea8b74a726fb",
+        "tests/WalledSearchCursorTest.java": "a686b907079860d234418729a0390814530a802c7396029722b25bb1a2f85dde",
+        "tests/WindowClimbingRulesTest.java": "b7038bc29fc2780d19d6bd757160b9890cd0add764fc22f705dc5cff660134a0",
+        "verify_hooks.py": "f75f161ca545bc527e65b57916d10babbb3169ef8b261bb9e97e5b2fa5b030da"
+      },
       "assets": {
-        "monocreate-aeronautica-villages-1.6.12-source.zip": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.12/monocreate-aeronautica-villages-1.6.12-source.zip",
-          "sha256": "b57f662f38496300a503843436cad74340dfa427c19bac306f02488817087246",
-          "bytes": 166442,
-          "http_status": 200
+        "monocreate-aeronautica-villages-1.6.13-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.13/monocreate-aeronautica-villages-1.6.13-source.zip",
+          "sha256": "8fb6bd12b96c676c2005f8ef1e5bc7f4e41af69118948e5b57a6808acb25dba8",
+          "bytes": 166980
         },
-        "monocreate-aeronautica-villages-1.6.12.jar": {
-          "url": "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.12/monocreate-aeronautica-villages-1.6.12.jar",
-          "sha256": "969a848795cb2acb80e076a8c6a7ad125dd89060f52d86c2d9d9c78cd5031637",
-          "bytes": 223425,
-          "http_status": 200
+        "monocreate-aeronautica-villages-1.6.13.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.13/monocreate-aeronautica-villages-1.6.13.jar",
+          "sha256": "471bbc71d9eb8dad1093cdc88b0034ff0b15986c9873efd06336edfc5300cfb6",
+          "bytes": 223746
         }
       }
     },
@@ -226,21 +483,46 @@
     },
     "wandering-traders-expanded": {
       "destination": "Materie/wandering-traders-expanded",
-      "tag": "v1.0.3",
-      "commit": "58b0e2789a60acc9f263104f4549d6b5725c9f78",
-      "public_source_archive": "https://github.com/Materie/wandering-traders-expanded/archive/58b0e2789a60acc9f263104f4549d6b5725c9f78.zip",
+      "tag": "v1.0.4",
+      "public_source_archive": "https://github.com/Materie/wandering-traders-expanded/archive/refs/tags/v1.0.4.zip",
+      "source_files_sha256": {
+        "BUILD-DEPENDENCIES.json": "d7510d908ff679c254cf56b19a8a0000bcc34d0b69ab3c7ef92c36c14145375d",
+        "DISTRIBUTION.md": "101835f363a4354288d39bfbd30d90478a2f4c31ce38a1fe578825ad9a1bc823",
+        "LICENSE": "399926e4ac645acfb198c0a4c3aac55879f039da84b1ebf499cb788eea036da0",
+        "LICENSE-DISTRIBUTION.txt": "707062b14ee7e92c097e3463c99297e3bb1b5ef8af8aff2daf6a2b1e8fe8d2ef",
+        "PACKAGING-PROVENANCE.json": "30efa4fdcd1a0db15bffb7dacf4604ef228093d3dd9784c22e027a056715f620",
+        "PROVENANCE.md": "6e401ef36720c07be2eb7458311dc19b3dd71b5e35955b15ba36ab7ea9ae90ae",
+        "README.md": "6a85a00eebfc103f5461d053454032eb9a14700f446fc68fddaeef8579ae044f",
+        "RELEASE-NOTES.md": "af73f9be9d443595fafb7e41f7498c508a944b7c99e8857fbf069acb06f94879",
+        "SHA256SUMS": "6afa6137d9e681de3288ed002d5228a91b860f61c73f899a047aa41149f66dd1",
+        "build.py": "d9a1d8e00a58fdc9ce43cebbe407dc6dba0bfb36b6d06beb2084f2aaa4937f4d",
+        "catalogue.py": "ecf1310b1c659f5605893e9d08744bd2fb87cc695a016810e03d93111066ea5c",
+        "src/main/java/local/monocreate/traders/Catalogue.java": "8811ea33675b1a2cce1a41cc5b76529648ac193a10f4f3570010e7665570c7fb",
+        "src/main/java/local/monocreate/traders/Departure.java": "211d47aa89f9a1cb855020daef198a3af005d428551eacd220700fcd3b4b2ea7",
+        "src/main/java/local/monocreate/traders/FixedOffer.java": "e45002d018849cf4d5f1da60743d01e26e278c35ef85231ef36369f167bf2b60",
+        "src/main/java/local/monocreate/traders/Merchants.java": "8dce085a609dc4cc07100a53200fd4d18294299b3a073dcac8ed109916dd54bc",
+        "src/main/java/local/monocreate/traders/WanderingTraders.java": "e0eb69af074cceb1cb8d8ec4d3ff06ff219442ee1457000f45e0456d00e55ef2",
+        "src/main/java/local/monocreate/traders/mixin/NaturalSpawnerMixin.java": "5a9b0e337c010de8976a56c3d5dfb1b61439770cce4d3a0520b60a90214320b3",
+        "src/main/java/local/monocreate/traders/mixin/OfferMixin.java": "e8a09519453db556b9a2fb8d812f5a7a3f0b1e7acc8b3c73e1ab203f7387cb89",
+        "src/main/java/local/monocreate/traders/mixin/TraderMixin.java": "8c3b9ef6ac797ac9aa359c9fa4a14b9115550a4b3fb06a286dc9ae6836c34168",
+        "src/main/java/local/monocreate/traders/mixin/VillagerAccess.java": "4288dfedc381b51fa66a8c19ed677ec39a7dff9ba83ac935175b864c79d80408",
+        "src/main/java/local/monocreate/traders/mixin/VillagerMixin.java": "c7cebacb51602f589b8d13f806133497ec0ffea59b06ddbc70cb354f77f0e5f7",
+        "src/main/resources/META-INF/neoforge.mods.toml": "42cc57a13002f1ddb7d5bbc249551f6a4a4089f002f881cb744be1d15de58e9b",
+        "src/main/resources/monocreate-wandering-traders.mixins.json": "abe3df29cae983a37e2dc5f6b6e7b2c4db9bcc7ebcecfadeb3ef1ac8b2325c66",
+        "test_catalogue.py": "e6145e03e132fad1c737d006da422d512b7c64a4f8daeff9bc3a8bcdaba4e7fe",
+        "test_packaging.py": "b8a215cf04fd724b30265c75865ae283ed165372eb02e50b4b2932b82ca57d4a",
+        "tests/DepartureTest.java": "d8810a11e05babaa0b703bbb17dc96129115fa3157e4c4974ed9833504ac6eb4"
+      },
       "assets": {
-        "wandering-traders-expanded-1.0.3-source.zip": {
-          "url": "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.3/wandering-traders-expanded-1.0.3-source.zip",
-          "sha256": "8f19e4ad2e1d53ac456d545cb6bc12d2ed7160dd4ff8957809f20d4e77e04437",
-          "bytes": 39009,
-          "http_status": 200
+        "wandering-traders-expanded-1.0.4-source.zip": {
+          "url": "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.4/wandering-traders-expanded-1.0.4-source.zip",
+          "sha256": "8338f0c2fdfee8e4fe0f0b0e57ea6411f13f152d26d0b8b23ec438f16bfef9e0",
+          "bytes": 39558
         },
-        "wandering-traders-expanded-1.0.3.jar": {
-          "url": "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.3/wandering-traders-expanded-1.0.3.jar",
-          "sha256": "8dd4d7574c82f084bd7b3ae0177c77eb5f5e8af9e84f3892941b6cd21b5ff40c",
-          "bytes": 34772,
-          "http_status": 200
+        "wandering-traders-expanded-1.0.4.jar": {
+          "url": "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.4/wandering-traders-expanded-1.0.4.jar",
+          "sha256": "42940694921c51340ef8d3c017f49d8c365a3473f2e044f5fcef93bbc1686846",
+          "bytes": 35088
         }
       }
     }
