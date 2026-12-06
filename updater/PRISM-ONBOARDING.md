@@ -123,3 +123,5 @@ Actual GUI import, every-launch behavior, online delivery and gameplay/solo
 remain hosted/client acceptance; fixtures/archive inspection do not establish them.
 
 Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.
+
+Corrected fresh entry: BOOTSTRAP.md supersedes the old explicit-Java/hook assumption. Legacy direct hooks remain supported.

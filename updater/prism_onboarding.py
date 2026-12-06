@@ -23,14 +23,16 @@ Import this ZIP as a NEW instance in your existing normal Prism installation.
 Never replace an old instance or copy its worlds into this setup automatically.
 This bounded Windows entry supports the measured Prism 12.0.0 executable only.
 
-Before launching, ensure this instance uses an already-installed suitable Java
-21 runtime. The Pre-Load companion runs BEFORE Prism's later Java validation;
-automatic Java installation cannot bootstrap this entry. No Java, account,
+Before launching, have 64-bit Java 21 installed. The PowerShell entry detects it
+without requiring a manual Prism Java selection, then refreshes the pinned matching
+companion/source before pack preview. It does not install Java; Prism's later
+automatic Java installation cannot bootstrap the first hook. No Java, account,
 global-launcher or personal JVM paths/settings are embedded in this ZIP.
 Fresh instances use a 1024 MiB minimum / 8192 MiB maximum heap and ZGC.
 These are instance defaults; existing instances' JVM/memory choices are preserved.
 Use Prism's ordinary instance Java settings if the inherited selection is absent
 or unsuitable. Do not disable either hook to bypass a stopped launch.
+See BOOTSTRAP.md for tool activation/recovery and the checking preference.
 
 Launch normally in Prism. The separate companion appears on EVERY launch.
 Fresh instances offer Install, not Play. Review exact changes and confirm that
@@ -94,8 +96,8 @@ def archive(path, files):
 
 
 def hook(phase):
-    return ('"$INST_JAVA" -cp "$INST_DIR/.minecraft/.mca/entry/companion.jar" '
-            'dev.materie.monocreate.setup.PrismOnboarding ' + phase)
+    return ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File '
+            '"$INST_DIR/.minecraft/.mca/entry/entry-bootstrap.ps1" -Phase ' + phase)
 
 
 def ini_command(value):
@@ -148,12 +150,17 @@ def generate(source, tools_path, tools_hash, jdk, output, channel="stable"):
         "instance.cfg": cfg, "mmc-pack.json": metadata,
         "README-SETUP.txt": README.replace(b"stable GitHub release", channel.encode("ascii") + b" GitHub release"),
         PREFIX + "companion.jar": (output / "updater-build/updater.jar").read_bytes(),
+        PREFIX + "bootstrap.jar": (output / "updater-build/updater.jar").read_bytes(),
+        PREFIX + "entry-bootstrap.ps1": source_files["entry-bootstrap.ps1"],
         PREFIX + "updater-source.zip": (output / "updater-source.zip").read_bytes(),
         PREFIX + "LICENSE": source_files["LICENSE"],
         PREFIX + "channel.mca": ("MCA-ENTRY-CHANNEL-1\nchannel=" + channel + "\n").encode("ascii"),
         PREFIX + "PRISM-ONBOARDING.md": source_files["PRISM-ONBOARDING.md"],
         ".minecraft/.mca/MAINTENANCE.txt": source_files["MAINTENANCE.txt"],
     }
+    files[PREFIX + "bootstrap-base.mca"] = (
+        "MCA-ENTRY-BOOTSTRAP-1\njar=" + sha(files[PREFIX + "companion.jar"])
+        + "\nsource=" + sha(files[PREFIX + "updater-source.zip"]) + "\n").encode("ascii")
     files.update({PREFIX + n: b for n, b in tools.items()})
     provenance_record = {
         "authorship": "Original Materie/AI-assisted generator/entry/config/README, 2026-12-05; MIT",

@@ -10,7 +10,7 @@ SOURCES = ("PracticalUpdate.java", "ServerAdoption.java", "RequiredToml.java", "
            "ReleaseTarget.java", "ConfigPolicy.java", "RequiredOptions.java", "InstallState.java", "PackwizAdapter.java",
               "ToolMaintenance.java", "CompanionController.java", "CompanionWindow.java", "PrismPlatform.java",
                   "ReleaseTransport.java", "PrismOnboarding.java", "ServerBackup.java", "ServerPlatform.java", "ServerEntry.java",
-                  "PostReleaseSettings.java")
+                   "PostReleaseSettings.java", "EntryBootstrap.java")
 MANIFEST = b"Manifest-Version: 1.0\r\nMain-Class: dev.materie.monocreate.setup.PrismOnboarding\r\n\r\n"
 
 
@@ -45,6 +45,7 @@ def main():
     files["LICENSE"] = (here / "LICENSE").read_bytes()
     files["MAINTENANCE.txt"] = (here / "MAINTENANCE.txt").read_bytes()
     files["META-INF/MANIFEST.MF"] = MANIFEST
+    files["entry-bootstrap-protocol.mca"] = b"MCA-BOOTSTRAP-1\nprotocol=1\n"
     archive(output / "updater.jar", files)
     (output / "MAINTENANCE.txt").write_bytes(files["MAINTENANCE.txt"])
 

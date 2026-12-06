@@ -18,6 +18,11 @@ public final class PrismOnboarding {
         return "\"$INST_JAVA\" -cp \"$INST_DIR/.minecraft/" + ENTRY
                 + "\" dev.materie.monocreate.setup.PrismOnboarding " + phase;
     }
+    public static String bootstrapHook(String phase) {
+        if (!Set.of("pre-load","pre-launch").contains(phase)) throw new IllegalArgumentException("Hook phase");
+        return "powershell.exe -NoProfile -ExecutionPolicy Bypass -File "
+                + "\"$INST_DIR/.minecraft/.mca/entry/entry-bootstrap.ps1\" -Phase " + phase;
+    }
     static ReleaseTarget.Capabilities capabilities() {
         return new ReleaseTarget.Capabilities(1, Runtime.version().feature(), Set.of(1), Set.of(1),
                  Set.of("payloads", ConfigPolicy.OPERATION, PostReleaseSettings.OPERATION,
@@ -49,7 +54,10 @@ public final class PrismOnboarding {
         throw new IOException("No supported Prism parent; manual game continuation is not permitted");
     }
     static PrismPlatform.Context context(Path prism, PrismPlatform.Phase phase) {
-        return new PrismPlatform.Context(prism, "12.0.0", phase, hook("pre-load"), hook("pre-launch"));
+        boolean bootstrap = "1".equals(System.getenv("MCA_ENTRY_BOOTSTRAP"));
+        return new PrismPlatform.Context(prism, "12.0.0", phase,
+                bootstrap ? bootstrapHook("pre-load") : hook("pre-load"),
+                bootstrap ? bootstrapHook("pre-launch") : hook("pre-launch"));
     }
     static String start(ReleaseTarget.CompleteTarget t, InstallState.Observation observed) throws IOException {
         if (observed.status() == InstallState.Status.EMPTY) return "empty";

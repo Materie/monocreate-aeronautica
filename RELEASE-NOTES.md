@@ -1,49 +1,59 @@
-# MonoCreate Aeronautica 1.2
+# MonoCreate Aeronautica 1.2.1 - corrected fresh Prism entry
 
-Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
-Publisher/support: Materie, contact@materie.dev.
+Original Materie/AI-assisted work, 2026-12-06; MIT for original bootstrap and guidance.
+Publisher/support: Materie, contact@materie.dev. Scoped upstream licenses unchanged.
 
-CTOV and the Villages integration are unchanged. This release removes Zombie
-Awareness and MonoCreate Meteorites. New terrain uses ordinary AE2 meteorite
-placement: no protected centre or guaranteed introductory meteor. Existing
-terrain/worlds are not regenerated; obsolete helper configuration is left alone.
-CoroUtil remains required by What Are They Up To.
+Pack composition, settings, NeoForge 21.1.266 and gameplay bytes equal 1.2.
+CTOV unchanged. This corrects fresh Windows Prism 12.0.0 onboarding.
 
-Adds Dio's Pressure Plates 1.0.1 and Dio's Lib 9.7.38 (compatible beta).
-Updates VeinMiner and its enchantment addon to 2.14.1 and Distant Horizons to
-3.4.0. VeinMiner metrics are disabled; unrelated settings and enchantment gates
-are preserved.
+Import Prism-Setup.zip as a NEW instance. The two hooks now invoke an original
+PowerShell bootstrap, not Prism's as-yet-unresolved INST_JAVA. It detects installed
+64-bit Java 21 from the selected Java, JAVA_HOME, PATH, common JDK locations and
+Prism's standard managed-runtime directories. It does not install Java or bundle
+personal paths. If no supported Java exists, install Java 21 and retry.
+Prism still chooses/checks the game runtime normally. No accounts/global settings
+are read or changed. Keep both hooks enabled.
 
-Clients add Fusion 1.3.17 and Seamless Glowing Ores 9.1.0, glow-only, matching
-retained Seamless Ores 5.1.0. Fresh clients enable the glow pack. Existing users
-can enable it in Resource Packs; their selection is not reset. BetterF3's pack
-layout is seeded only when its config is absent.
+Before companion compatibility/pack preview, the bootstrap uses the same fixed
+GitHub stable/testing channel and envelope/descriptor pins to acquire the matching
+companion AND source. Verified pairs are stored in immutable generations; one
+atomic marker activates the pair. Previous files and identities are retained.
+No in-place replacement of the running bootstrap/companion, receipt modification,
+policy bypass, automatic game restart, world migration or install consent bypass.
+The pre-launch guard uses the selected pair OFFLINE without another tool check.
 
-Fresh Prism imports use Java 21, ZGC and an 8192 MiB maximum / 1024 MiB minimum
-heap. Select an installed Java 21 in Prism before first launch. Existing instance
-Java arguments and memory choices are preserved, not automatically upgraded.
+Launch-time checking respects the companion checkbox. If disabled, the bootstrap
+does not check/download a newer companion. If an old companion cannot understand
+a newly enabled update policy, enable checking and restart the launch.
+Discovery unavailable keeps the verified current entry; the normal companion
+still decides whether complete-install offline Play is permitted. Bad downloaded
+hashes/unsupported bootstrap protocol stop activation. Unknown/tampered local
+pairs refuse. A failed/interrupted generation is retained for manual inspection,
+not silently trusted or deleted. Bootstrap serializes its own launches, not other
+game/service writers. Ordinary stopped-process and backup requirements remain.
+Recovery, with game/companion/bootstrap all stopped: preserve the entry directory
+and its active marker, then copy a verified previous bootstrap-history/*.mca record
+over bootstrap-active.mca. The bundled base record can also be restored this way.
+Both files of the selected generation must still match their recorded hashes.
+This only selects a previous entry; it does not roll back a pack installation or
+clear any failed/pending pack-update state. Never restore an unverified pair.
 
-## Existing v1.1 installations
+Existing v1.1/v1.2 imports do NOT gain these hooks automatically. For this fresh
+setup correction, import the new ZIP as a separate instance and preserve the old
+one. The earlier v1.2 Entry-Refresh.zip is the historical two-file maintenance
+route, NOT migration to this bootstrap. Server admin entry remains manual; this
+does not add automatic server bootstrap/Java installation.
 
-Refresh the launch/admin entry BEFORE updating; see ENTRY-REFRESH.md and the
-Entry-Refresh.zip package. Old entries safely refuse the new tuning policy.
-Do not disable checks, replace receipts, clear pending state, or extract a fresh
-setup over an existing installation. The exact internal rc3 predecessor used by
-v1.1 is supported; other older targets must first complete their supported route.
-The normal updater retains its affected-file backups and stopped-server coherent
-backup requirements. Entry refresh is a separate manual maintenance step.
+The bootstrap protocol itself is intentionally small and fixed at version 1.
+Future incompatible bootstrap protocols may still require an explicit migration;
+ordinary compatible companion/policy changes no longer need two-file patching.
+PowerShell must be permitted by local policy; -ExecutionPolicy Bypass applies
+only to this hook process, never machine/user policy changes. No admin required.
 
-## Validation boundary
-
-Packaging, matching-source rebuild, role graphs, settings-policy preservation,
-entry-refresh fixtures and updater discovery are checked offline. The earlier
-v1.1 client/server acceptance remains evidence for unchanged behavior, not proof
-of this release's new integrations. Owner local launch and singleplayer acceptance
-is pending at preparation time. No new dedicated-server runtime trial, exhaustive
-gameplay certification, actual full-world restore or live-world migration is claimed.
-In particular DH/rendering, pressure plates, VeinMiner gameplay and new-terrain AE2
-generation are not certified merely by a successful launch.
-
-Dependencies use unchanged official downloads, not bundled dependency JARs or
-textures. Existing scoped notices and matching component/tool sources remain.
-Sensor Lamp's separate review is unchanged. MIT covers original pack work only.
+Validation: matching-source rebuild, exact role/policy preservation, Java discovery
+and bootstrap generation/pin/refusal/offline/locking fixtures. These are not actual
+Prism import, game startup or singleplayer acceptance. Owner fresh runtime retry
+remains required. Dedicated new-runtime and actual full-pack update are unverified.
+See the retained 1.2 notes for tuning changes and scoped licensing limitations;
+Sensor Lamp's separate review is unchanged. Official dependencies remain unchanged
+download references, not rehosted JARs/artwork.

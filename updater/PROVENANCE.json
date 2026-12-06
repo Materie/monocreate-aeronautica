@@ -1,16 +1,17 @@
 {
   "authorship": "Original Materie work with AI assistance, 2026-12-02 through 2026-12-06",
   "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
-  "updater_jar_sha256": "90d7cde5eb3fcc5e0953b019b2634f14651921353a313e512b287e1e34fe3c62",
+  "updater_jar_sha256": "e036fa79afe1d3d0d3eac79919182ce0840ce93ca940252787f5b6704594eb1e",
   "java_source_sha256": {
     "CompanionController.java": "a644424a2f257097d5bae4b9e3ea2710aa14128de0afe996c97d951803889d82",
     "CompanionWindow.java": "a89aa5fae82e7d19302680d659adc25a6d12bf496e4c4c95efd2c8fde86b688d",
     "ConfigPolicy.java": "7ad4fbc4755d52bda3b96d6daf4f74bf1f44c15706928f160bc22da04458cf0b",
+    "EntryBootstrap.java": "83cc666cae0e532fe2c87e0969432cd471d70980ab28c152e51f094d5fd21024",
     "InstallState.java": "a8b08becb8a5c71d29782e82514d90f9bac72360d4c7b85c4e91788c7daeaa06",
     "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
     "PostReleaseSettings.java": "20d2bde4d008f78bcf298d63ce6f4ad381609e312a6bd6b6a26896205ab5bba9",
     "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
-    "PrismOnboarding.java": "27b6633b0ea2b46649b82b271f2f9ed8f18b3ae55eaf29db71f684c28dd987af",
+    "PrismOnboarding.java": "040051b5710d865aaaa6d60b71f0c35085bbe64cb2455c5ce562e04218d3b3e3",
     "PrismPlatform.java": "a728b88169e897c946b72342bceb5761ba075bcbfea03475c109578dffd06bed",
     "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
     "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
@@ -79,12 +80,14 @@
   "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
   "bootstrap": "Not locally authored or modified; separate pinned unchanged packwiz tool bundle and scoped provenance",
   "export_allowlist": [
+    "BOOTSTRAP.md",
     "COMPANION-CONTROLLER.md",
     "COMPANION-UI.md",
     "CONFIG-POLICY.md",
     "CompanionController.java",
     "CompanionWindow.java",
     "ConfigPolicy.java",
+    "EntryBootstrap.java",
     "INSTALL-STATE.md",
     "InstallState.java",
     "LICENSE",
@@ -115,6 +118,7 @@
     "TUNING.md",
     "ToolMaintenance.java",
     "build.py",
+    "entry-bootstrap.ps1",
     "prism_onboarding.py",
     "selected-policy.mca",
     "update-server.cmd"
@@ -122,5 +126,6 @@
   "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds",
   "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only.",
   "tuning_authorship": "Original Materie/AI-assisted changes, 2026-12-06; MIT; measured interface identifiers only",
-  "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage"
+  "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
+  "bootstrap_authorship": "Original Materie/AI-assisted Java/PowerShell/generator work, 2026-12-06; MIT; identifiers/interfaces only, no copied upstream implementation"
 }

@@ -1,3 +1,5 @@
+Historical v1.2 two-file maintenance, not bootstrap migration.
+
 # Refresh a v1.1 updater entry
 
 Original Materie/AI-assisted guidance and script, 2026-12-06; MIT.
