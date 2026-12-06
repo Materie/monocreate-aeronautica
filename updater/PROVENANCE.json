@@ -1,0 +1,120 @@
+{
+  "authorship": "Original Materie work with AI assistance, 2026-12-02 through 2026-12-06",
+  "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
+  "updater_jar_sha256": "df60d86343cf5dfa2c6af8f127c169a85f3bdf1cbad2338955ddaa676c8dfd04",
+  "java_source_sha256": {
+    "CompanionController.java": "a644424a2f257097d5bae4b9e3ea2710aa14128de0afe996c97d951803889d82",
+    "CompanionWindow.java": "a89aa5fae82e7d19302680d659adc25a6d12bf496e4c4c95efd2c8fde86b688d",
+    "ConfigPolicy.java": "3487389dac95a4e40190f9a5098d99f40e4a1e1bfda6e3b1431e28ff96c23016",
+    "InstallState.java": "a8b08becb8a5c71d29782e82514d90f9bac72360d4c7b85c4e91788c7daeaa06",
+    "PackwizAdapter.java": "b24c054d633384f055278024fba8da9da435e67c54594fa59ec1169bcd10adbb",
+    "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
+    "PrismOnboarding.java": "60c81b2a2a897d15f6ef0c6cc69a4f2bd262d77074d84b471cd2fe29aba456ee",
+    "PrismPlatform.java": "859668b8d0fdc3cc40bf61681bffc80cab4f9fb479c3def08dfe6a7f4d47887f",
+    "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
+    "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
+    "RequiredOptions.java": "5ef32a0453db66361a608fa19043540a49f96fee566406442e29663b18e93094",
+    "RequiredProperties.java": "0e48973b00cd347353de1335d6ac337f67bd3b0c3d5eadd85c03190762791a6a",
+    "RequiredToml.java": "a6175a71dfe5de8f54ab742ddd6f039e5ccee33378c7a195c9e9af34cee58396",
+    "ServerAdoption.java": "b680aa75fb6e5b12a3d73b4f90468c2a989e5a562e63e09ce16271d8658d0b2a",
+    "ServerBackup.java": "54dad17ff64e923a7a8acd235b1c91e8bee89abcce8da2c458841add08bcba8b",
+    "ServerEntry.java": "cf6d418ede6d22399f8f16cebf0dbfa1b184db41fcdd13abd2f8517a9f86312d",
+    "ServerPlatform.java": "c0fc6dda6caf78f1ddd1bd8d39580ce4f6c3ebdb27f399d0ea191f90cfbabdc7",
+    "ToolMaintenance.java": "a5e46d90878ae6944b9550b8f57eedf4487c4d997cbae606c166ecc17034b6aa"
+  },
+  "build": "Python 3.11+; Temurin 21.0.13+9 targeting Java 21; python build.py --jdk <JDK> --output <NEW-output>",
+  "documentation_adaptation": {
+    "COMPANION-CONTROLLER.md": {
+      "before": "2ef5abc5ed1bc32a884ffacabc930b1d6c66386defbd060d44fadbde2f91d539",
+      "after": "371c43fac96dea2b3f2eaae1dd8766af54c630d5d89e8cd151871b4ca27d9e19",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "COMPANION-UI.md": {
+      "before": "bec38b9f71ae8dd427852b07e09e39fcf265d54b57791868f27e8a629939af0d",
+      "after": "24418c941e0951a388b470b121667c6420281a77a314a41524039eb11ddec0ea",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "CONFIG-POLICY.md": {
+      "before": "9293df22446b47233a3c03a8b9e658817cd945fa7bc67d3ba987c39a38b876b1",
+      "after": "cf79cad19daba9996a9d363a2f084644cb82fbfc934ac2bdbf2a6bcfa2e26f97",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "INSTALL-STATE.md": {
+      "before": "c19c0ef981e07fc69bf71f804a3d4b4ab4b7135dd616e74367289abb12e6f509",
+      "after": "a7ccf7e1ec431411b5e01f04d9a1ce15fa1115f60cc3d0acc161db05fc4d6a3b",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "PRISM-ONBOARDING.md": {
+      "before": "03becdb213869d62d062adf6294b34394ef1cdc4be01479af8af306f41c43ae8",
+      "after": "82a63bc0d538dcfd63f4e0e3fbdfa1ea3bfcc318d283fd61cff07cabe80de8d7",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "PRISM-PLATFORM.md": {
+      "before": "a5ec179460adc2aad72c329ddd50ca78bc9b00e2a7780dd03a09585cf26e75a9",
+      "after": "e932c6c35f36aa6ecb731c37ad851c3d2d4d00e6f303c5e2a8aeab3c9318d3ee",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "README.md": {
+      "before": "9f3e73f120dd1d58866d5be542f3e19f90c86ce7a0747634e512b79e127a0b2a",
+      "after": "4bf7f75fc5cf18eba2a329971ae4b0535bf7dece6ac5488273736e1527777a7d",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "SERVER-PLATFORM.md": {
+      "before": "c4a7c590a09e152d26025ba4e366e4a4f66dce1519450ebd3135c64c6b7689f2",
+      "after": "8c6591ca54066532998d6c5d3ac0d1c42711721dff6bb8ade80f87188fb55ea6",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "TARGET-SCHEMA.md": {
+      "before": "a58ca44fd95d0481933385eb230ba147d1be6bb9d030713ebfee9b8251e9cd34",
+      "after": "2531d928340456d67e06e621c9918c63596ac66bd0f71ea40dba43738268fc12",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    },
+    "TOOL-MAINTENANCE.md": {
+      "before": "8ffea36dd11116c3c76b8fd2e7747e93a6c429301ca1b043cca586d250c35dea",
+      "after": "2906c2ca0bd76b6a66fbd6782ea40a3a2e9da28471e300331b41fb55a9ad1607",
+      "scope": "Original technical documentation: replace private task-number vocabulary"
+    }
+  },
+  "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
+  "bootstrap": "Not locally authored or modified; separate pinned unchanged packwiz tool bundle and scoped provenance",
+  "export_allowlist": [
+    "COMPANION-CONTROLLER.md",
+    "COMPANION-UI.md",
+    "CONFIG-POLICY.md",
+    "CompanionController.java",
+    "CompanionWindow.java",
+    "ConfigPolicy.java",
+    "INSTALL-STATE.md",
+    "InstallState.java",
+    "LICENSE",
+    "MAINTENANCE.txt",
+    "PRISM-ONBOARDING.md",
+    "PRISM-PLATFORM.md",
+    "PROVENANCE.json",
+    "PackwizAdapter.java",
+    "PracticalUpdate.java",
+    "PrismOnboarding.java",
+    "PrismPlatform.java",
+    "README.md",
+    "ReleaseTarget.java",
+    "ReleaseTransport.java",
+    "RequiredOptions.java",
+    "RequiredProperties.java",
+    "RequiredToml.java",
+    "SERVER-BACKUP.md",
+    "SERVER-ENTRY.md",
+    "SERVER-PLATFORM.md",
+    "ServerAdoption.java",
+    "ServerBackup.java",
+    "ServerEntry.java",
+    "ServerPlatform.java",
+    "TARGET-SCHEMA.md",
+    "TOOL-MAINTENANCE.md",
+    "ToolMaintenance.java",
+    "build.py",
+    "prism_onboarding.py",
+    "selected-policy.mca",
+    "update-server.cmd"
+  ],
+  "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds"
+}

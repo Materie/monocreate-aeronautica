@@ -1,0 +1,101 @@
+MonoCreate Aeronautica — client/server tool maintenance
+Original Materie work with AI assistance, 2026-12-05–06. MIT for this text only.
+
+Use this bundled guide, not a command or guide URL supplied by an update offer.
+This is the exception for an unsupported stable-entry/JVM/protocol/packwiz change.
+Routine client updates use the companion's preview and Update now consent.
+Dedicated server admins: use the SERVER section below, not the Prism steps.
+
+1. You may postpone. A verified complete old installation stays playable unchanged.
+   An empty, mixed, unknown or interrupted installation is NOT made playable by
+   postponing. Disabled checking and offline Play must acquire no updater tools.
+   If a handoff failed, first close all updater processes and resolve its retained
+   handoff record; also inspect backend pending/backup state before Play/retry.
+
+2. Record the SAME Prism instance folder, installed identity and shown installed/
+   required stable, updater, Java, bootstrap and installer versions. Record unknown
+   values as unknown; do not guess. Keep the diagnostic stage, exact tool hash,
+   accepted target/attempt and local child log.
+   Close this instance's game, companion, updater and other tool-holding processes.
+   Close Prism before replacing stable-entry/hook components.
+   Do not import a new instance and do not overwrite a running Windows JAR.
+
+3. Obtain the maintenance bundle for that exact accepted release ONLY through the
+   release distribution you already trust from setup. Compare its published pinned
+   identity and inspect its exact replacement file list, source and notices.
+   This staged implementation has NO approved hosted endpoint or maintenance bundle.
+   Until one exists, stop here: do not use a random URL or an unrelated latest tool.
+   Never enable stock packwiz bootstrap self-update to bypass incompatibility.
+
+4. The supplied compatible bundle must identify each affected file and hash and any
+   exact Prism hook/settings fields. Before changing them, save their bytes (or
+   recorded absence), relevant checking preferences/state records and installed
+   identity in a private external recovery folder. Retain previous versioned tools,
+   attempt directories, logs and recovery information; do not clean them up.
+   This limited tool backup is NOT a world backup or a solo-world copy requirement.
+
+5. Replace ONLY the bundle's specifically listed stable-entry/hook components in
+   the SAME instance with ALL affected processes stopped. Expected stable entry is
+    .mca/entry/companion.jar (inside the instance's .minecraft folder); target
+    updaters use new, hash-pinned names under .mca/tools/.
+   These layout names alone are NOT a release-specific replacement allowlist.
+   Never replace/delete worlds, mods/configs, player extras, installed identity,
+   packwiz.json, pending/recovery state, checking preferences, Java selections,
+   account/global Prism files or unrelated instance settings.
+   Preserve checking preferences byte-for-byte; maintenance must not enable checks.
+
+6. Reopen that SAME instance. Maintenance alone must not accept/commit a release,
+   clear backend pending or apply configuration policy. Preview/check again and
+   explicitly accept the exact supported target. An old acceptance is not reusable.
+   If still incompatible, keep diagnostics and stop; never substitute a latest tool.
+   Tool start/acquisition failures: correct the named cause, inspect state, explicitly
+   recover the handoff after tools close, then preview/accept again.
+   Possible pack mutation: follow the retained backend backup's RESTORE.txt and
+   verified recovery flow. Do not blindly retry or clear pending by hand.
+
+7. If manual tool replacement fails, close affected processes and restore ONLY its
+   backed-up tool/hook preimages, including recorded absence. Verify the previous
+   complete installation before Play. Restoring a launcher is not pack/world
+   rollback. Preserve later personal edits separately before any manual restore.
+
+Exact hosted bundle identities, release allowlists and Prism hook instructions
+must accompany an approved distribution; they are not invented by this guide.
+No automatic rollback, hostile-writer protection or successful live trial claimed.
+
+SERVER — manual stable-entry/tool compatibility exception
+
+Routine supported dedicated operations use update-server.cmd and its exact-target
+preview/explicit consent, never client hooks or the retained legacy/adoption CLI.
+Keep the SAME server root, world and installed identity. Never reset/import a world
+to repair tooling. Stop server, every updater and all writers before maintenance.
+
+Record installed/required Java, stable/handoff/updater, bootstrap/installer versions,
+exact accepted release/envelope/descriptor, attempt and child log. Unsupported
+schema/tool/installer/platform errors are not permission to bypass checks.
+Use only an explicitly trusted release-specific maintenance bundle with exact
+replacement filenames/hashes, compatible Java requirements, matching source and
+notices. NO such hosted bundle is currently approved; until available, stop.
+Never follow a random offer-selected guide URL or turn on bootstrap self-update.
+
+Before replacement, privately back up the exact entry command/updater JAR bytes
+(or absence), any affected tool files, installed identity, handoff/pending state
+and logs. Keep versioned .mca/tools/ JARs and all existing backups. Do not overwrite
+a running Windows JAR. Replace ONLY the reviewed entry/tool allowlist OUTSIDE the
+server root where packaged. Do not rewrite mods/configs, worlds, launch/JVM/16 GB
+choices, EULA, packwiz ledger, private/admin files or backup/recovery metadata.
+A stable-entry tool backup is NOT the coherent world+installation update backup.
+
+Run update-server.cmd --status "<server directory>" to inspect local state offline.
+If handoff failed, inspect its log and the affected backup's RESTORE.txt. For possible
+mutation, manually restore and verify every ordinary/supplemental inventory row,
+or restore the complete coherent world+matching installation as one set using its
+RESTORE.txt. Do not merge snapshots or blindly clear pending/active files.
+Only then use update-server.cmd --recover "<server directory>" with STOPPED and
+RECOVER. It acknowledges verified state; it does NOT restore or start anything.
+
+After tool replacement/recovery, request a NEW exact-target preview and consent.
+Maintenance alone never accepts a release, applies configuration or starts server.
+On failed tool replacement, restore only its backed-up entry/tool preimages, keep
+diagnostics and verify old installation state. Preserve later edits separately.
+Restoring tooling/binaries cannot reverse world changes. Actual backup/update and
+runtime acceptance remain separately authorized; this is not a safety guarantee.

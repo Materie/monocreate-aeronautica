@@ -1,0 +1,209 @@
+{
+  "scope": "Selected bootstrap/installer scoped notice bundle; NOT publication approval",
+  "previous_supplement_manifest_sha256": "0f7dc528b167d6dee8c56a20d4e8e5165e2f0d0504dd9116a4f0f54b2c2a9eda",
+  "source_text_acquisition_sha256": "651093c4faa45b870ac6608d2dcd110dde28ab957caca50265e1c12be6b9ee84",
+  "kotlin_source_commit": "ea836fd46a1fef07d77c96f9d7e8d7807f793453",
+  "protobuf_source_commit": "bba83652e1be610bdb7ee1566ad18346d98b843c",
+  "binary_scope_observations": {
+    "protobuf_class_entries": 68,
+    "pcollections_class_entries": 6
+  },
+  "source_pairing_references": {
+    "kotlin-license-inventory.md": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/README.md",
+      "sha256": "58bac0f5d50dcf634ae5ae3d2a39f3bff6ff3a88bbaf76b2b20607e950a269b0",
+      "bytes": 17357,
+      "scope": "Private applicability evidence; not exported",
+      "bundle": false
+    },
+    "kotlin-protobuf-build.gradle.kts": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/dependencies/protobuf/build.gradle.kts",
+      "sha256": "92debe7fde2cbadc3db73d6f7688fca847b70f70bf4823ecb244c73d68c7b544",
+      "bytes": 120,
+      "scope": "Private version evidence; Apache-2.0 source, not exported",
+      "bundle": false
+    },
+    "kotlin-protobuf-relocated.gradle.kts": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/dependencies/protobuf/protobuf-relocated/build.gradle.kts",
+      "sha256": "a955c6e5f3353f9b7e6973304e8678522c70e2dee155223f7d7eec1c29b229df",
+      "bytes": 2121,
+      "scope": "Private relocation evidence; Apache-2.0 source, not exported",
+      "bundle": false
+    },
+    "kotlin-protobuf-lite.gradle.kts": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/dependencies/protobuf/protobuf-lite/build.gradle.kts",
+      "sha256": "276fc7ee4206abeab7cf4d49d382203914f6db09100a46773d409b108820cea1",
+      "bytes": 3833,
+      "scope": "Private lite-filter evidence; Apache-2.0 source, not exported",
+      "bundle": false
+    },
+    "kotlin-reflect.gradle.kts": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/libraries/reflect/build.gradle.kts",
+      "sha256": "058d3d9935a67d1fa8500304ccd3154212590a6b89056dab24bf10c6fef33b88",
+      "bytes": 7989,
+      "scope": "Private embedding/relocation evidence; Apache-2.0 source, not exported",
+      "bundle": false
+    }
+  },
+  "files": {
+    "tool-notices/licenses/4koma-1.1.0-MIT.txt": {
+      "sha256": "cc862e111aea84f240553f5757a5170f1d4cedd45721c5de5249ee74e9fea616",
+      "length": 1069,
+      "source": "https://raw.githubusercontent.com/valderman/4koma/edb8ae62729a76ee6c8f7904565abe6d066f67b4/LICENSE",
+      "transformation": "none; exact bytes",
+      "license_scope": "MIT for 4koma own code, not its ANTLR/Kotlin dependencies"
+    },
+    "tool-notices/licenses/MPL-2.0.txt": {
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "length": 16726,
+      "source": "https://www.mozilla.org/media/MPL/2.0/index.txt",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/licenses/antlr-4.10.1-LICENSE.txt": {
+      "sha256": "b1b379fcaf3219593a4c433feb1b35c780bed23fafaae440b1ae2771a9521e3a",
+      "length": 2699,
+      "source": "https://raw.githubusercontent.com/antlr/antlr4/44d87bc1d130c88aa452894aa5f7e2f710f68253/LICENSE.txt",
+      "transformation": "none; exact bytes",
+      "license_scope": "BSD-3-Clause ANTLR runtime; root file also retains separately scoped JS MIT notice, not a claim JS is bundled"
+    },
+    "tool-notices/licenses/bootstrap-MIT.txt": {
+      "sha256": "feb87a2e0c305de3464cc44077da5393c52d8ca6362d37427157d04ec6f4510d",
+      "length": 1057,
+      "source": "https://raw.githubusercontent.com/packwiz/packwiz-installer-bootstrap/fc4cd603d04d08c09fcd83cadb9ceedf776831e7/LICENSE",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/licenses/installer-MIT.txt": {
+      "sha256": "a15b722afd9d249a079c7e462ce96d20b401349e911860ca1853eaf7680e8a94",
+      "length": 1063,
+      "source": "https://raw.githubusercontent.com/packwiz/packwiz-installer/7420866dfc6ae1f68079a166e9804b7ec31a59ca/LICENSE",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/licenses/minimal-json-0.9.5-MIT.txt": {
+      "sha256": "2c694bf3dc1665bde8f642f3234734762228028ef42cc4ad743acf98c3161e18",
+      "length": 1063,
+      "source": "https://raw.githubusercontent.com/ralfstx/minimal-json/0.9.5/LICENSE",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/licenses/okhttp-4.10.0-Apache-2.0.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "length": 11358,
+      "source": "https://raw.githubusercontent.com/square/okhttp/parent-4.10.0/LICENSE.txt",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/notices/bootstrap-Apache-2.0.txt": {
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "length": 11358,
+      "source": "bootstrap-0.0.3.jar!/META-INF/LICENSE.txt",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/notices/bootstrap-Commons-CLI-NOTICE.txt": {
+      "sha256": "50cd32044ea2b50bbca3b71113d7c699ed6ea98e117eac3ad5eb353d85bafe37",
+      "length": 172,
+      "source": "bootstrap-0.0.3.jar!/META-INF/NOTICE.txt",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/notices/installer-Commons-CLI-1.5.0-NOTICE.txt": {
+      "sha256": "1e35e43eaa6d8824db13506525cdf7ab6dfc67b61306cc2a99b394fd5faa77b6",
+      "length": 173,
+      "source": "https://raw.githubusercontent.com/apache/commons-cli/e81a871025cd2dd5bc1d3b473c3c495533e7b8f4/NOTICE.txt",
+      "transformation": "none; exact bytes",
+      "license_scope": "Apache-2.0 NOTICE; installer CLI 1.5.0 only"
+    },
+    "tool-notices/notices/installer-bundled-LICENSES.md": {
+      "sha256": "8b450772a77f7705b67043e29dcc6bc8e6a93121c087390cdfb38b19df28ceef",
+      "length": 13839,
+      "source": "installer-0.5.14.jar!/META-INF/LICENSES.md; matches pinned installer source resource",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/notices/okhttp-publicsuffix-NOTICE.txt": {
+      "sha256": "8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a",
+      "length": 218,
+      "source": "installer-0.5.14.jar!/okhttp3/internal/publicsuffix/NOTICE",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/source/public_suffix_list.dat": {
+      "sha256": "cbbaa4b3ff5a9683c86c43ac1739dd9dc937fd0464f5e301aeb4728600581e4e",
+      "length": 220051,
+      "source": "https://raw.githubusercontent.com/square/okhttp/16ca1d46c66a3a9244d7634447281da1dd96b9c7/okhttp/src/test/resources/okhttp3/internal/publicsuffix/public_suffix_list.dat",
+      "transformation": "none; exact bytes"
+    },
+    "tool-notices/licenses/protobuf-2.6.1-LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/protocolbuffers/protobuf/bba83652e1be610bdb7ee1566ad18346d98b843c/LICENSE",
+      "sha256": "31c7505c31a1ea8557a5362cd69946dc9f5ee80fac8fa1d1b1531c08530497b0",
+      "bytes": 1732,
+      "scope": "BSD-3-Clause, protobuf runtime; binary redistribution notice",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tool-notices/licenses/kotlin-1.7.10-LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "scope": "Apache-2.0, Kotlin own code",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tool-notices/licenses/kotlin-1.7.10-COPYRIGHT.txt": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/COPYRIGHT.txt",
+      "sha256": "304cd64bed1179cf85590f0aa7a87f4616fc1d8ce495bd89f8d04a6f988ff4a6",
+      "bytes": 647,
+      "scope": "Kotlin own-code attribution",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tool-notices/licenses/pcollections-MIT.txt": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/third_party/pcollections_LICENSE.txt",
+      "sha256": "3abc444dcd1b1b80ac27ed4824fa4cfc86da5e5028ebd58bad3333df37cfe78d",
+      "bytes": 1057,
+      "scope": "MIT, kotlin.reflect.jvm.internal.pcollections only",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tool-notices/licenses/kotlin-guava-Apache-2.0.txt": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/third_party/guava_license.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "scope": "Apache-2.0, Kotlin unsigned helpers derived from Guava",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tool-notices/licenses/kotlin-gwt-Apache-2.0.txt": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/third_party/gwt_license.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "scope": "Apache-2.0, Kotlin collection routines derived from GWT",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tool-notices/licenses/kotlin-boost-1.0.txt": {
+      "url": "https://raw.githubusercontent.com/JetBrains/kotlin/ea836fd46a1fef07d77c96f9d7e8d7807f793453/license/third_party/boost_LICENSE.txt",
+      "sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+      "bytes": 1337,
+      "scope": "BSL-1.0, scoped Kotlin math attribution; not compiler/JS inclusion",
+      "bundle": true,
+      "transformation": "none; exact upstream bytes"
+    },
+    "tools/bootstrap-0.0.3.jar": {
+      "sha256": "a8fbb24dc604278e97f4688e82d3d91a318b98efc08d5dbfcbcbcab6443d116c",
+      "bytes": 98989,
+      "transformation": "unchanged official acquired binary",
+      "source": "https://github.com/packwiz/packwiz-installer-bootstrap",
+      "version": "0.0.3",
+      "own_code_license": "MIT; dependencies individually scoped in tool-notices"
+    },
+    "tools/installer-0.5.14.jar": {
+      "sha256": "c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598",
+      "bytes": 4378828,
+      "transformation": "unchanged official acquired binary",
+      "source": "https://github.com/packwiz/packwiz-installer",
+      "version": "0.5.14",
+      "own_code_license": "MIT; dependencies individually scoped in tool-notices"
+    },
+    "tool-notices/THIRD-PARTY-TOOLS.md": {
+      "sha256": "34e36f9d59466712eb2499cf043a84d47310bc3084cb27024669ea94e3400743",
+      "source": "Original Materie/AI-assisted scoped explanation, 2026-12-01"
+    }
+  },
+  "new_executable_downloads": 0,
+  "binary_execution": false
+}

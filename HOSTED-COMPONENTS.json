@@ -1,0 +1,248 @@
+{
+  "provenance": "Exact component identifiers/measurements; public verification recorded 2026-12-06",
+  "license": "Each component's own scoped licenses/notices/matching source; no blanket grant",
+  "repositories": {
+    "monocreate-aeronautica-loot-enchantment-caps": {
+      "destination": "Materie/monocreate-aeronautica-loot-enchantment-caps",
+      "tag": "v0.1.0",
+      "commit": "0a00e3cd9bef21a99addc84c8337c5168d5a285e",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/archive/0a00e3cd9bef21a99addc84c8337c5168d5a285e.zip",
+      "assets": {
+        "monocreate-aeronautica-loot-enchantment-caps-0.1.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.0/monocreate-aeronautica-loot-enchantment-caps-0.1.0-source.zip",
+          "sha256": "0807c676ef3f370f84e180d78d4e392a265e4be59be89e7b18a9b4bbbc4eb4f3",
+          "bytes": 33327,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-loot-enchantment-caps-0.1.0.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.0/monocreate-aeronautica-loot-enchantment-caps-0.1.0.jar",
+          "sha256": "25f51772a7d4fe1e07ea4f930cef1fc6e72e55db39b1c54c3f3edc9c12133690",
+          "bytes": 14870,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-dungeons": {
+      "destination": "Materie/monocreate-aeronautica-dungeons",
+      "tag": "v1.0.1",
+      "commit": "43e47958c34e8438e4bc2f0d78cb8b4708d397f7",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-dungeons/archive/43e47958c34e8438e4bc2f0d78cb8b4708d397f7.zip",
+      "assets": {
+        "monocreate-aeronautica-dungeons-1.0.1-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.1/monocreate-aeronautica-dungeons-1.0.1-source.zip",
+          "sha256": "824f410837cd980c3ac34966fdfc2795f90014ee16bdb73d5af2b38eb814076a",
+          "bytes": 36756,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-dungeons-1.0.1.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.1/monocreate-aeronautica-dungeons-1.0.1.jar",
+          "sha256": "7782cb5fcc6a37a8cbc62e714c55752793b59cdbe772d6fc900938df42ccd29b",
+          "bytes": 30101,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-enchantments": {
+      "destination": "Materie/monocreate-aeronautica-enchantments",
+      "tag": "v1.0.1",
+      "commit": "280ebaac7bb74185fd344a057647946e2f0824a9",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-enchantments/archive/280ebaac7bb74185fd344a057647946e2f0824a9.zip",
+      "assets": {
+        "monocreate-aeronautica-enchantments-1.0.1-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-enchantments/releases/download/v1.0.1/monocreate-aeronautica-enchantments-1.0.1-source.zip",
+          "sha256": "094173f48c4c637b820cf8c257f854b25fa13f669c192d5b2386e7bb031fd0a3",
+          "bytes": 27022,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-enchantments-1.0.1.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-enchantments/releases/download/v1.0.1/monocreate-aeronautica-enchantments-1.0.1.jar",
+          "sha256": "d8adbd7aedf85c92d74c5187686d2a10da03b2778d6e24661134fb3ef0a62b72",
+          "bytes": 15184,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-meteorites": {
+      "destination": "Materie/monocreate-aeronautica-meteorites",
+      "tag": "v1.0.1",
+      "commit": "abfa6b6ff0a8403c4f520d81556bd10e0bf0f82a",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-meteorites/archive/abfa6b6ff0a8403c4f520d81556bd10e0bf0f82a.zip",
+      "assets": {
+        "monocreate-aeronautica-meteorites-1.0.1-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.1/monocreate-aeronautica-meteorites-1.0.1-source.zip",
+          "sha256": "fb3479b6f52744a8d023d7218c763dae980f10788b1026656c5af17d7ae9a027",
+          "bytes": 26508,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-meteorites-1.0.1.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-meteorites/releases/download/v1.0.1/monocreate-aeronautica-meteorites-1.0.1.jar",
+          "sha256": "ac2c1fe10f7f81a42fc5374c5b37217dfe3c32acb7e9de000211b55e4626dccb",
+          "bytes": 16396,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-pack-compat": {
+      "destination": "Materie/monocreate-aeronautica-pack-compat",
+      "tag": "v1.1.0",
+      "commit": "af398edadfaff773c539bf931e6e5037df64f393",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-pack-compat/archive/af398edadfaff773c539bf931e6e5037df64f393.zip",
+      "assets": {
+        "monocreate-aeronautica-pack-compat-1.1.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.0/monocreate-aeronautica-pack-compat-1.1.0-source.zip",
+          "sha256": "e469ab95c49b8e57ba6f6eeb296367d992cecaecaf6c2243076d8c199d5bb7a3",
+          "bytes": 24450,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-pack-compat-1.1.0.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.0/monocreate-aeronautica-pack-compat-1.1.0.jar",
+          "sha256": "4acef7ea0c9d54ec6235868c3a838f6e08bc5256492e4a598cf28db725a8098e",
+          "bytes": 8457,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-villager-safety": {
+      "destination": "Materie/monocreate-aeronautica-villager-safety",
+      "tag": "v0.1.0",
+      "commit": "bbc8c95754fa5090db6fe61fa689b147b84d9c73",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-villager-safety/archive/bbc8c95754fa5090db6fe61fa689b147b84d9c73.zip",
+      "assets": {
+        "monocreate-aeronautica-villager-safety-0.1.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.0/monocreate-aeronautica-villager-safety-0.1.0-source.zip",
+          "sha256": "63d600383351ee7e4c278079b6439635f2908784b55c9930f374275f975ece1c",
+          "bytes": 14054,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-villager-safety-0.1.0.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.0/monocreate-aeronautica-villager-safety-0.1.0.jar",
+          "sha256": "10715d708685e80fc02652ec016845b7ee4359a2c1e590dc22f96752fd3f75b4",
+          "bytes": 4516,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-villages": {
+      "destination": "Materie/monocreate-aeronautica-villages",
+      "tag": "v1.6.12",
+      "commit": "2459af5e8141498884985ba509c53bc798f412d3",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-villages/archive/2459af5e8141498884985ba509c53bc798f412d3.zip",
+      "assets": {
+        "monocreate-aeronautica-villages-1.6.12-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.12/monocreate-aeronautica-villages-1.6.12-source.zip",
+          "sha256": "b57f662f38496300a503843436cad74340dfa427c19bac306f02488817087246",
+          "bytes": 166442,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-villages-1.6.12.jar": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.12/monocreate-aeronautica-villages-1.6.12.jar",
+          "sha256": "969a848795cb2acb80e076a8c6a7ad125dd89060f52d86c2d9d9c78cd5031637",
+          "bytes": 223425,
+          "http_status": 200
+        }
+      }
+    },
+    "villager-names-trade-cycling-compat": {
+      "destination": "Materie/villager-names-trade-cycling-compat",
+      "tag": "v1.0.1",
+      "commit": "17fe592c4fef91fcf1b577b147c9e895285161d5",
+      "public_source_archive": "https://github.com/Materie/villager-names-trade-cycling-compat/archive/17fe592c4fef91fcf1b577b147c9e895285161d5.zip",
+      "assets": {
+        "villager-names-trade-cycling-compat-1.0.1-source.zip": {
+          "url": "https://github.com/Materie/villager-names-trade-cycling-compat/releases/download/v1.0.1/villager-names-trade-cycling-compat-1.0.1-source.zip",
+          "sha256": "aad73bf7744d378a0a2cb392f06e3767e7792409a9cce31856a6f776dd33c918",
+          "bytes": 19850,
+          "http_status": 200
+        },
+        "villager-names-trade-cycling-compat-1.0.1.jar": {
+          "url": "https://github.com/Materie/villager-names-trade-cycling-compat/releases/download/v1.0.1/villager-names-trade-cycling-compat-1.0.1.jar",
+          "sha256": "ed40bd37738614addaabd45296d443dab5913babdb413a669eef437386aa44e4",
+          "bytes": 6234,
+          "http_status": 200
+        }
+      }
+    },
+    "monocreate-aeronautica-overrides": {
+      "destination": "Materie/monocreate-aeronautica-overrides",
+      "tag": "v1.0.0",
+      "commit": "794c89c32f61b18f289ade5877b67d51a5c2046c",
+      "public_source_archive": "https://github.com/Materie/monocreate-aeronautica-overrides/archive/794c89c32f61b18f289ade5877b67d51a5c2046c.zip",
+      "assets": {
+        "monocreate-aeronautica-artifacts-controls-1.0.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-artifacts-controls-1.0.0-source.zip",
+          "sha256": "070900f363447581876ca829cc73004f0d092bd10e214c2677c1e7675c885eae",
+          "bytes": 32204,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-artifacts-controls-1.0.0.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-artifacts-controls-1.0.0.zip",
+          "sha256": "36d89fa5d703bc0ee0b91bcc4fbe95f53f2624e19cce2f36c046d24eac1a1369",
+          "bytes": 24763,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-create-food-compat-1.0.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-create-food-compat-1.0.0-source.zip",
+          "sha256": "997f9a80cb77c1100fe9bb49e9b4f752a1330fbeef04169f0209a144824f9ed1",
+          "bytes": 21428,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-create-food-compat-1.0.0.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-create-food-compat-1.0.0.zip",
+          "sha256": "0672041794b3f5e3af131bdf00be3c7bbb5f7334b05dce6169f889080ce381dc",
+          "bytes": 14933,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-recipe-raid-controls-1.0.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-recipe-raid-controls-1.0.0-source.zip",
+          "sha256": "2de4bedd6606cae7ef08b27eb6d4978789b2540bc07f3afd982413c317f5817c",
+          "bytes": 22454,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-recipe-raid-controls-1.0.0.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-recipe-raid-controls-1.0.0.zip",
+          "sha256": "2146315bc66b1145159daea4ef3c7d4b3f01692d7d87e1a6d2a5e35f761b1d28",
+          "bytes": 16126,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-tide-compat-1.0.0-source.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-tide-compat-1.0.0-source.zip",
+          "sha256": "fc3133332ec4afdd426cbc25e3cf7d7e9eaa92f84d622d89eb3620a207dc5f91",
+          "bytes": 22286,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-tide-gates-1.0.0.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-tide-gates-1.0.0.zip",
+          "sha256": "6cd73936e0d06cd3708f6d2deb09bd111b8903ccc3b52601f886eb32a68adf99",
+          "bytes": 12803,
+          "http_status": 200
+        },
+        "monocreate-aeronautica-tide-notes-1.0.0.zip": {
+          "url": "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-tide-notes-1.0.0.zip",
+          "sha256": "552a2c101cf549db8ca14e0414b11c4840434bccc26d3de40c0e2514e54743a9",
+          "bytes": 11852,
+          "http_status": 200
+        }
+      }
+    },
+    "wandering-traders-expanded": {
+      "destination": "Materie/wandering-traders-expanded",
+      "tag": "v1.0.3",
+      "commit": "58b0e2789a60acc9f263104f4549d6b5725c9f78",
+      "public_source_archive": "https://github.com/Materie/wandering-traders-expanded/archive/58b0e2789a60acc9f263104f4549d6b5725c9f78.zip",
+      "assets": {
+        "wandering-traders-expanded-1.0.3-source.zip": {
+          "url": "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.3/wandering-traders-expanded-1.0.3-source.zip",
+          "sha256": "8f19e4ad2e1d53ac456d545cb6bc12d2ed7160dd4ff8957809f20d4e77e04437",
+          "bytes": 39009,
+          "http_status": 200
+        },
+        "wandering-traders-expanded-1.0.3.jar": {
+          "url": "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.3/wandering-traders-expanded-1.0.3.jar",
+          "sha256": "8dd4d7574c82f084bd7b3ae0177c77eb5f5e8af9e84f3892941b6cd21b5ff40c",
+          "bytes": 34772,
+          "http_status": 200
+        }
+      }
+    }
+  }
+}
