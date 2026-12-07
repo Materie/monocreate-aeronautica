@@ -35,7 +35,20 @@ Do not modify a published release's notes to describe a later version. Correctio
 to factual errors are appropriate; identify material corrections rather than
 silently changing the stated validation or compatibility scope.
 
-## Release 1.2.4 and testing decision
+## Release 1.2.5 and testing decision
+
+1.2.5 changes only the client JEI script and its graph pins, matching pack source
+and release metadata/documentation. Server graphs, updater/source, setup bundles,
+dependencies and admin tools remain byte-identical to 1.2.4. Use
+`release/hotfix.py` and `release/verify_hotfix.py` for this exact baseline update.
+The existing 1.2.4 tools already support this managed script destination; no new
+engine capability or manual tool replacement is required.
+
+The owner chose post-publication live testing. Regression and packaging checks
+do not establish actual in-game JEI acceptance. Publication still requires
+separate explicit approval for the destination and contents.
+
+## Historical 1.2.4 assembly
 
 The JEI cleanup and coconut-milk recipe correction are collected in version 1.2.4.
 The combined

@@ -23,6 +23,9 @@ copies of upstream recipes.
 The runtime checks both IDs in the current client recipe manager. Absent
 candidates are harmless. Missing counterparts or changed recipe types are
 logged and left visible. Disabled foods reduce the actual visible count.
+Recipe types are compared by their string identifiers: interface-backed wrappers
+can lack Java's `Object.equals` method even though the underlying object has it.
+This comparison also supports string-valued bridges.
 These checks cannot prove that another integration has not already hidden the
 retained entry; staged in-game recipe/use searches remain an acceptance check.
 
@@ -103,7 +106,8 @@ Additional Java fixtures under `tests/`:
   new external test-directory path. Tests exact-path bounds and safe refusal.
 - `RhinoViewerTest.java`: compile/run against the pinned unchanged Rhino JAR plus
   its standard FastUtil/Gson runtime libraries. Pass generated JS and source TSV.
-  Exercises all 1,044 rules, real Java Optional/record/type wrapping and the
+  Exercises all 1,044 rules, interface-backed recipe types without exposed
+  `Object.equals`, real Java Optional/record wrapping and the
   Context-first/array call shape used by KubeJS. It is not a Minecraft launch.
 - `PackwizScriptTest.java`: compile/run against rebuilt updater classes. Pass
   staged client graph, reviewed bootstrap/installer tools directory, and a new

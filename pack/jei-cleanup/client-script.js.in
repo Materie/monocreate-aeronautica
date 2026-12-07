@@ -45,8 +45,10 @@ RecipeViewerEvents.removeRecipes(event => {
       continue
     }
     var retained = manager.byKey(ResourceLocation.parse(pair[2]))
+    // Interface-backed RecipeType wrappers need not expose Object.equals.
+    // Compare stable type identifiers; this also supports string-valued bridges.
     if (!retained.isPresent() ||
-        !candidate.get().value().getType().equals(retained.get().value().getType())) {
+        String(candidate.get().value().getType()) !== String(retained.get().value().getType())) {
       skipped++
       console.warn('[MonoCreate JEI] Keeping ' + pair[1] + ': counterpart missing or recipe type changed.')
       continue

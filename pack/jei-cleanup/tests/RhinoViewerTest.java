@@ -9,7 +9,19 @@ import java.util.*;
 
 public final class RhinoViewerTest {
     public enum Kind { EXPECTED, CHANGED }
-    public record Recipe(Kind type) { public Kind getType() { return type; } }
+    // Minecraft Recipe.getType() returns an interface. Unlike an enum return type,
+    // its Rhino wrapper does not expose inherited Object.equals.
+    public interface RecipeTypeView {}
+    public static final class TypeValue implements RecipeTypeView {
+        private final String id;
+        public TypeValue(String id) { this.id = id; }
+        @Override public String toString() { return id; }
+    }
+    public record Recipe(Kind type) {
+        public RecipeTypeView getType() {
+            return new TypeValue(type == Kind.EXPECTED ? "create:crushing" : "test:changed");
+        }
+    }
     public record Holder(Recipe value) {}
     public static final class Manager {
         final Set<String> known = new HashSet<>();
@@ -53,6 +65,12 @@ public final class RhinoViewerTest {
             var console = { info: function(s) {}, warn: function(s) {} };
             """;
         cx.evaluateString(scope, preamble, "fixture", 1, null);
+        cx.evaluateString(scope, "var observedType = fixtureLevel.getRecipeManager().byKey('"
+            + rows.getFirst()[1] + "').get().value().getType();"
+            + "if (typeof observedType !== 'object' || typeof observedType.equals !== 'undefined'"
+            + " || String(observedType) !== 'create:crushing')"
+            + " throw Error('Fixture must reproduce interface wrapping without Object.equals');",
+            "bridge-shape", 1, null);
         cx.evaluateString(scope, script, "selected-viewer-script", 1, null);
         Event event = new Event();
         cx.addToScope(scope, "fixtureEvent", event);
@@ -66,9 +84,12 @@ public final class RhinoViewerTest {
         event.calls.clear(); level.manager.missing = null; level.manager.changed = rows.getFirst()[2];
         cx.evaluateString(scope, "callback(fixtureEvent)", "changed-type", 1, null);
         if (event.calls.size() != 1043) throw new AssertionError("Changed-type count " + event.calls.size());
+        event.calls.clear(); level.manager.changed = null;
+        cx.evaluateString(scope, "callback(fixtureEvent)", "viewer-rebuild", 1, null);
+        if (event.calls.size() != 1044) throw new AssertionError("Rebuild count " + event.calls.size());
         event.calls.clear();
         cx.evaluateString(scope, "fixtureLevel = null; callback(fixtureEvent)", "no-client-level", 1, null);
         if (!event.calls.isEmpty()) throw new AssertionError();
-        System.out.println("Selected Rhino engine passed: 1,044 rules, Java Optional/record/type interop, Context/array conversion, safety skips.");
+        System.out.println("Selected Rhino engine passed: 1,044 rules, RecipeType-style interface wrapping without Object.equals, Optional/record wrapping, Context/array conversion, safety skips and rebuild.");
     }
 }

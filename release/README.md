@@ -1,4 +1,29 @@
-# Reproduce the 1.2.4 release
+# Reproduce releases
+
+## 1.2.5 — client-only JEI hotfix
+
+Original hotfix assembler/verification work, 2026-12-08; scoped MIT under
+`updater/LICENSE`. Use the published 1.2.4 assets as the immutable baseline:
+
+```powershell
+python -B release/hotfix.py --base-assets "<downloaded v1.2.4 assets>" --output "<NEW external staging directory>"
+python -B release/verify_hotfix.py --stage "<staging directory>" --base-assets "<downloaded v1.2.4 assets>"
+```
+
+`baseline-v1.2.4.sha256` pins every inherited asset. Only the client script and
+its pack/index/payload pins, corresponding pack source, and release metadata/
+documentation change. The complete dedicated graph, updater/source, dependencies,
+Prism/Server setup ZIPs and admin tools are copied byte-for-byte from 1.2.4.
+No updater rebuild or manual tool refresh is necessary.
+
+Output folders and exact publication allowlists follow the layout below.
+The actual Rhino regression test reproduces the 1.2.4 `Object.equals` failure
+with an interface-valued recipe type; the corrected script passes the same test.
+Use the production role/bootstrap probes with the expected release/predecessor
+arguments for 1.2.5 and 1.2.4 respectively. No live installation/world operation
+is performed by this workflow.
+
+## 1.2.4 — original combined fixes
 
 Original Materie/AI-assisted assembler/guidance, 2026-12-07; scoped MIT under
 `updater/LICENSE`. Inherited dependency licenses and corresponding-source

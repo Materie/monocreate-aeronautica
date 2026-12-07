@@ -23,7 +23,9 @@ public final class ReleaseProbe {
         }
         var envelope = ReleaseTarget.inspect(Files.readAllBytes(candidate.resolve("envelope.mca")));
         String release = envelope.value("release");
-        require(release.equals("v1.2.4"), "Wrong release");
+        String expected = args.length > 4 ? args[4] : "v1.2.4";
+        String predecessor = args.length > 5 ? args[5] : "v1.2.3";
+        require(release.equals(expected), "Wrong release");
         ReleaseTarget.Source source = new ReleaseTarget.Source() {
             public byte[] read(String fixed, String name) throws IOException {
                 require(fixed.equals(release), "Moving source");
@@ -40,7 +42,7 @@ public final class ReleaseProbe {
         var client = ReleaseTarget.resolve(offer, ReleaseTarget.CLIENT, PrismOnboarding.capabilities(), source);
         var server = ReleaseTarget.resolve(offer, ReleaseTarget.SERVER, ServerEntry.capabilities(), source);
         for (var target : List.of(client, server))
-            target.supportsStart("v1.2.3", envelope.value("start.v1.2.3"));
+            target.supportsStart(predecessor, envelope.value("start." + predecessor));
         Path base = Files.createDirectory(Path.of(args[2]));
         Path instance = Files.createDirectory(base.resolve("synthetic-instance"));
         Path game = Files.createDirectory(instance.resolve(".minecraft"));
@@ -75,6 +77,6 @@ public final class ReleaseProbe {
                 require(entries.findAny().isEmpty(), "Read-only preview changed installation");
             }
         }
-        System.out.println("PASS exact 1.2.4 target resolution, all supplied asset hashes, both production role previews and 1.2.3 predecessor admission; no installation/game executed.");
+        System.out.println("PASS exact " + expected + " target resolution, all supplied asset hashes, both production role previews and " + predecessor + " predecessor admission; no installation/game executed.");
     }
 }

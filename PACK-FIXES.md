@@ -1,4 +1,18 @@
-# Recipe fixes and cleaner JEI — 1.2.4
+# JEI cleanup hotfix — 1.2.5
+
+Original Materie/AI-assisted correction, 2026-12-08; scoped MIT.
+
+The 1.2.4 client filter stopped on a recipe-type interface wrapper that did not
+expose Java's `Object.equals`. It now compares stable type identifiers instead.
+The selected Rhino regression fixture reproduces that precise failure and checks
+the corrected script against all 1,044 reviewed pairs and safety cases.
+
+Only the client display script changes. Server graphs, dependencies, the coconut
+recipe, updater/source and both setup bundles remain unchanged from 1.2.4.
+Existing clients can take the normal update; server admins do not need another
+server patch or tool refresh for this hotfix. In-game confirmation is still pending.
+
+## Original 1.2.4 recipe fixes
 
 Original Materie/AI-assisted guidance, 2026-12-07; scoped MIT.
 Upstream dependency licenses remain separate.

@@ -19,6 +19,7 @@ public final class BootstrapProbe {
     }
     public static void main(String[] args) throws Exception {
         Path stage = Path.of(args[0]), baseline = Path.of(args[1]);
+        String expected = args.length > 3 ? args[3] : "v1.2.4";
         Path base = Files.createDirectory(Path.of(args[2]));
         Path game = Files.createDirectory(base.resolve("synthetic-game"));
         Path entry = game.resolve(".mca/entry"); Files.createDirectories(entry);
@@ -34,7 +35,7 @@ public final class BootstrapProbe {
         byte[] wantedSource = Files.readAllBytes(stage.resolve("release-assets/updater-source.zip"));
         Map<String, byte[]> routes = Map.of(
             "/channel.mca", Files.readAllBytes(stage.resolve("release-assets/channel.mca")),
-            "/releases/download/v1.2.4/release-files.zip", Files.readAllBytes(stage.resolve("release-assets/release-files.zip")));
+            "/releases/download/" + expected + "/release-files.zip", Files.readAllBytes(stage.resolve("release-assets/release-files.zip")));
         List<String> requests = new ArrayList<>();
         HttpServer http = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         http.createContext("/", exchange -> {
@@ -68,10 +69,10 @@ public final class BootstrapProbe {
             require(Arrays.equals(oldJar, Files.readAllBytes(entry.resolve("companion.jar"))), "Previous JAR replaced");
             require(Arrays.equals(oldSource, Files.readAllBytes(entry.resolve("updater-source.zip"))), "Previous source replaced");
             require(!Files.exists(game.resolve(InstallState.INSTALLED)), "Bootstrap invented installed state");
-            require(requests.equals(List.of("/channel.mca", "/releases/download/v1.2.4/release-files.zip")), "Unexpected requests");
+            require(requests.equals(List.of("/channel.mca", "/releases/download/" + expected + "/release-files.zip")), "Unexpected requests");
         } finally {
             http.stop(0);
         }
-        System.out.println("PASS actual unchanged 1.2.3 bootstrap refreshes and activates the exact 1.2.4 companion/source over loopback; previous pair retained; no installation/game executed.");
+        System.out.println("PASS shipped bootstrap accepts the exact " + expected + " companion/source over loopback; previous pair retained; no installation/game executed.");
     }
 }

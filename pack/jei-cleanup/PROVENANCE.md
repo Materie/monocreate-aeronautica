@@ -53,6 +53,14 @@ identifiers are used for safe runtime checks. Inspected versions: KubeJS
 2101.7.2-build.381, Rhino 2101.2.7-build.85, JEI 19.70.0.469, Minecraft 1.21.1
 and NeoForge 21.1.266.
 
+The 1.2.5 client-script correction (2026-12-08) is original local logic prompted by a
+live KubeJS error: the RecipeType interface wrapper did not expose Java's
+`Object.equals`. Comparing string identifiers avoids that unavailable method.
+The selected Rhino engine reproduces this with an interface-valued return type;
+the earlier enum-only fixture incorrectly exposed Object methods. Node fixtures
+also cover string-valued and object-valued types.
+No user world, raw runtime capture or private client log is included in source.
+
 The updater ownership extension is separately original MIT work under
 `updater/LICENSE` and `updater/PROVENANCE.json`. Existing scoped licenses/notices
 for inherited pack components are unchanged. Nothing here authorizes publication.
