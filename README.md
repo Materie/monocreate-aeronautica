@@ -21,4 +21,7 @@ See [installation and updates](INSTALL.md) for details and
 [Releases](https://github.com/Materie/monocreate-aeronautica/releases) for
 version-specific changes.
 
+See the [changelog](CHANGELOG.md) for release history and pending changes.
+Contributors should follow the [release-notes workflow](RELEASING.md).
+
 Support: contact@materie.dev · [Licenses and source](DISTRIBUTION.md)

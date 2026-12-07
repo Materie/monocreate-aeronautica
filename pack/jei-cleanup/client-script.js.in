@@ -1,0 +1,59 @@
+// Original Materie/AI-assisted work, 2026-12-07. SPDX-License-Identifier: MIT
+/*
+ * Copyright (c) 2026 Materie
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+// Viewer-only: never removes a server recipe, item, or whole JEI category.
+// Generated from reviewed hide/keep pairs; rerun the audit before changing mod pins.
+RecipeViewerEvents.removeRecipes(event => {
+  const Minecraft = Java.loadClass('net.minecraft.client.Minecraft')
+  const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+  const level = Minecraft.getInstance().level
+  if (level == null) {
+    console.info('[MonoCreate JEI] No client level; no recipes hidden.')
+    return
+  }
+
+  const manager = level.getRecipeManager()
+  const pairs = /* MCA_REVIEWED_PAIRS */ []
+  let hidden = 0
+  let absent = 0
+  let skipped = 0
+  // Function-scoped loop bindings avoid Rhino's block-const reuse across iterations.
+  for (var index = 0; index < pairs.length; index++) {
+    var pair = pairs[index]
+    var candidate = manager.byKey(ResourceLocation.parse(pair[1]))
+    if (!candidate.isPresent()) {
+      absent++
+      continue
+    }
+    var retained = manager.byKey(ResourceLocation.parse(pair[2]))
+    if (!retained.isPresent() ||
+        !candidate.get().value().getType().equals(retained.get().value().getType())) {
+      skipped++
+      console.warn('[MonoCreate JEI] Keeping ' + pair[1] + ': counterpart missing or recipe type changed.')
+      continue
+    }
+    event.removeFromCategory(pair[0], [pair[1]])
+    hidden++
+  }
+  console.info('[MonoCreate JEI] Requested ' + hidden +
+    ' category-scoped hides; ' + absent + ' recipes absent; ' + skipped + ' kept for safety.')
+})

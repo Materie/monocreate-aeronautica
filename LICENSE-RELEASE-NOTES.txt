@@ -30,3 +30,7 @@ UPDATE-SUCCESSOR.md: original Materie/AI-assisted guidance, 2026-12-06, scoped M
 rc3 loader declaration repair guidance: original Materie/AI-assisted work, 2026-12-06; scoped MIT. Existing component licenses remain unchanged.
 
 1.2 delivery prose and Refresh-Entry.ps1: original Materie/AI-assisted work, 2026-12-06; MIT. Upstream scopes unchanged.
+
+CHANGELOG.md and RELEASING.md: original Materie/AI-assisted summaries and workflow,
+2026-12-07; scoped MIT. Historical summaries reference locally authored tagged
+release notes. No dependency code/resources or upstream material are relicensed.

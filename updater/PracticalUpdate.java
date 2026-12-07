@@ -15,6 +15,13 @@ import java.util.*;
 
 public final class PracticalUpdate {
     static final String STATE = ".mca-practical";
+    // Deliberately not a general kubejs/ ownership grant.
+    static final String JEI_SCRIPT = "kubejs/client_scripts/monocreate_jei_cleanup.js";
+    static boolean payloadName(String name) {
+        return name.startsWith("mods/") || name.startsWith("resourcepacks/")
+                || name.startsWith("shaderpacks/") || name.startsWith("moonlight-global-datapacks/")
+                || name.equals(JEI_SCRIPT);
+    }
     record Pin(String path, String algorithm, String hash) {}
     interface Backend { void run(Path backup) throws Exception; }
 
@@ -163,8 +170,7 @@ public final class PracticalUpdate {
         Set<String> union = new TreeSet<>(old.keySet());
         union.addAll(next.keySet());
         for (String name : union) {
-            if (!name.startsWith("mods/") && !name.startsWith("resourcepacks/")
-                    && !name.startsWith("shaderpacks/") && !name.startsWith("moonlight-global-datapacks/"))
+            if (!payloadName(name))
                 throw new IOException("Non-payload ownership refused: " + name);
             byte[] current = read(path(target, name));
             if (!old.containsKey(name) && current != null)

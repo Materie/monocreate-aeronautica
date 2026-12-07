@@ -5,6 +5,7 @@
   "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only.",
   "build": "Python 3.11+; Temurin 21.0.13+9 targeting Java 21; python build.py --jdk <JDK> --output <NEW-output>",
   "client_relocation_authorship": "Original Materie/AI-assisted completed-Prism-client relocation and error-label fix, 2026-12-07; MIT; no copied upstream implementation/resources; no server deployment",
+  "jei_script_payload_authorship": "Original Materie/AI-assisted exact-path client JEI script ownership extension, 2026-12-07; MIT. Other KubeJS files remain unowned/preserved; no upstream implementation copied.",
   "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
   "documentation_adaptation": {
     "COMPANION-CONTROLLER.md": {

@@ -1,0 +1,88 @@
+# Changelog
+
+User-facing changes are collected here. Unreleased changes are not part of a
+published version. See [the release workflow](RELEASING.md) for preparing notes.
+
+<!-- Original Materie/AI-assisted summaries, 2026-12-07; scoped MIT.
+Historical summaries reference this repository's tagged release notes.
+Upstream dependency licenses are unchanged. -->
+
+## Unreleased
+
+### Added
+
+- Client-side KubeJS support and its required dependencies for pack customization.
+
+### Changed
+
+- Reduce duplicate JEI crafting and crushing entries, especially from Create: Food,
+  while keeping the simpler crafting entries and distinct automation routes visible.
+  Recipes themselves remain available and unchanged.
+
+## [1.2.3] — Client installer rename fix
+
+### Fixed
+
+- Fix completed instances appearing uninstalled after their folder is renamed,
+  moved or copied.
+- Show a verification error instead of "Not installed" when installation state
+  cannot be verified.
+
+Mods, settings and server files are unchanged from 1.2.2; no server update is needed.
+
+## [1.2.2] — Streams Reflowing
+
+### Added
+
+- Streams Reflowing 2.17.5 on client and server.
+
+No automatic reflow commands or existing-world migration are performed.
+
+## [1.2.1] — Fresh Prism setup correction
+
+### Fixed
+
+- Detect installed Java 21 before starting the client installer.
+- Refresh the matching installer companion and source before checking pack-policy
+  compatibility.
+
+Gameplay content is unchanged from 1.2. Existing imports do not acquire the new
+launch hooks automatically; see this version's release instructions.
+
+## [1.2] — Pack tuning
+
+### Added
+
+- Dio's Pressure Plates and its required library.
+- Client-side glow-only Seamless Glowing Ores support with Fusion.
+- BetterF3 defaults for clients without an existing configuration.
+
+### Changed
+
+- Update VeinMiner and its enchantment addon to 2.14.1, and Distant Horizons to 3.4.0.
+- Disable VeinMiner metrics.
+- Use Java 21, ZGC and an 8 GiB maximum heap for fresh Prism imports, preserving
+  existing users' Java and memory choices.
+
+### Removed
+
+- Zombie Awareness.
+- The custom meteorite helper, restoring ordinary AE2 meteorite placement in new
+  terrain without regenerating existing worlds.
+
+Existing 1.1 installations require the entry-refresh procedure described in the
+1.2 release instructions.
+
+## [1.1] — Stable delivery
+
+- Initial stable delivery with Prism client setup and consent-based updates.
+- Manually initiated server setup and updates with backup and recovery safeguards.
+
+The public 1.1 release selects the tested rc3 target, so its installer identity
+continues to display rc3.
+
+[1.2.3]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.3
+[1.2.2]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.2
+[1.2.1]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.1
+[1.2]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2
+[1.1]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.1

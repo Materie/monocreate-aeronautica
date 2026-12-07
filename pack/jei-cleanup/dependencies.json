@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "provenance": "Original local dependency-selection record, Materie/AI-assisted, 2026-12-07. Official unchanged download references; upstream licenses remain separate.",
+  "baseline": {
+    "release": "v1.2.3",
+    "commit": "803225f18144ba06fc2ab3fe9cc61ab5cb4cf858",
+    "url": "https://github.com/Materie/monocreate-aeronautica/releases/download/v1.2.3/release-files.zip",
+    "sha256": "be753f593282e830e12a505e0916e10fa1a34c3da790a2e5981b30cdd7569984"
+  },
+  "dependencies": [
+    {
+      "slug": "kubejs",
+      "project_id": "umyGl7zF",
+      "version_id": "GDXCpKlp",
+      "version": "2101.7.2-build.381",
+      "filename": "kubejs-neoforge-2101.7.2-build.381.jar",
+      "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
+      "sha512": "f8286f9f371d0c1fb2b37e56b1dbb359dcfc5a9064a7384cbf6722450f5b5a77f05f55688d7a338b500a6f49590d51e3d3541664dfc0296e50fe573a34e5a529",
+      "sha256": "07d8cb7ac1f7ef81f17ae00bfd84c92c18ac0398e83e64a27d91717969316bc0",
+      "license": "LGPL-3.0-only",
+      "source": "https://github.com/KubeJS-Mods/KubeJS"
+    },
+    {
+      "slug": "rhino",
+      "project_id": "sk9knFPE",
+      "version_id": "cQ4POTah",
+      "version": "2101.2.7-build.85+Rhino-1.21",
+      "filename": "rhino-2101.2.7-build.85.jar",
+      "url": "https://cdn.modrinth.com/data/sk9knFPE/versions/cQ4POTah/rhino-2101.2.7-build.85.jar",
+      "sha512": "0a6c7f4410281aeb03b815ec03487a8e80a4d3dae013d81282e447bf9c08144ef57318af614ea6d40b7d9a8c25031c557890ec792a5895a82467c1643116f693",
+      "sha256": "e0e9b0e78edd380440266c0f4ea8d489dac851ef075a4566a66a6dae2f7bbb66",
+      "license": "MPL-2.0",
+      "source": "https://github.com/KubeJS-Mods/Rhino"
+    },
+    {
+      "slug": "better-advanced-tooltips",
+      "project_id": "iHLDc0eo",
+      "version_id": "uPFbnD32",
+      "version": "2101.1.0-build.5",
+      "filename": "better-advanced-tooltips-2101.1.0-build.5.jar",
+      "url": "https://cdn.modrinth.com/data/iHLDc0eo/versions/uPFbnD32/better-advanced-tooltips-2101.1.0-build.5.jar",
+      "sha512": "05b5cdad948d1735eab7a67a16aaf32814678c392014ec2ada61b8341c0ed1c1ac181cab1de9da3f2c4632592f4a1a5db254bd0543e6778897c8ccd260894142",
+      "sha256": "0f76d46f2f18eb67e67c7974170d7b27deb66473396461c8dc50d6949de1449b",
+      "license": "MIT",
+      "source": "https://github.com/latvian-dev/better-advanced-tooltips"
+    }
+  ]
+}

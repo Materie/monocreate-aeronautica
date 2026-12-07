@@ -206,6 +206,8 @@ public final class InstallState {
         require(checks.keySet().stream().noneMatch(p -> p.toLowerCase(Locale.ROOT).startsWith(DIR + "/")),
                 "State cannot verify itself");
         var target = identity(m.get("identity"));
+        require(!payloads.containsKey(PracticalUpdate.JEI_SCRIPT)
+                || target.role().equals(ReleaseTarget.CLIENT), "Installed JEI script is client-only");
         // Original client relocation fix, Materie/AI-assisted, 2026-12-07, MIT.
         // Completed Prism receipts describe installed content, not an immutable
         // filesystem address. Transactions/pending recovery remain path-bound.
@@ -300,8 +302,7 @@ public final class InstallState {
         }
     }
     private static void payloadPath(String p) throws IOException {
-        require(List.of("mods/", "resourcepacks/", "shaderpacks/", "moonlight-global-datapacks/")
-                .stream().anyMatch(p::startsWith), "Non-payload ownership: " + p);
+        require(PracticalUpdate.payloadName(p), "Non-payload ownership: " + p);
         installedPath(p);
     }
     /** Actual packwiz payload manifest, pinned by the selected complete role closure.
@@ -319,6 +320,8 @@ public final class InstallState {
             String[] p = line.split("\t", -1);
             require(p.length == 3 && Set.of("SHA-1", "SHA-256", "SHA-512").contains(p[1]), "Invalid payload manifest");
             payloadPath(p[0]);
+            require(!p[0].equals(PracticalUpdate.JEI_SCRIPT)
+                    || t.identity().role().equals(ReleaseTarget.CLIENT), "JEI script is client-only");
             require(out.put(p[0], p[1] + "|" + p[2]) == null, "Duplicate payload destination");
         }
         aliases(out.keySet()); require(!out.isEmpty(), "Empty role payload manifest");
@@ -382,7 +385,7 @@ public final class InstallState {
             String folded = p.toLowerCase(Locale.ROOT);
             require(!folded.startsWith(DIR + "/")
                     && List.of("mods/", "resourcepacks/", "shaderpacks/", "moonlight-global-datapacks/",
-                        "config/", "defaultconfigs/", "saves/").stream().noneMatch(folded::startsWith)
+                        "config/", "defaultconfigs/", "saves/", "kubejs/").stream().noneMatch(folded::startsWith)
                     && !config.observed().containsKey(p) && !names.contains(p)
                     && !Set.of("packwiz.json", "options.txt", "server.properties").contains(folded),
                     "Adapter affected path overlaps reserved ownership: " + p);
