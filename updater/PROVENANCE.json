@@ -1,84 +1,64 @@
 {
   "authorship": "Original Materie work with AI assistance, 2026-12-02 through 2026-12-06",
-  "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
-  "updater_jar_sha256": "e036fa79afe1d3d0d3eac79919182ce0840ce93ca940252787f5b6704594eb1e",
-  "java_source_sha256": {
-    "CompanionController.java": "a644424a2f257097d5bae4b9e3ea2710aa14128de0afe996c97d951803889d82",
-    "CompanionWindow.java": "a89aa5fae82e7d19302680d659adc25a6d12bf496e4c4c95efd2c8fde86b688d",
-    "ConfigPolicy.java": "7ad4fbc4755d52bda3b96d6daf4f74bf1f44c15706928f160bc22da04458cf0b",
-    "EntryBootstrap.java": "83cc666cae0e532fe2c87e0969432cd471d70980ab28c152e51f094d5fd21024",
-    "InstallState.java": "a8b08becb8a5c71d29782e82514d90f9bac72360d4c7b85c4e91788c7daeaa06",
-    "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
-    "PostReleaseSettings.java": "20d2bde4d008f78bcf298d63ce6f4ad381609e312a6bd6b6a26896205ab5bba9",
-    "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
-    "PrismOnboarding.java": "040051b5710d865aaaa6d60b71f0c35085bbe64cb2455c5ce562e04218d3b3e3",
-    "PrismPlatform.java": "a728b88169e897c946b72342bceb5761ba075bcbfea03475c109578dffd06bed",
-    "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
-    "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
-    "RequiredOptions.java": "a7e756f1cfbe40e3aad1394c6bd4b7f52a122a0e2feeafd42786d8784c0edcb0",
-    "RequiredProperties.java": "0e48973b00cd347353de1335d6ac337f67bd3b0c3d5eadd85c03190762791a6a",
-    "RequiredToml.java": "a6175a71dfe5de8f54ab742ddd6f039e5ccee33378c7a195c9e9af34cee58396",
-    "ServerAdoption.java": "b680aa75fb6e5b12a3d73b4f90468c2a989e5a562e63e09ce16271d8658d0b2a",
-    "ServerBackup.java": "54dad17ff64e923a7a8acd235b1c91e8bee89abcce8da2c458841add08bcba8b",
-    "ServerEntry.java": "809ea12b39d9731ae83459c71a0d87aabd1af7d96b6aa8a1d6bc8869a74ae496",
-    "ServerPlatform.java": "caf956b855cf35d7ea3120c0783626fa0e353399917cd1b2086dbf229b3df4ba",
-    "ToolMaintenance.java": "a5e46d90878ae6944b9550b8f57eedf4487c4d997cbae606c166ecc17034b6aa"
-  },
+  "bootstrap": "Not locally authored or modified; separate pinned unchanged packwiz tool bundle and scoped provenance",
+  "bootstrap_authorship": "Original Materie/AI-assisted Java/PowerShell/generator work, 2026-12-06; MIT; identifiers/interfaces only, no copied upstream implementation",
+  "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only.",
   "build": "Python 3.11+; Temurin 21.0.13+9 targeting Java 21; python build.py --jdk <JDK> --output <NEW-output>",
+  "client_relocation_authorship": "Original Materie/AI-assisted completed-Prism-client relocation and error-label fix, 2026-12-07; MIT; no copied upstream implementation/resources; no server deployment",
+  "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
   "documentation_adaptation": {
     "COMPANION-CONTROLLER.md": {
-      "before": "2ef5abc5ed1bc32a884ffacabc930b1d6c66386defbd060d44fadbde2f91d539",
       "after": "371c43fac96dea2b3f2eaae1dd8766af54c630d5d89e8cd151871b4ca27d9e19",
+      "before": "2ef5abc5ed1bc32a884ffacabc930b1d6c66386defbd060d44fadbde2f91d539",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "COMPANION-UI.md": {
-      "before": "bec38b9f71ae8dd427852b07e09e39fcf265d54b57791868f27e8a629939af0d",
       "after": "24418c941e0951a388b470b121667c6420281a77a314a41524039eb11ddec0ea",
+      "before": "bec38b9f71ae8dd427852b07e09e39fcf265d54b57791868f27e8a629939af0d",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "CONFIG-POLICY.md": {
-      "before": "9293df22446b47233a3c03a8b9e658817cd945fa7bc67d3ba987c39a38b876b1",
       "after": "cf79cad19daba9996a9d363a2f084644cb82fbfc934ac2bdbf2a6bcfa2e26f97",
+      "before": "9293df22446b47233a3c03a8b9e658817cd945fa7bc67d3ba987c39a38b876b1",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "INSTALL-STATE.md": {
-      "before": "c19c0ef981e07fc69bf71f804a3d4b4ab4b7135dd616e74367289abb12e6f509",
       "after": "a7ccf7e1ec431411b5e01f04d9a1ce15fa1115f60cc3d0acc161db05fc4d6a3b",
+      "before": "c19c0ef981e07fc69bf71f804a3d4b4ab4b7135dd616e74367289abb12e6f509",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "PRISM-ONBOARDING.md": {
-      "before": "03becdb213869d62d062adf6294b34394ef1cdc4be01479af8af306f41c43ae8",
       "after": "82a63bc0d538dcfd63f4e0e3fbdfa1ea3bfcc318d283fd61cff07cabe80de8d7",
+      "before": "03becdb213869d62d062adf6294b34394ef1cdc4be01479af8af306f41c43ae8",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "PRISM-PLATFORM.md": {
-      "before": "e932c6c35f36aa6ecb731c37ad851c3d2d4d00e6f303c5e2a8aeab3c9318d3ee",
       "after": "9445431acdd9d7880104d864e358fee33f13dc284bf825675453880c6bd17431",
+      "before": "e932c6c35f36aa6ecb731c37ad851c3d2d4d00e6f303c5e2a8aeab3c9318d3ee",
       "scope": "Original bounded 266 support/maintenance guidance"
     },
     "README.md": {
-      "before": "9f3e73f120dd1d58866d5be542f3e19f90c86ce7a0747634e512b79e127a0b2a",
       "after": "4bf7f75fc5cf18eba2a329971ae4b0535bf7dece6ac5488273736e1527777a7d",
+      "before": "9f3e73f120dd1d58866d5be542f3e19f90c86ce7a0747634e512b79e127a0b2a",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "SERVER-PLATFORM.md": {
-      "before": "8c6591ca54066532998d6c5d3ac0d1c42711721dff6bb8ade80f87188fb55ea6",
       "after": "553313770c69c708d59dbc5983ca8d39001d00dea45d16b5d2d3a7e76f261cac",
+      "before": "8c6591ca54066532998d6c5d3ac0d1c42711721dff6bb8ade80f87188fb55ea6",
       "scope": "Original bounded 266 support/maintenance guidance"
     },
     "TARGET-SCHEMA.md": {
-      "before": "a58ca44fd95d0481933385eb230ba147d1be6bb9d030713ebfee9b8251e9cd34",
       "after": "2531d928340456d67e06e621c9918c63596ac66bd0f71ea40dba43738268fc12",
+      "before": "a58ca44fd95d0481933385eb230ba147d1be6bb9d030713ebfee9b8251e9cd34",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     },
     "TOOL-MAINTENANCE.md": {
-      "before": "8ffea36dd11116c3c76b8fd2e7747e93a6c429301ca1b043cca586d250c35dea",
       "after": "2906c2ca0bd76b6a66fbd6782ea40a3a2e9da28471e300331b41fb55a9ad1607",
+      "before": "8ffea36dd11116c3c76b8fd2e7747e93a6c429301ca1b043cca586d250c35dea",
       "scope": "Original technical documentation: replace private task-number vocabulary"
     }
   },
-  "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
-  "bootstrap": "Not locally authored or modified; separate pinned unchanged packwiz tool bundle and scoped provenance",
+  "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds",
   "export_allowlist": [
     "BOOTSTRAP.md",
     "COMPANION-CONTROLLER.md",
@@ -123,9 +103,30 @@
     "selected-policy.mca",
     "update-server.cmd"
   ],
-  "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds",
-  "bounded_266_extension": "Original local Materie/AI-assisted code/docs, 2026-12-06, MIT; no upstream copied material. Offline acceptance only.",
+  "java_source_sha256": {
+    "CompanionController.java": "069d31675e4fc21f299e96133aa2427868902dd9c2a1ebf47fdd9ba78fc8bb49",
+    "CompanionWindow.java": "c02ec586d5230c8eb7b162e2e0cee816f6801473f6661ad54621dfecd1e49746",
+    "ConfigPolicy.java": "7ad4fbc4755d52bda3b96d6daf4f74bf1f44c15706928f160bc22da04458cf0b",
+    "EntryBootstrap.java": "83cc666cae0e532fe2c87e0969432cd471d70980ab28c152e51f094d5fd21024",
+    "InstallState.java": "01298e4d129924ea22248b13c688e9aad4aa6fc168f4f1b882ab4318b8d91789",
+    "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
+    "PostReleaseSettings.java": "20d2bde4d008f78bcf298d63ce6f4ad381609e312a6bd6b6a26896205ab5bba9",
+    "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
+    "PrismOnboarding.java": "040051b5710d865aaaa6d60b71f0c35085bbe64cb2455c5ce562e04218d3b3e3",
+    "PrismPlatform.java": "330fc1768f686ca8a5439aab95005f9a8d794af52c6712bcc729a296d8455adf",
+    "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
+    "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
+    "RequiredOptions.java": "a7e756f1cfbe40e3aad1394c6bd4b7f52a122a0e2feeafd42786d8784c0edcb0",
+    "RequiredProperties.java": "0e48973b00cd347353de1335d6ac337f67bd3b0c3d5eadd85c03190762791a6a",
+    "RequiredToml.java": "a6175a71dfe5de8f54ab742ddd6f039e5ccee33378c7a195c9e9af34cee58396",
+    "ServerAdoption.java": "b680aa75fb6e5b12a3d73b4f90468c2a989e5a562e63e09ce16271d8658d0b2a",
+    "ServerBackup.java": "54dad17ff64e923a7a8acd235b1c91e8bee89abcce8da2c458841add08bcba8b",
+    "ServerEntry.java": "809ea12b39d9731ae83459c71a0d87aabd1af7d96b6aa8a1d6bc8869a74ae496",
+    "ServerPlatform.java": "caf956b855cf35d7ea3120c0783626fa0e353399917cd1b2086dbf229b3df4ba",
+    "ToolMaintenance.java": "a5e46d90878ae6944b9550b8f57eedf4487c4d997cbae606c166ecc17034b6aa"
+  },
+  "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
   "tuning_authorship": "Original Materie/AI-assisted changes, 2026-12-06; MIT; measured interface identifiers only",
-  "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
-  "bootstrap_authorship": "Original Materie/AI-assisted Java/PowerShell/generator work, 2026-12-06; MIT; identifiers/interfaces only, no copied upstream implementation"
+  "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
+  "updater_jar_sha256": "bcf1eee32ab518214e5b0a30532c6f6feb0884167107a9e14c23cd91f10850c8"
 }

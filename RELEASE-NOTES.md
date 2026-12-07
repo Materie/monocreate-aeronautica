@@ -1,21 +1,13 @@
-# MonoCreate Aeronautica 1.2.2 - Streams Reflowing
+# 1.2.3 — Client installer rename fix
 
-Original Materie/AI-assisted metadata and notes, 2026-12-06; MIT for original work.
-PRIVATE staged proposal, not published or runtime accepted.
+This patch fixes the client installer losing track of an installed pack after
+renaming its instance. No server update is needed.
 
-Adds Streams Reflowing 2.17.5 for Minecraft 1.21.1 / NeoForge to client and server,
-using the unchanged official Modrinth download. All other mods, settings and
-the corrected 1.2.1 bootstrap remain unchanged. No automatic reflow/carving commands
-or existing-world migration are performed. New terrain can take longer to generate;
-the author warns that the initial world-loading display can pause at 0%.
-Full-pack startup, generation, Create/Sable and C2ME compatibility are unverified.
+## Changes
 
-Upstream: nice.john, https://modrinth.com/mod/streams-reflowing
-Project oLS8HdJ1; version 9Phpmmh2 (2.17.5).
-Upstream is All Rights Reserved, not MIT. The author's project page explicitly
-permits inclusion in modpacks hosted anywhere, including outside Modrinth and
-CurseForge. This export contains a URL/hash reference, NOT the dependency JAR,
-upstream code, artwork, generated bank styles or other upstream resources.
-Retain all inherited notices and matching sources. Sensor Lamp review unchanged.
-
-No publication, live installation or world modification is authorized by this file.
+- Fix completed instances appearing uninstalled after their folder is renamed,
+  moved or copied.
+- Show a verification error instead of “Not installed” when installation state
+  cannot be verified.
+- Preserve installed-file verification and interrupted-update recovery safeguards.
+- Leave all mods, settings and server files unchanged from 1.2.2.

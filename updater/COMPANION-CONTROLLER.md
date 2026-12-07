@@ -4,7 +4,7 @@ Original local Materie/AI-assisted work, 2026-12-05; MIT within this updater.
 No copied upstream implementation/resources. This is an integration reference,
 not a claim of hosted discovery, GUI, Prism or platform acceptance.
 
-## UI boundary (companion UI)
+## UI boundary (task 09)
 
 Construct `CompanionController` with the canonical game root, trusted `Discovery`,
 `Backend`, and an asynchronous executor. Call `start()` once when the companion
@@ -13,7 +13,7 @@ callbacks run under controller locks. Public methods are synchronized. Do not
 run worker jobs on the UI event thread or infer launch permission from Play's
 visibility. `play()`/`notNow()` re-observe the guarded state; `CONTINUE` is the
 single terminal continuation decision. The Prism adapter still must verify that
-the correct platform can be used this launch (client platform adapter). `close()` means CLOSED,
+the correct platform can be used this launch (task 10). `close()` means CLOSED,
 never continuation. Closed/continued sessions ignore further events.
 
 `View` includes checking preference, buttons, phase, installed exact identity/
@@ -23,6 +23,12 @@ recorded release ID, not an invented historical display label. A trusted channel
 chooses the normal newer offer; the controller does not sort arbitrary versions
 or expose a downgrade/browser/pinning route. Shared continuity rejects changed
 bytes for a reused installed release identity.
+
+Original error-label correction, Materie/AI-assisted, 2026-12-07; MIT:
+only EMPTY is labelled "Not installed". UNKNOWN instead says "Installation could
+not be verified"; other identity-less interrupted states say "Installation
+incomplete". A blocked non-empty state's reason remains visible even when checking
+is disabled or discovery fails. An unreadable receipt is not a fresh-install offer.
 
 - Missing preference defaults ON. `.mca/companion/preferences.mca` is independent
   of installed/pending/handoff records. Strict ASCII wire:
@@ -74,13 +80,13 @@ The stable/GUI entry supplies fixed trusted source/capabilities, instance Java,
 bounded timeout and Preparation (shared policy/context/start/PackwizAdapter plus
 the actual platform adapter). The versioned executable dispatches
 `maintenance-child <request>` to the **same** configured `Backend.child`, then
-exits nonzero on exception. This reuses tool-maintenance backend's code-source/hash/binding and
-the installation-state backend's application verification; no target-selected plugins or default-success
-platform adapter. Packaging/actual executable dispatch belongs to the client platform/onboarding integration,
+exits nonzero on exception. This reuses task 07's code-source/hash/binding and
+task 06's application verification; no target-selected plugins or default-success
+platform adapter. Packaging/actual executable dispatch belongs to tasks 10/11,
 not the legacy PracticalUpdate manifest. No hosted source/endpoint is invented.
 
 Only read-only verification/staging is allowed before consent; installed files/
 tools/loader/configs and policy are not changed. The core may stream pinned
 assets during verification; disabled/ordinary Play has no such calls. No recovery
 marker is cleared by the controller. Use the explicit maintenance/backend manual
-recovery procedures. Server consumers use server entry, not this client-only controller.
+recovery procedures. Server consumers use task 14, not this client-only controller.

@@ -1,59 +1,58 @@
-# MonoCreate Aeronautica 1.2.1 - corrected fresh Prism entry
+# Installation and updates
 
-Original Materie/AI-assisted work, 2026-12-06; MIT for original bootstrap and guidance.
-Publisher/support: Materie, contact@materie.dev. Scoped upstream licenses unchanged.
+## Requirements
 
-Pack composition, settings, NeoForge 21.1.266 and gameplay bytes equal 1.2.
-CTOV unchanged. This corrects fresh Windows Prism 12.0.0 onboarding.
+- Windows and Prism Launcher 12.0.0.
+- Installed 64-bit Java 21. The bootstrap detects Java but does not install it.
+- Enough memory for the default 8 GiB maximum Java heap and your operating system.
 
-Import Prism-Setup.zip as a NEW instance. The two hooks now invoke an original
-PowerShell bootstrap, not Prism's as-yet-unresolved INST_JAVA. It detects installed
-64-bit Java 21 from the selected Java, JAVA_HOME, PATH, common JDK locations and
-Prism's standard managed-runtime directories. It does not install Java or bundle
-personal paths. If no supported Java exists, install Java 21 and retry.
-Prism still chooses/checks the game runtime normally. No accounts/global settings
-are read or changed. Keep both hooks enabled.
+## New client installation
 
-Before companion compatibility/pack preview, the bootstrap uses the same fixed
-GitHub stable/testing channel and envelope/descriptor pins to acquire the matching
-companion AND source. Verified pairs are stored in immutable generations; one
-atomic marker activates the pair. Previous files and identities are retained.
-No in-place replacement of the running bootstrap/companion, receipt modification,
-policy bypass, automatic game restart, world migration or install consent bypass.
-The pre-launch guard uses the selected pair OFFLINE without another tool check.
+1. Download `Prism-Setup.zip` from the
+   [latest release](https://github.com/Materie/monocreate-aeronautica/releases/latest).
+2. Import it into Prism as a **new instance**. Do not extract it over an existing pack.
+3. Keep the instance's Pre-Load and Pre-Launch hooks enabled.
+4. Launch the instance and follow the companion's installation prompts.
 
-Launch-time checking respects the companion checkbox. If disabled, the bootstrap
-does not check/download a newer companion. If an old companion cannot understand
-a newly enabled update policy, enable checking and restart the launch.
-Discovery unavailable keeps the verified current entry; the normal companion
-still decides whether complete-install offline Play is permitted. Bad downloaded
-hashes/unsupported bootstrap protocol stop activation. Unknown/tampered local
-pairs refuse. A failed/interrupted generation is retained for manual inspection,
-not silently trusted or deleted. Bootstrap serializes its own launches, not other
-game/service writers. Ordinary stopped-process and backup requirements remain.
-Recovery, with game/companion/bootstrap all stopped: preserve the entry directory
-and its active marker, then copy a verified previous bootstrap-history/*.mca record
-over bootstrap-active.mca. The bundled base record can also be restored this way.
-Both files of the selected generation must still match their recorded hashes.
-This only selects a previous entry; it does not roll back a pack installation or
-clear any failed/pending pack-update state. Never restore an unverified pair.
+Prism handles your Minecraft account and game runtime normally. The bootstrap
+does not change global launcher settings or install Java.
 
-Existing v1.1/v1.2 imports do NOT gain these hooks automatically. For this fresh
-setup correction, import the new ZIP as a separate instance and preserve the old
-one. The earlier v1.2 Entry-Refresh.zip is the historical two-file maintenance
-route, NOT migration to this bootstrap. Server admin entry remains manual; this
-does not add automatic server bootstrap/Java installation.
+## Updating an existing client
 
-The bootstrap protocol itself is intentionally small and fixed at version 1.
-Future incompatible bootstrap protocols may still require an explicit migration;
-ordinary compatible companion/policy changes no longer need two-file patching.
-PowerShell must be permitted by local policy; -ExecutionPolicy Bypass applies
-only to this hook process, never machine/user policy changes. No admin required.
+For instances imported with the corrected bootstrap from 1.2.1 onward, enable
+update checking and launch while online. The bootstrap checks for a compatible
+companion update before the companion verifies the pack installation.
 
-Validation: matching-source rebuild, exact role/policy preservation, Java discovery
-and bootstrap generation/pin/refusal/offline/locking fixtures. These are not actual
-Prism import, game startup or singleplayer acceptance. Owner fresh runtime retry
-remains required. Dedicated new-runtime and actual full-pack update are unverified.
-See the retained 1.2 notes for tuning changes and scoped licensing limitations;
-Sensor Lamp's separate review is unchanged. Official dependencies remain unchanged
-download references, not rehosted JARs/artwork.
+Review and accept pack updates in the companion. Existing settings and worlds
+are preserved; do not replace the instance with a fresh setup ZIP.
+Complete, verified installations can use offline Play once the required companion
+has been downloaded.
+
+Older direct-hook imports do not gain bootstrap hooks automatically. Preserve the
+instance and use a reviewed entry refresh; do not delete installation records or
+disable verification to force an update. [BOOTSTRAP.md](BOOTSTRAP.md) describes
+the bootstrap architecture.
+
+## Renaming or moving an instance
+
+The 1.2.3 companion supports renamed, moved or copied **completed** client instances.
+Stop Minecraft and the updater first, and keep the whole instance folder together.
+Do not rename or move an installation during an update.
+
+If the old companion still reports no installed version after a rename, restore
+the previous folder name, enable checking and launch online to receive the fix.
+After the refreshed companion verifies the installation, offline Play is available
+normally.
+
+For an interrupted update, preserve logs and backups and follow
+`.minecraft/.mca/MAINTENANCE.txt` in the instance. If the instance was relocated
+after the interruption, restore its original location before recovery. Do not
+delete pending or installed records to force a reinstall.
+
+## Servers
+
+The 1.2.3 client fix does not require a server update, restart or world migration.
+Dedicated server maintenance remains manually initiated; see [SERVER.md](SERVER.md).
+
+For version-specific changes, see
+[Releases](https://github.com/Materie/monocreate-aeronautica/releases).

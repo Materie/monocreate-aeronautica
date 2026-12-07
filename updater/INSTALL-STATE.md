@@ -18,7 +18,7 @@ disabled. No second payload installer. No real installer acceptance is claimed.
    manifest destinations are bound by the descriptor-pinned role manifest from
    the graph producer. No generic arbitrary packwiz graph import is supported.
 2. Review `Prepared.policy()` and plan/baseline digests. `accept(attempt)` is only
-   for explicit session-local Install/Update consent. It produces the target/schema exact
+   for explicit session-local Install/Update consent. It produces the task-03 exact
    binding. Construction is not a GUI consent mechanism; 07/08/14 own callers.
 3. `apply(accepted, stoppedConfirmation, listener)` acquires the cooperative lock,
    revalidates observed state, policy inputs and adapter plan, backs up all affected
@@ -29,7 +29,7 @@ disabled. No second payload installer. No real installer acceptance is claimed.
 4. `observe(root)` is read-only and never discovers/downloads/applies settings.
    Complete means payload/ledger/declared ancillary bytes match committed receipts,
    not merely files/marker presence. `completion(accepted)` requires current complete
-   state with the exact attempt/target/plan. Parent must also verify target/schema binding
+   state with the exact attempt/target/plan. Parent must also verify task-03 binding
    and state digest, not merely exit zero or the completion document.
 
 Trusted adapter `preflight` is read-only; `affected` declares root-relative files
@@ -65,10 +65,11 @@ Other adapters retain their original empty-binding behaviour.
 ## Persistent records
 
 All new installation records live under game-root `.mca/install/`; checking
-preference remains separate for companion controller. UTF-8 root strings/path strings are
-canonical unpadded URL-base64 inside strict target/schema ASCII/LF key=value framing.
+preference remains separate for task 08. UTF-8 root strings/path strings are
+canonical unpadded URL-base64 inside strict task-03 ASCII/LF key=value framing.
 Unknown/missing/duplicate fields, malformed identities, unsafe/aliased paths,
-unknown schema, copied root association or unreadable files refuse eligibility.
+unknown schema or unreadable files refuse eligibility. Root association remains
+strict for servers and non-Prism installations; the client exception below applies.
 These local records are integrity/recovery references, not authenticated attestations.
 Installed filenames admit the selected stock spaces/plus/brackets, unlike the
 narrower transport-asset paths; traversal, controls, device names, trailing dot/space,
@@ -80,7 +81,7 @@ case/prefix aliases and symlink/reparse/special paths remain refused.
   (or `absent` for additional checked removals). Payload checks plus exact ledger
   and adapter ancillary checks are re-read on observation. Policy receipts attest
   successful application; later personal config edits do not categorically block
-  Play. Policy is re-evaluated at next accepted update, never applied on Play.
+   Play. Policy is re-evaluated at next accepted update, never applied on Play.
 - `pending.mca` (`MCA-PENDING-1`): root, attempt, full target, binding digest,
   private backup name, inventory SHA-256, phase `prepared`/`mutating`. Last installed
   identity is not replaced until verification finishes. Mutation phase is conservative;
@@ -95,6 +96,19 @@ case/prefix aliases and symlink/reparse/special paths remain refused.
   `update.lock` is cooperative only. Backups/logs are not public export material.
 
 ## Recovery and launch eligibility
+
+Client relocation extension: original Materie/AI-assisted work, 2026-12-07; MIT.
+A completed Prism client may be renamed, moved or copied with its whole instance.
+Its absolute installed root is historical; both installed and Prism receipts must
+agree on that historical root, and the platform receipt must be hash-owned by the
+installed record for relocation. All existing payload/ledger/ancillary hashes and
+current-instance platform checks still apply. Observation/Play rewrites no records.
+A subsequent accepted update binds the new current path and writes new receipts.
+This is local integrity checking, not authentication of a copied installation.
+Pending records, recovery inventories, consent plans and tool handoffs remain
+path-bound. Do not relocate an unfinished update; restore its original location
+before using the existing reviewed recovery procedure. Dedicated-server and
+non-Prism root checks are unchanged; no world or settings migration is performed.
 
 | Observation | Play | Recovery |
 | --- | --- | --- |

@@ -122,9 +122,14 @@ public final class CompanionController {
         return new View(phase, enabled, playable(), installable(),
                 offered != null && playable() && phase == Phase.OFFER,
                 offered != null && playable() && phase == Phase.OFFER, identity,
-                identity == null ? "Not installed" : identity.release(),
+                state.status() == InstallState.Status.EMPTY ? "Not installed"
+                        : state.status() == InstallState.Status.UNKNOWN ? "Installation could not be verified"
+                        : identity == null ? "Installation incomplete" : identity.release(),
                 offered == null ? null : offered.identity(),
-                offered == null ? null : offered.envelope().value("display"), preview, message, outcome, state);
+                offered == null ? null : offered.envelope().value("display"), preview,
+                !state.play() && state.status() != InstallState.Status.EMPTY
+                        ? state.reason() + (message.isBlank() ? "" : "; " + message) : message,
+                outcome, state);
     }
     public synchronized void start() {
         if (started || terminal()) return;

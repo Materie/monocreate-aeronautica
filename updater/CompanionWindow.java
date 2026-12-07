@@ -218,7 +218,8 @@ public final class CompanionWindow {
             case CLOSED -> "No game launch will be requested.";
         };
         String warning = v.message();
-        if (!v.play() && !v.install() && v.observation() != null && !applying && !terminal)
+        if (!v.play() && !v.install() && v.observation() != null && !applying && !terminal
+                && !warning.contains(v.observation().reason()))
             warning = join(warning, v.observation().reason());
         String summary = warning.length() > 220 ? warning.substring(0, 217) + "…" : warning;
         status.setText("<html><body style='width:" + Math.max(380, frame.getWidth() - 135) + "px'>"
@@ -304,7 +305,7 @@ public final class CompanionWindow {
     }
     static String detailsText(CompanionController.View v) {
         StringBuilder out = new StringBuilder("MonoCreate Aeronautica · Launch companion\n\nPhase: " + v.phase()
-                + "\nInstalled: " + (v.installed() == null ? "Not installed" : identity(v.installed()))
+                + "\nInstalled: " + (v.installed() == null ? v.installedVersion() : identity(v.installed()))
                 + "\nOffered: " + (v.offered() == null ? "None" : identity(v.offered()))
                 + "\n\n" + v.message());
         var state = v.observation();

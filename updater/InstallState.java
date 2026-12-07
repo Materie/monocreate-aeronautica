@@ -183,7 +183,7 @@ public final class InstallState {
                 && Set.of(ReleaseTarget.CLIENT, ReleaseTarget.SERVER).contains(p[4]), "Invalid installed identity");
         return new ReleaseTarget.Identity(p[0], p[1], p[2], p[3], p[4]);
     }
-    private record Installed(ReleaseTarget.Identity identity, String attempt, Map<String, String> payloads,
+    private record Installed(ReleaseTarget.Identity identity, String root, String attempt, Map<String, String> payloads,
             Map<String, String> checks) {}
     private static Installed installed(Path root) throws IOException {
         var m = load(root, INSTALLED, "MCA-INSTALLED-1");
@@ -193,7 +193,7 @@ public final class InstallState {
             if (k.startsWith("check.")) { checkRows.put(k.substring(6), m.get(k)); fields.remove(k); }
         }
         exact(fields, "root", "identity", "attempt", "plan", "policy", "operations", "binding");
-        require(un64(m.get("root")).equals(root.toString()), "Installed root association changed");
+        String recordedRoot = un64(m.get("root"));
         for (String k : List.of("plan", "policy", "binding")) require(m.get(k).matches("[0-9a-f]{64}"), "Invalid completion receipt");
         require(m.get("attempt").matches("[a-z0-9][a-z0-9._-]{0,95}"), "Invalid installed attempt");
         require(m.get("operations").matches("[a-z0-9,.-]+"), "Invalid operation receipt");
@@ -205,7 +205,16 @@ public final class InstallState {
         require(payloads.values().stream().allMatch(h -> h.matches("[0-9a-f]{64}")), "Invalid payload receipt hash");
         require(checks.keySet().stream().noneMatch(p -> p.toLowerCase(Locale.ROOT).startsWith(DIR + "/")),
                 "State cannot verify itself");
-        return new Installed(identity(m.get("identity")), m.get("attempt"), payloads, checks);
+        var target = identity(m.get("identity"));
+        // Original client relocation fix, Materie/AI-assisted, 2026-12-07, MIT.
+        // Completed Prism receipts describe installed content, not an immutable
+        // filesystem address. Transactions/pending recovery remain path-bound.
+        require(recordedRoot.equals(root.toString())
+                || (target.role().equals(ReleaseTarget.CLIENT)
+                    && checks.getOrDefault(PrismPlatform.RECEIPT, "absent").matches("[0-9a-f]{64}")),
+                "Installed root association changed; only verified Prism client installations support relocation");
+        require(Path.of(recordedRoot).isAbsolute(), "Invalid recorded installation root");
+        return new Installed(target, recordedRoot, m.get("attempt"), payloads, checks);
     }
     private static Map<String, String> pending(Path root) throws IOException {
         var m = load(root, PENDING, "MCA-PENDING-1");
@@ -249,7 +258,7 @@ public final class InstallState {
                         && load(root, INSTALLED, "MCA-INSTALLED-1").get("binding").equals(p.get("binding"))) {
                     matches(root, i.checks);
                     PrismPlatform.verifyRecovery(root, root.resolve(backup), true);
-                    PrismPlatform.verifyInstalled(root, i.identity);
+                    PrismPlatform.verifyInstalled(root, i.identity, i.root);
                     ServerPlatform.verifyRecovery(root, root.resolve(backup), true);
                     ServerPlatform.verifyInstalled(root, i.identity);
                     return new Observation(Status.COMMITTED_PENDING, i.identity, false, true,
@@ -260,7 +269,7 @@ public final class InstallState {
                     PrismPlatform.verifyRecovery(root, root.resolve(backup), false);
                     ServerPlatform.verifyRecovery(root, root.resolve(backup), false);
                     if (i != null) matches(root, i.checks);
-                    if (i != null) PrismPlatform.verifyInstalled(root, i.identity);
+                    if (i != null) PrismPlatform.verifyInstalled(root, i.identity, i.root);
                     if (i != null) ServerPlatform.verifyInstalled(root, i.identity);
                     return new Observation(Status.INTERRUPTED_UNCHANGED, i == null ? null : i.identity,
                             i != null, true, "All affected preimages verified; acknowledge before retry", backup);
@@ -271,7 +280,7 @@ public final class InstallState {
             }
             if (i != null) {
                 matches(root, i.checks);
-                PrismPlatform.verifyInstalled(root, i.identity);
+                PrismPlatform.verifyInstalled(root, i.identity, i.root);
                 ServerPlatform.verifyInstalled(root, i.identity);
                 return new Observation(Status.COMPLETE, i.identity, true, true, "Verified installed receipt and payloads/ledger", null);
             }

@@ -323,13 +323,23 @@ public final class PrismPlatform {
     /** Read-only launch eligibility; cache additions/reformatting by Prism are
      * allowed, but missing/wrong/disabled/customized platform state is not. */
     static void verifyInstalled(Path root, ReleaseTarget.Identity installed) throws Exception {
+        verifyInstalled(root, installed, null);
+    }
+    // Original client relocation fix, Materie/AI-assisted, 2026-12-07, MIT.
+    // Compare historical roots between receipts, not against the current folder.
+    // All live metadata is still read strictly from the current instance.
+    static void verifyInstalled(Path root, ReleaseTarget.Identity installed, String recordedRoot) throws Exception {
         byte[] raw = read(root,RECEIPT); if (raw == null) return; // Earlier non-Prism backend state.
         var m = ReleaseTarget.parse(raw,"MCA-PRISM-INSTALLED-1");
         require(m.keySet().equals(Set.of("root","descriptor","envelope","minecraft","neoforge","plan"))
-                && m.get("root").equals(b64(root.toRealPath().toString()))
+                && installed.role().equals(ReleaseTarget.CLIENT)
+                && (recordedRoot == null || m.get("root").equals(b64(recordedRoot)))
                 && m.get("descriptor").equals(installed.descriptorHash())
                 && m.get("envelope").equals(installed.envelopeHash())
                 && m.get("plan").matches("[0-9a-f]{64}"), "Invalid installed Prism target receipt");
+        String historicalRoot = new String(Base64.getUrlDecoder().decode(m.get("root")), StandardCharsets.UTF_8);
+        require(b64(historicalRoot).equals(m.get("root")) && Path.of(historicalRoot).isAbsolute(),
+                "Invalid recorded Prism root");
         Path parent = instance(root); patches(parent);
         Metadata md = metadata(read(parent,"mmc-pack.json"));
         require(md.minecraft.equals(m.get("minecraft")) && md.neoforge.equals(m.get("neoforge")),
