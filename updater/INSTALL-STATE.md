@@ -3,16 +3,19 @@
 Original Materie/AI-assisted work, 2026-12-05; MIT for this original updater only.
 No upstream implementation, fixture data or dependency rights included.
 
-## Managed JEI client script
+## Managed pack scripts
 
 Original extension, 2026-12-07: payload ownership additionally admits exactly
 `kubejs/client_scripts/monocreate_jei_cleanup.js`, and only in client target/installed
-manifests. It follows the existing pinned packwiz, preimage/collision refusal,
-backup, postimage verification and recovery rules. All other KubeJS files remain
+manifests. The additional exact path
+`kubejs/server_scripts/monocreate_coconut_milk.js` is admitted in both roles for
+the coconut-milk recipe correction. Both follow the existing pinned packwiz,
+preimage/collision refusal, backup, postimage verification and recovery rules.
+All other KubeJS files remain
 outside payload ownership. Personal scripts/configuration are preserved, not
 adopted, overwritten or interpreted. An occupied unowned managed-script destination
 refuses setup/update. Trusted adapters cannot claim paths under `kubejs/`.
-This does not change the v1.2.3 relocation fix. Future releases carrying the script
+This does not change the v1.2.3 relocation fix. Future releases carrying these scripts
 must pin an updater built with this extension; the older updater refuses that
 payload destination before mutation.
 

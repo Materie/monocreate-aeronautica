@@ -17,10 +17,11 @@ public final class PracticalUpdate {
     static final String STATE = ".mca-practical";
     // Deliberately not a general kubejs/ ownership grant.
     static final String JEI_SCRIPT = "kubejs/client_scripts/monocreate_jei_cleanup.js";
+    static final String COCONUT_SCRIPT = "kubejs/server_scripts/monocreate_coconut_milk.js";
     static boolean payloadName(String name) {
         return name.startsWith("mods/") || name.startsWith("resourcepacks/")
                 || name.startsWith("shaderpacks/") || name.startsWith("moonlight-global-datapacks/")
-                || name.equals(JEI_SCRIPT);
+                || name.equals(JEI_SCRIPT) || name.equals(COCONUT_SCRIPT);
     }
     record Pin(String path, String algorithm, String hash) {}
     interface Backend { void run(Path backup) throws Exception; }

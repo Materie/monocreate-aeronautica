@@ -10,6 +10,7 @@
   "dependencies": [
     {
       "slug": "kubejs",
+      "side": "both",
       "project_id": "umyGl7zF",
       "version_id": "GDXCpKlp",
       "version": "2101.7.2-build.381",
@@ -22,6 +23,7 @@
     },
     {
       "slug": "rhino",
+      "side": "both",
       "project_id": "sk9knFPE",
       "version_id": "cQ4POTah",
       "version": "2101.2.7-build.85+Rhino-1.21",
@@ -34,6 +36,7 @@
     },
     {
       "slug": "better-advanced-tooltips",
+      "side": "client",
       "project_id": "iHLDc0eo",
       "version_id": "uPFbnD32",
       "version": "2101.1.0-build.5",

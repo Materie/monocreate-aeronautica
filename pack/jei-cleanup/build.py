@@ -15,6 +15,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SCRIPT = "kubejs/client_scripts/monocreate_jei_cleanup.js"
+RECIPE_SCRIPT = "kubejs/server_scripts/monocreate_coconut_milk.js"
 
 
 def sha(raw):
@@ -64,7 +65,7 @@ def safe_name(name):
 
 def metafile(dep):
     return (f'# Original dependency reference; upstream {dep["license"]} applies to the official JAR.\n'
-            f'name = {json.dumps(dep["slug"])}\nfilename = {json.dumps(dep["filename"])}\nside = "client"\n\n'
+            f'name = {json.dumps(dep["slug"])}\nfilename = {json.dumps(dep["filename"])}\nside = "{dep["side"]}"\n\n'
             f'[download]\nhash-format = "sha512"\nhash = "{dep["sha512"]}"\n'
             f'mode = "url"\nurl = "{dep["url"]}"\n\n[update.modrinth]\n'
             f'mod-id = "{dep["project_id"]}"\nversion = "{dep["version_id"]}"\n').encode()
@@ -100,33 +101,42 @@ def build(base_archive, output):
             if sha(members[f"{role}/{entry['file']}"]) != entry["hash"]:
                 raise ValueError("Baseline graph member hash mismatch")
     baseline = dict(members)
-    additions = {SCRIPT: render_script()}
-    for dep in lock["dependencies"]:
-        additions[f'mods/{dep["slug"]}.pw.toml'] = metafile(dep)
-    prefix = "client-integrated/"
-    if any(prefix + name in members for name in additions):
-        raise ValueError("New path unexpectedly occupied in selected baseline")
-    index = members[prefix + "index.toml"].decode()
-    payloads = members[prefix + "payloads.tsv"].decode().splitlines()
-    for name, raw in sorted(additions.items()):
-        members[prefix + name] = raw
-        index += (f'\n[[files]]\nfile = "{name}"\nhash = "{sha(raw)}"\n'
-                  f'metafile = {"true" if name.endswith(".pw.toml") else "false"}\n')
-    payloads.append(f"{SCRIPT}\tSHA-256\t{sha(additions[SCRIPT])}")
-    for dep in lock["dependencies"]:
-        payloads.append(f'mods/{dep["filename"]}\tSHA-512\t{dep["sha512"]}')
-    members[prefix + "index.toml"] = index.encode()
-    members[prefix + "payloads.tsv"] = ("\n".join(sorted(payloads)) + "\n").encode()
-    pack = members[prefix + "pack.toml"].decode()
-    old_hash = tomllib.loads(pack)["index"]["hash"]
-    pack = pack.replace(f'hash = "{old_hash}"', f'hash = "{sha(index.encode())}"', 1)
-    # This is an unpublished packwiz stage, NOT a bumped public release/descriptor.
-    pack = re.sub(r'^version = ".*"$', 'version = "v1.2.3-jei-cleanup-unpublished"', pack, count=1, flags=re.M)
-    members[prefix + "pack.toml"] = pack.encode()
+    recipe_raw = (HERE.parent / "recipe-fixes" / "monocreate_coconut_milk.js").read_text(encoding="utf-8").encode("utf-8")
+    viewer_raw = render_script()
+    expected = []
+    for role in ("client-integrated", "dedicated-server"):
+        prefix = role + "/"
+        deps = [dep for dep in lock["dependencies"]
+                if role == "client-integrated" or dep["side"] == "both"]
+        additions = {RECIPE_SCRIPT: recipe_raw}
+        if role == "client-integrated":
+            additions[SCRIPT] = viewer_raw
+        for dep in deps:
+            additions[f'mods/{dep["slug"]}.pw.toml'] = metafile(dep)
+        if any(prefix + name in members for name in additions):
+            raise ValueError("New path unexpectedly occupied in selected baseline")
+        index = members[prefix + "index.toml"].decode()
+        payloads = members[prefix + "payloads.tsv"].decode().splitlines()
+        for name, raw in sorted(additions.items()):
+            members[prefix + name] = raw
+            index += (f'\n[[files]]\nfile = "{name}"\nhash = "{sha(raw)}"\n'
+                      f'metafile = {"true" if name.endswith(".pw.toml") else "false"}\n')
+            if not name.endswith(".pw.toml"):
+                payloads.append(f"{name}\tSHA-256\t{sha(raw)}")
+        for dep in deps:
+            payloads.append(f'mods/{dep["filename"]}\tSHA-512\t{dep["sha512"]}')
+        members[prefix + "index.toml"] = index.encode()
+        members[prefix + "payloads.tsv"] = ("\n".join(sorted(payloads)) + "\n").encode()
+        pack = members[prefix + "pack.toml"].decode()
+        old_hash = tomllib.loads(pack)["index"]["hash"]
+        pack = pack.replace(f'hash = "{old_hash}"', f'hash = "{sha(index.encode())}"', 1)
+        # Unpublished graphs only, NOT a public release identity/descriptor.
+        pack = re.sub(r'^version = ".*"$', 'version = "v1.2.3-pack-fixes-unpublished"', pack, count=1, flags=re.M)
+        members[prefix + "pack.toml"] = pack.encode()
+        expected.extend([prefix + p for p in additions] +
+                        [prefix + "index.toml", prefix + "pack.toml", prefix + "payloads.tsv"])
     changed = sorted(name for name in members if members[name] != baseline.get(name))
-    expected = sorted([prefix + p for p in additions] +
-                      [prefix + "index.toml", prefix + "pack.toml", prefix + "payloads.tsv"])
-    if changed != expected:
+    if changed != sorted(expected):
         raise ValueError("Unexpected graph delta")
     output.mkdir(parents=True, exist_ok=False)
     for name, raw in sorted(members.items()):
@@ -134,8 +144,9 @@ def build(base_archive, output):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
     result = {"baseline": lock["baseline"], "changed_paths": changed,
-              "hide_pairs": len(reviewed_pairs()), "script_sha256": sha(additions[SCRIPT]),
-              "dedicated_server": "All graph bytes identical to published v1.2.3",
+               "hide_pairs": len(reviewed_pairs()), "script_sha256": sha(viewer_raw),
+               "recipe_script_sha256": sha(recipe_raw),
+               "dedicated_server": "KubeJS, Rhino and exact coconut recipe script added",
               "status": "Staged packwiz graphs only; no new release target/envelope or installation",
               "runtime_acceptance": "Not established by this builder"}
     (output / "STAGE.json").write_text(json.dumps(result, indent=2) + "\n")

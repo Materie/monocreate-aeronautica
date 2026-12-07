@@ -18,14 +18,23 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(sum(p[0] == "create:crushing" for p in pairs), 3)
         self.assertFalse(any("kelp_roll_" in p[1] or "corn_dough_" in p[1] for p in pairs))
 
-    def test_client_only_metafiles(self):
+    def test_dependency_sides(self):
         lock = json.loads((HERE / "dependencies.json").read_text())
         self.assertEqual(len(lock["dependencies"]), 3)
         for dep in lock["dependencies"]:
             raw = overlay.metafile(dep)
-            self.assertIn(b'side = "client"', raw)
+            expected = "client" if dep["slug"] == "better-advanced-tooltips" else "both"
+            self.assertEqual(dep["side"], expected)
+            self.assertIn(f'side = "{expected}"'.encode(), raw)
             self.assertIn(dep["sha512"].encode(), raw)
             self.assertIn(b'https://cdn.modrinth.com/', raw)
+
+    def test_recipe_script_scope(self):
+        raw = (HERE.parent / "recipe-fixes" / "monocreate_coconut_milk.js").read_text()
+        self.assertEqual(raw.count("ServerEvents.recipes"), 1)
+        self.assertNotIn("hearthandharvest:", raw)
+        self.assertNotIn("RecipeViewerEvents", raw)
+        self.assertEqual(overlay.RECIPE_SCRIPT, "kubejs/server_scripts/monocreate_coconut_milk.js")
 
     def test_template_has_only_viewer_event(self):
         raw = overlay.render_script()

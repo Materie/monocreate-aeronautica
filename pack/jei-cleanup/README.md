@@ -28,7 +28,9 @@ retained entry; staged in-game recipe/use searches remain an acceptance check.
 
 The script runs on KubeJS's `RecipeViewerEvents.removeRecipes` client event;
 `removeFromCategory` routes to JEI's supported display-hiding API. No server or
-startup script is supplied. Function-scoped loop variables avoid the selected
+startup script is supplied by the JEI cleanup. The combined pending batch also
+includes the separate [server recipe correction](../recipe-fixes/PROVENANCE.md).
+Function-scoped loop variables avoid the selected
 Rhino engine's block-const iteration reuse; test the actual engine, not just Node.
 
 ## Selected dependencies
@@ -37,14 +39,14 @@ Rhino engine's block-const iteration reuse; test the actual engine, not just Nod
 
 | Dependency | Version | Scope |
 | --- | --- | --- |
-| KubeJS | 2101.7.2-build.381 | Client |
-| Rhino | 2101.2.7-build.85 | Client; KubeJS dependency |
+| KubeJS | 2101.7.2-build.381 | Both roles; also runs the coconut recipe fix |
+| Rhino | 2101.2.7-build.85 | Both roles; KubeJS dependency |
 | Better Advanced Tooltips | 2101.1.0-build.5 | Client; declared required by KubeJS's Modrinth version |
 
 Better Advanced Tooltips adds advanced item-tooltip support; it is not another
 recipe-hiding mechanism. The selected NeoForge 21.1.266 / JEI 19.70.0.469 satisfy
 the inspected dependency ranges. KubeJS's selected network registration is optional,
-so this customization does not add server-side scripts/dependencies.
+but the coconut recipe fix requires KubeJS/Rhino and its server script on both roles.
 Full-pack client/server join acceptance is still separate from that inspection.
 
 ## Reproduce a stage
@@ -59,9 +61,11 @@ python -B pack/jei-cleanup/build.py --base-archive "<v1.2.3 release-files.zip>" 
 
 No downloads or installation are performed by this builder. It creates the two
 packwiz role graphs in a new external directory and `STAGE.json` records the exact
-delta. Only the client graph changes: three official-reference `.pw.toml` files,
-one generated `kubejs/client_scripts/monocreate_jei_cleanup.js`, and their pack/index/
-payload manifests. All dedicated graph bytes remain identical to v1.2.3.
+delta. The client graph adds three official-reference `.pw.toml` files, the generated
+`kubejs/client_scripts/monocreate_jei_cleanup.js`, the exact coconut server script,
+and updated pack/index/payload manifests. The dedicated graph adds only KubeJS,
+Rhino, the coconut server script and updated pack/index/payload manifests.
+Better Advanced Tooltips and the viewer script remain client-only.
 
 The existing source export does not track entire dependency graphs, so this
 explicit baseline overlay is the source of these changes; do not manually edit
@@ -78,7 +82,8 @@ relocation/bootstrap fix, and pass its ordinary preview/export checks.
 ## Updater support
 
 The original updater extension admits exactly the generated script destination
-as a client payload. Standard stock-packwiz ownership, backup, collision refusal,
+as a client payload, plus the exact coconut server script as a both-role payload.
+Standard stock-packwiz ownership, backup, collision refusal,
 verification and recovery apply. No other `kubejs/` path becomes managed.
 User files are preserved; an edited managed script refuses update instead of
 being overwritten. No changes to live instances or published v1.2.3 are needed
@@ -102,8 +107,9 @@ Additional Java fixtures under `tests/`:
   Context-first/array call shape used by KubeJS. It is not a Minecraft launch.
 - `PackwizScriptTest.java`: compile/run against rebuilt updater classes. Pass
   staged client graph, reviewed bootstrap/installer tools directory, and a new
-  external test directory. Runs **stock packwiz** on a four-payload slice:
-  the actual three dependencies and actual JS. Checks installation/update,
+  external test directory. Runs **stock packwiz** on a five-payload client slice;
+  pass the dedicated graph and fourth argument `server` for its three-payload
+  slice. Checks installation and coconut-script update,
   preimage backups, edited-script refusal and personal-file preservation.
   Keep the tools' notices/source set; never run this against a live game folder.
 

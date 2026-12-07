@@ -16,8 +16,11 @@ public final class ManagedScriptTest {
         Method allowed = InstallState.class.getDeclaredMethod("payloadPath", String.class);
         allowed.setAccessible(true);
         allowed.invoke(null, script);
+        allowed.invoke(null, PracticalUpdate.COCONUT_SCRIPT);
+        require(PracticalUpdate.payloadName(PracticalUpdate.COCONUT_SCRIPT));
         for (String bad : List.of("kubejs/server_scripts/a.js", "kubejs/startup_scripts/a.js",
                 "kubejs/client_scripts/personal.js", "kubejs/config/personal.json",
+                "kubejs/server_scripts/monocreate_coconut_milk.js.extra",
                 "kubejs/client_scripts/../server_scripts/a.js", "config/personal.toml")) {
             require(!PracticalUpdate.payloadName(bad));
             try { allowed.invoke(null, bad); throw new AssertionError("Accepted " + bad); }
@@ -26,25 +29,28 @@ public final class ManagedScriptTest {
         Path personal = root.resolve("kubejs/client_scripts/personal.js");
         Files.createDirectories(personal.getParent()); Files.writeString(personal, "// personal\n");
         require(InstallState.observe(root).status() == InstallState.Status.EMPTY);
-        Path managed = root.resolve(script);
-        Files.writeString(managed, "// occupied\n");
-        // Observation is target-independent: a personal script is not an installation.
-        // Target preparation/update refuses it only when that exact path is requested.
-        require(InstallState.observe(root).status() == InstallState.Status.EMPTY);
-        byte[] desired = "// managed fixture\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        var pin = new PracticalUpdate.Pin(script, "SHA-256", PracticalUpdate.hash(desired, "SHA-256"));
-        boolean[] invoked = {false};
-        try {
-            PracticalUpdate.update(root, Map.of(script, pin), Map.of(), false, false, b -> invoked[0] = true);
-            throw new AssertionError("Occupied script was not refused");
-        } catch (java.io.IOException expected) { require(!invoked[0]); }
-        require(Files.readString(managed).equals("// occupied\n"));
-        PracticalUpdate.update(root, Map.of(), Map.of(), false, false, b -> invoked[0] = true);
-        require(!invoked[0]); require(Files.readString(managed).equals("// occupied\n"));
-        Files.delete(managed); // Only this test's own exact fixture.
-        PracticalUpdate.update(root, Map.of(script, pin), Map.of(), false, false, b -> invoked[0] = true);
-        require(!invoked[0]); require(!Files.exists(managed));
-        require(Files.readString(personal).equals("// personal\n"));
+        for (String selectedScript : List.of(script, PracticalUpdate.COCONUT_SCRIPT)) {
+            Path managed = root.resolve(selectedScript);
+            Files.createDirectories(managed.getParent());
+            Files.writeString(managed, "// occupied\n");
+            // Observation is target-independent: a personal script is not an installation.
+            // Target preparation/update refuses it only when that exact path is requested.
+            require(InstallState.observe(root).status() == InstallState.Status.EMPTY);
+            byte[] desired = "// managed fixture\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            var pin = new PracticalUpdate.Pin(selectedScript, "SHA-256", PracticalUpdate.hash(desired, "SHA-256"));
+            boolean[] invoked = {false};
+            try {
+                PracticalUpdate.update(root, Map.of(selectedScript, pin), Map.of(), false, false, b -> invoked[0] = true);
+                throw new AssertionError("Occupied script was not refused");
+            } catch (java.io.IOException expected) { require(!invoked[0]); }
+            require(Files.readString(managed).equals("// occupied\n"));
+            PracticalUpdate.update(root, Map.of(), Map.of(), false, false, b -> invoked[0] = true);
+            require(!invoked[0]); require(Files.readString(managed).equals("// occupied\n"));
+            Files.delete(managed); // Only this test's own exact fixture.
+            PracticalUpdate.update(root, Map.of(selectedScript, pin), Map.of(), false, false, b -> invoked[0] = true);
+            require(!invoked[0]); require(!Files.exists(managed));
+            require(Files.readString(personal).equals("// personal\n"));
+        }
         System.out.println("Managed script tests passed: exact path, exclusions, fresh-state collision, read-only preview, personal file preservation.");
     }
 }

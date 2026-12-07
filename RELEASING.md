@@ -37,9 +37,13 @@ silently changing the stated validation or compatibility scope.
 
 ## Current pending batch and testing decision
 
-The JEI cleanup is collected under Unreleased. The owner has another fix to finish
-in this clone before the batch is ready. **Do not publish yet** or assign a new
-release version merely because the cleanup is implemented.
+The JEI cleanup and coconut-milk recipe correction are collected under Unreleased.
+The owner assigned final release assembly to their other session. The combined
+`pack/jei-cleanup/build.py` now adds KubeJS/Rhino and the coconut server script on
+both roles; the viewer script and Better Advanced Tooltips stay client-only.
+Rebuild/pin the updater with both exact-script ownership extensions. Old JEI-only
+stages are superseded, not ready to publish. **Do not publish yet** or assign a new
+release version merely because these fixes are implemented.
 
 For this pending batch, the owner chose to test the eventual published update in
 their live installation. Continue applicable automated/staged checks before

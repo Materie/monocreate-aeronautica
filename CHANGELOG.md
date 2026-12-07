@@ -11,13 +11,19 @@ Upstream dependency licenses are unchanged. -->
 
 ### Added
 
-- Client-side KubeJS support and its required dependencies for pack customization.
+- KubeJS support and its required dependencies on client and server for pack
+  customization; JEI cleanup remains client-only.
 
 ### Changed
 
 - Reduce duplicate JEI crafting and crushing entries, especially from Create: Food,
   while keeping the simpler crafting entries and distinct automation routes visible.
   Recipes themselves remain available and unchanged.
+
+### Fixed
+
+- Fix Create pressing two Crabber's Delight coconuts into 500 mB of coconut milk
+  directly, without glass bottles or an additional food mod.
 
 ## [1.2.3] — Client installer rename fix
 
