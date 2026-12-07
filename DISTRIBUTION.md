@@ -33,6 +33,12 @@ synthetic histories or test outputs.
 
 ## Separate components
 
+The original KubeJS customization source is in `pack/` and the release's
+`pack-customization-source.zip`, with its own scoped MIT license/provenance.
+KubeJS, Rhino and Better Advanced Tooltips remain unchanged official-download
+references under their respective upstream licenses, not bundled or relicensed
+dependency bodies. See `PACK-FIXES.md` and the pinned dependency record.
+
 Publish the individually reviewed component runtime/source pairs together.
 Create Food's GPL matching source must accompany its runtime download, not merely
 link upstream. Both Tide gates and notes require their shared matching MPL source,

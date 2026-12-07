@@ -34,3 +34,7 @@ rc3 loader declaration repair guidance: original Materie/AI-assisted work, 2026-
 CHANGELOG.md and RELEASING.md: original Materie/AI-assisted summaries and workflow,
 2026-12-07; scoped MIT. Historical summaries reference locally authored tagged
 release notes. No dependency code/resources or upstream material are relicensed.
+
+PACK-FIXES.md and release/ original assembler/guidance: Materie/AI-assisted,
+2026-12-07; scoped MIT under updater/LICENSE for original code and prose only.
+The assembler does not relicense inherited dependency/tool/component material.

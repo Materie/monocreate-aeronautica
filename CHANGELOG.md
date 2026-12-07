@@ -9,6 +9,8 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+## [1.2.4] — 2026-12-07 — Recipe fixes and cleaner JEI
+
 ### Added
 
 - KubeJS support and its required dependencies on client and server for pack
@@ -87,6 +89,7 @@ Existing 1.1 installations require the entry-refresh procedure described in the
 The public 1.1 release selects the tested rc3 target, so its installer identity
 continues to display rc3.
 
+[1.2.4]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.4
 [1.2.3]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.3
 [1.2.2]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.2
 [1.2.1]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.1

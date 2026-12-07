@@ -1,4 +1,26 @@
-# MonoCreate Aeronautica 1.2
+# Server setup and updates
+
+For 1.2.4, extract the new `Server-Setup.zip` into a new admin-tool directory
+**outside your server folder**. Stop the server and other writers, then run that
+bundle's `update-server.cmd` against the existing managed server. The new tool
+understands the two exact managed KubeJS script paths; older tools may safely
+refuse them. Do not disable verification or delete installation receipts.
+
+Review the update and coherent-backup plan before accepting. Keep backups and
+diagnostics. The updater does not accept the EULA or start/restart the server;
+verify success and restart manually. No world migration or regeneration is required.
+
+For fresh setup, use a new empty server directory and explicitly choose suitable
+Java 21 JVM/memory settings. See [the server entry guide](updater/SERVER-ENTRY.md)
+for commands and [this version's notes](RELEASE-NOTES.md) for the two recipe changes.
+
+## Historical 1.2 guidance
+
+The retained notes below describe the older 1.2 tuning/entry-refresh transition,
+not the 1.2.4 admin-tool refresh. Do not apply the old hash-pinned refresh script
+to a newer entry.
+
+### MonoCreate Aeronautica 1.2
 
 Original Materie/AI-assisted release guidance, 2026-12-06; MIT for this document.
 Publisher/support: Materie, contact@materie.dev.

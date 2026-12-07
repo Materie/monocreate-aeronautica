@@ -35,17 +35,17 @@ Do not modify a published release's notes to describe a later version. Correctio
 to factual errors are appropriate; identify material corrections rather than
 silently changing the stated validation or compatibility scope.
 
-## Current pending batch and testing decision
+## Release 1.2.4 and testing decision
 
-The JEI cleanup and coconut-milk recipe correction are collected under Unreleased.
-The owner assigned final release assembly to their other session. The combined
+The JEI cleanup and coconut-milk recipe correction are collected in version 1.2.4.
+The combined
 `pack/jei-cleanup/build.py` now adds KubeJS/Rhino and the coconut server script on
 both roles; the viewer script and Better Advanced Tooltips stay client-only.
-Rebuild/pin the updater with both exact-script ownership extensions. Old JEI-only
-stages are superseded, not ready to publish. **Do not publish yet** or assign a new
-release version merely because these fixes are implemented.
+The release must pin the rebuilt updater with both exact-script ownership extensions.
+Old JEI-only stages are superseded, not release inputs. The reproducible assembler
+and its exact publication allowlists are described in `release/README.md`.
 
-For this pending batch, the owner chose to test the eventual published update in
+For 1.2.4, the owner chose to test the published update in
 their live installation. Continue applicable automated/staged checks before
 publication, but do not claim in-game acceptance from them or require a separate
 prepublication gameplay trial. Record live acceptance only after the owner's
