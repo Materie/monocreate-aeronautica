@@ -8,6 +8,7 @@
   "jei_script_payload_authorship": "Original Materie/AI-assisted exact-path client JEI script ownership extension, 2026-12-07; MIT. Other KubeJS files remain unowned/preserved; no upstream implementation copied.",
   "coconut_script_payload_authorship": "Original Materie/AI-assisted exact-path both-role coconut recipe script ownership extension, 2026-12-07; MIT. No general server/startup-script ownership; personal files remain preserved. No upstream implementation copied.",
   "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
+  "patcher_feedback_authorship": "Original Materie/AI-assisted controller/UI feedback and public synthetic regression tests, 2026-12-08; MIT; no upstream implementation/resources copied.",
   "documentation_adaptation": {
     "COMPANION-CONTROLLER.md": {
       "after": "371c43fac96dea2b3f2eaae1dd8766af54c630d5d89e8cd151871b4ca27d9e19",
@@ -60,7 +61,7 @@
       "scope": "Original technical documentation: replace private task-number vocabulary"
     }
   },
-  "exclusions": "Private plans, fixtures, accounts, worlds, backups, reports, dependency bodies and old builds",
+  "exclusions": "Private plans/fixtures, accounts, worlds, backups, reports, dependency bodies and old builds; public synthetic regression sources are explicitly allowlisted",
   "export_allowlist": [
     "BOOTSTRAP.md",
     "COMPANION-CONTROLLER.md",
@@ -103,17 +104,19 @@
     "entry-bootstrap.ps1",
     "prism_onboarding.py",
     "selected-policy.mca",
+    "tests/CompanionDiscoveryTest.java",
+    "tests/CompanionVersionTest.java",
     "update-server.cmd"
   ],
   "java_source_sha256": {
-    "CompanionController.java": "069d31675e4fc21f299e96133aa2427868902dd9c2a1ebf47fdd9ba78fc8bb49",
-    "CompanionWindow.java": "c02ec586d5230c8eb7b162e2e0cee816f6801473f6661ad54621dfecd1e49746",
+    "CompanionController.java": "ecf9e3d6e4a835ad3e54df12a8e3ca74676bbdcc729ca15b0e2051045a37066b",
+    "CompanionWindow.java": "83ec676d67092b3582832b4838995afdea8ce3ab251538829cde6bfcba94a32f",
     "ConfigPolicy.java": "7ad4fbc4755d52bda3b96d6daf4f74bf1f44c15706928f160bc22da04458cf0b",
     "EntryBootstrap.java": "83cc666cae0e532fe2c87e0969432cd471d70980ab28c152e51f094d5fd21024",
-    "InstallState.java": "01298e4d129924ea22248b13c688e9aad4aa6fc168f4f1b882ab4318b8d91789",
+    "InstallState.java": "1223e3e9f17e1a6e871360d45a2bfcc8dca31e68a5cc8616579b4919ec9f53c7",
     "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
     "PostReleaseSettings.java": "20d2bde4d008f78bcf298d63ce6f4ad381609e312a6bd6b6a26896205ab5bba9",
-    "PracticalUpdate.java": "c7dc4cc7d39e77c380da1b3b2a7e07bc890f9b69f76a2da08c1c4d718a5868c1",
+    "PracticalUpdate.java": "698c2eac4118607d2d2c18c1f965187fcbcdc89718dddc7f675f6bdaf12d5361",
     "PrismOnboarding.java": "040051b5710d865aaaa6d60b71f0c35085bbe64cb2455c5ce562e04218d3b3e3",
     "PrismPlatform.java": "330fc1768f686ca8a5439aab95005f9a8d794af52c6712bcc729a296d8455adf",
     "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
@@ -130,5 +133,5 @@
   "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
   "tuning_authorship": "Original Materie/AI-assisted changes, 2026-12-06; MIT; measured interface identifiers only",
   "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
-  "updater_jar_sha256": "bcf1eee32ab518214e5b0a30532c6f6feb0884167107a9e14c23cd91f10850c8"
+  "updater_jar_sha256": "70483d2ac50f90ddb58c92f7c2949a9e4938e54eed8c4684f93c2ebef6b9ba0b"
 }

@@ -9,6 +9,17 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+## [1.2.7] — 2026-12-08 — Clearer patcher feedback
+
+### Fixed
+
+- Show a discovered release immediately while compatibility and release-file
+  verification continue, instead of showing only a generic update check.
+- Keep the target version visible while installing an accepted update.
+- Use matching short release IDs in the installed and available version cards.
+
+Mods, recipes, settings and server payloads are unchanged from 1.2.6.
+
 ## [1.2.6] — 2026-12-08 — Copper Pot JEI label
 
 ### Fixed
@@ -106,6 +117,7 @@ continues to display rc3.
 
 [1.2.5]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.5
 [1.2.6]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.6
+[1.2.7]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.7
 [1.2.4]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.4
 [1.2.3]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.3
 [1.2.2]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.2

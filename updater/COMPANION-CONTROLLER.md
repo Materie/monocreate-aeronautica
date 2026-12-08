@@ -17,12 +17,17 @@ the correct platform can be used this launch (task 10). `close()` means CLOSED,
 never continuation. Closed/continued sessions ignore further events.
 
 `View` includes checking preference, buttons, phase, installed exact identity/
-release ID, offered exact identity/display version, required-key preview, message
+release ID, offered exact identity/release ID, required-key preview, message
 and full maintenance outcome/log/recovery information. Installed version is the
 recorded release ID, not an invented historical display label. A trusted channel
 chooses the normal newer offer; the controller does not sort arbitrary versions
 or expose a downgrade/browser/pinning route. Shared continuity rejects changed
 bytes for a reused installed release identity.
+
+Both version cards use release IDs (for example `v1.2.6`), not the envelope's
+full pack display name. Accepting an update consumes its preview/consent while
+retaining the accepted target in the available-version card throughout APPLYING.
+That visible target does not enable another update or allow consent reuse.
 
 Original error-label correction, Materie/AI-assisted, 2026-12-07; MIT:
 only EMPTY is labelled "Not installed". UNKNOWN instead says "Installation could
@@ -44,7 +49,13 @@ is disabled or discovery fails. An unreadable receipt is not a fresh-install off
   explicit Install-target request even with automatic checks off; it does NOT
   enable checking or grant consent. Fresh never has Play. GitHub/offline failure
   is a status warning, not a complete-pack Play blocker.
-- New offer shows installed/offered versions and Update now/Not now. Update now
+- Discovery uses CHECKING, then VERIFYING as soon as the channel returns a release.
+  During VERIFYING, `offeredVersion` is the discovered release ID for early feedback,
+  but `offered` remains null: compatibility and all release assets are still being
+  verified. No Update/consent is available yet; eligible Play remains available.
+  Disable/Play/close invalidate this informational candidate just like other reads.
+  Verification failure clears it and shows the failure instead of an install offer.
+- New verified offer shows installed/offered versions and Update now/Not now. Update now
   calls `preview()` for a read-only exact-target plan. Display all preview
   required-key deltas, operation IDs, affected files, target/plan, pinned tool
   and required Minecraft/NeoForge/Java versions;

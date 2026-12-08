@@ -35,7 +35,18 @@ Do not modify a published release's notes to describe a later version. Correctio
 to factual errors are appropriate; identify material corrections rather than
 silently changing the stated validation or compatibility scope.
 
-## Release 1.2.6 and testing decision
+## Release 1.2.7 — patcher feedback
+
+The owner approved publication to the existing stable repository of the three
+completed patcher UI fixes: early discovered-release feedback, retaining the
+accepted target during installation, and consistent short release IDs.
+Use `release/patcher.py` and `release/verify_patcher.py` against pinned published
+1.2.6 assets. Rebuild the matching updater/source pair and fresh setup bundles,
+bind the 1.2.6 predecessor, and retain all gameplay graphs and settings byte-for-byte.
+Do not overwrite historical releases or the testing channel. No live installation
+or world operation is authorized or needed for this patcher-only release.
+
+## Historical release 1.2.6 and testing decision
 
 1.2.6 changes the existing client JEI script by appending the Copper Pot label
 translation, its graph pins, pack source and release metadata/documentation.

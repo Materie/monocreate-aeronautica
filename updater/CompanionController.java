@@ -12,7 +12,7 @@ import java.util.concurrent.Executor;
 
 public final class CompanionController {
     public static final String PREFERENCES = ".mca/companion/preferences.mca";
-    public enum Phase { READY, CHECKING, OFFER, PREVIEWING, CONSENT, APPLYING, CONTINUE, CLOSED }
+    public enum Phase { READY, CHECKING, VERIFYING, OFFER, PREVIEWING, CONSENT, APPLYING, CONTINUE, CLOSED }
     /** No persistent consent. UI must return this exact preview token to confirm. */
     public record Preview(String token, ReleaseTarget.Identity target, String version, String action,
             String plan, List<ConfigPolicy.Delta> requiredKeys, Set<String> operations,
@@ -80,6 +80,8 @@ public final class CompanionController {
     private boolean enabled = true, started;
     private long generation;
     private Phase phase = Phase.READY;
+    // Discovery is informational only; it is not a verified/installable target.
+    private ReleaseTarget.Offer discovered;
     private ReleaseTarget.CompleteTarget offered;
     private InstallState.Prepared prepared;
     private Preview preview;
@@ -111,7 +113,7 @@ public final class CompanionController {
     }
     private boolean terminal() { return phase == Phase.CLOSED || phase == Phase.CONTINUE; }
     private boolean busy() { return phase == Phase.APPLYING; }
-    private void clear() { offered = null; prepared = null; preview = null; }
+    private void clear() { discovered = null; offered = null; prepared = null; preview = null; }
     private boolean current(long token) { return generation == token && !terminal(); }
     private boolean playable() { return state.play() && !busy() && !terminal(); }
     private boolean installable() {
@@ -126,7 +128,8 @@ public final class CompanionController {
                         : state.status() == InstallState.Status.UNKNOWN ? "Installation could not be verified"
                         : identity == null ? "Installation incomplete" : identity.release(),
                 offered == null ? null : offered.identity(),
-                offered == null ? null : offered.envelope().value("display"), preview,
+                offered == null ? discovered == null ? null : discovered.release()
+                        : offered.identity().release(), preview,
                 !state.play() && state.status() != InstallState.Status.EMPTY
                         ? state.reason() + (message.isBlank() ? "" : "; " + message) : message,
                 outcome, state);
@@ -172,7 +175,13 @@ public final class CompanionController {
             try {
                 synchronized (this) { if (!current(token)) return; }
                 var offer = discovery.latest(); // Resolve moving discovery ONCE.
-                synchronized (this) { if (!current(token)) return; }
+                synchronized (this) {
+                    if (!current(token)) return;
+                    if (offer != null) {
+                        discovered = offer;
+                        phase = Phase.VERIFYING;
+                    }
+                }
                 var target = offer == null ? null : driver.resolve(offer);
                 synchronized (this) {
                     if (!current(token)) return;
@@ -182,6 +191,7 @@ public final class CompanionController {
                     if (target != null && state.installed() != null)
                         ReleaseTarget.verifyContinuity(state.installed(), offer);
                     if (target == null || target.identity().equals(state.installed())) {
+                        discovered = null;
                         phase = Phase.READY;
                         if (installAfter) message = "No install target available; retry checking.";
                         return;
@@ -242,7 +252,9 @@ public final class CompanionController {
         var accepted = prepared.accept("companion-" + UUID.randomUUID());
         var target = offered.identity();
         long operation = ++generation;
-        clear(); phase = Phase.APPLYING; message = "Installing accepted target"; outcome = null;
+        // Consume consent, but keep the accepted target visible throughout installation.
+        discovered = null; prepared = null; preview = null;
+        phase = Phase.APPLYING; message = "Installing accepted target"; outcome = null;
         submit(operation, () -> {
             synchronized (this) { if (!current(operation)) return; }
             ToolMaintenance.Outcome result;
@@ -255,7 +267,7 @@ public final class CompanionController {
                         && state.status() == InstallState.Status.COMPLETE && target.equals(state.installed())) {
                     generation++; phase = Phase.CONTINUE; message = "Accepted installation verified";
                 } else {
-                    phase = Phase.READY; message = result.reason();
+                    clear(); phase = Phase.READY; message = result.reason();
                 }
             }
         });

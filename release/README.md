@@ -1,5 +1,23 @@
 # Reproduce releases
 
+## 1.2.7 — patcher feedback
+
+Original Materie/AI-assisted offline assembler and verifier, 2026-12-08; scoped MIT.
+Use published 1.2.6 as the immutable baseline:
+
+```powershell
+python -B release/patcher.py --base-assets "<downloaded v1.2.6 assets>" --jdk "<JDK 21>" --output "<NEW external staging directory>"
+python -B release/verify_patcher.py --stage "<staging directory>" --base-assets "<downloaded v1.2.6 assets>"
+```
+
+`baseline-v1.2.6.sha256` pins inherited assets. Only the rebuilt updater/source,
+fresh setup bundles and coherent release metadata/source exports change. Both
+gameplay graphs, dependencies, policy, pack source, launcher hooks and shipped
+bootstrap remain byte-identical to 1.2.6. The target admits the exact 1.2.6
+predecessor. Run both public controller regressions against the packaged JAR,
+rebuild from its exported source, and run `BootstrapProbe` / `ReleaseProbe` with
+release `v1.2.7` and predecessor `v1.2.6`. These checks do not operate live instances.
+
 ## 1.2.6 — client-only Copper Pot JEI label
 
 Original label assembler/verification work, 2026-12-08; scoped MIT under

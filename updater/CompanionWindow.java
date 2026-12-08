@@ -179,23 +179,29 @@ public final class CompanionWindow {
         installed.setText(html(v.installedVersion()));
         installed.setToolTipText(v.installed() == null ? "No verified installation" : identity(v.installed()));
         offered.setText(html(v.offeredVersion() == null ? "No offer selected" : v.offeredVersion()));
-        offered.setToolTipText(v.offered() == null ? null : identity(v.offered()));
+        offered.setToolTipText(v.offered() == null
+                ? v.offeredVersion() == null ? null : "Discovered release; verification is still in progress"
+                : identity(v.offered()));
         checking.setSelected(v.checkingEnabled()); checking.setEnabled(!applying && !terminal);
         primary.setText(v.install() ? "Install" : "Update now");
         primary.setVisible((v.install() || v.update()) && !consent);
         primary.setEnabled(!applying && !terminal && !consent
-                && v.phase() != CompanionController.Phase.PREVIEWING && v.phase() != CompanionController.Phase.CHECKING);
+                && v.phase() != CompanionController.Phase.PREVIEWING
+                && v.phase() != CompanionController.Phase.CHECKING && v.phase() != CompanionController.Phase.VERIFYING);
         play.setVisible(v.play()); play.setEnabled(v.play());
         notNow.setVisible(v.notNow()); notNow.setEnabled(v.notNow());
         retry.setVisible(!applying && !terminal && !consent && v.checkingEnabled()
                 && v.phase() == CompanionController.Phase.READY);
         retry.setEnabled(retry.isVisible());
         progress.setIndeterminate(applying || v.phase() == CompanionController.Phase.CHECKING
+                || v.phase() == CompanionController.Phase.VERIFYING
                 || v.phase() == CompanionController.Phase.PREVIEWING);
         progress.setVisible(progress.isIndeterminate());
         String title = switch (v.phase()) {
             case READY -> v.play() ? "Ready for takeoff" : v.install() ? "Your adventure starts here" : "Let's get you back in the air";
             case CHECKING -> "Checking the flight plan";
+            case VERIFYING -> v.installed() != null && !v.installed().release().equals(v.offeredVersion())
+                    ? "New release found" : "Verifying the release";
             case OFFER -> v.install() ? "Ready to install" : "A new horizon awaits";
             case PREVIEWING -> "Preparing your change preview";
             case CONSENT -> "Your changes, before you commit";
@@ -210,6 +216,9 @@ public final class CompanionWindow {
                     : "Play is unavailable until the installation is verified. See Details & recovery.";
             case CHECKING -> v.play() ? "Looking for an update. You can Play now and disregard this check."
                     : "Looking for a complete installation target. Nothing is being installed.";
+            case VERIFYING -> "Checking compatibility and downloading/verifying release files before offering "
+                    + "an update. Nothing is being installed."
+                    + (v.play() ? " You can still Play without updating." : "");
             case OFFER -> "Review the exact target before any installation changes.";
             case PREVIEWING -> "Reading required settings and affected files. No installation changes yet.";
             case CONSENT -> "Review the settings below. Only the confirmation button accepts this exact target.";
