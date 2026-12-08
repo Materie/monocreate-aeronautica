@@ -18,27 +18,29 @@ CHANGED_ASSETS = {"PACK-FIXES.md", "RELEASE-NOTES.md", "release-files.zip",
                   "pack-customization-source.zip", "delivery-source.zip", "SHA256SUMS"}
 
 
-def assemble(base_dir, output):
+def assemble(base_dir, output, *, tag=TAG, base=BASE, baseline_lock=None,
+             script=None, extra_source=NEW_SOURCE):
     output = output.resolve()
     if output.exists() or output == core.ROOT or output.is_relative_to(core.ROOT):
         raise ValueError("Choose a NEW external output directory")
     assets = {}
-    for line in (core.HERE / "baseline-v1.2.4.sha256").read_text(encoding="ascii").splitlines():
+    for line in (baseline_lock or core.HERE / "baseline-v1.2.4.sha256").read_text(encoding="ascii").splitlines():
         expected, name = line.split("  ", 1)
         raw = (base_dir / name).read_bytes()
         if core.sha(raw) != expected:
             raise ValueError("Wrong baseline asset: " + name)
         assets[name] = raw
-    if core.fields(assets["channel.mca"])["release"] != BASE:
+    if core.fields(assets["channel.mca"])["release"] != base:
         raise ValueError("Wrong baseline release")
     before_assets = dict(assets)
     before_assets["SHA256SUMS"] = (base_dir / "SHA256SUMS").read_bytes()
-    core.EXTRA_SOURCE += NEW_SOURCE
+    core.EXTRA_SOURCE += extra_source
     tree = core.source_tree()
     spec = importlib.util.spec_from_file_location("viewer_overlay", core.ROOT / "pack/jei-cleanup/build.py")
     overlay = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(overlay)
-    script = overlay.render_script()
+    if script is None:
+        script = overlay.render_script()
     content = core.members(assets["release-files.zip"])
     before = dict(content)
     old_hash, new_hash = core.sha(content[SCRIPT]), core.sha(script)
@@ -64,7 +66,7 @@ def assemble(base_dir, output):
     if pack.count(old) != 1:
         raise ValueError("Unexpected pack index pin")
     pack = pack.replace(old, f'hash = "{core.sha(content[index_path])}"'.encode())
-    content[pack_path] = re.sub(rb'^version = ".*"$', b'version = "v1.2.5"', pack, count=1, flags=re.M)
+    content[pack_path] = re.sub(rb'^version = ".*"$', f'version = "{tag}"'.encode(), pack, count=1, flags=re.M)
     expected = {SCRIPT, index_path, manifest_path, pack_path}
     graph_delta = {n for n in content if n.startswith(("client-integrated/", "dedicated-server/"))
                    and content[n] != before[n]}
@@ -79,7 +81,7 @@ def assemble(base_dir, output):
     paths = sorted(n for n in content if n.startswith(("client-integrated/", "dedicated-server/")))
     content["graph-files.tsv"] = "".join(f"{n}\tSHA-256\t{core.sha(content[n])}\n" for n in paths).encode()
     target = core.fields(before["target.mca"])
-    target["release"] = TAG
+    target["release"] = tag
     for key, value in list(target.items()):
         if key.startswith("asset."):
             row = value.split("|")
@@ -89,11 +91,11 @@ def assemble(base_dir, output):
     content["target.mca"] = core.wire("MCA-TARGET-1", target)
     envelope = core.fields(before["envelope.mca"])
     starts = envelope["starts"].split(",")
-    if BASE not in starts:
-        starts.append(BASE)
-    envelope.update(release=TAG, display="MonoCreate Aeronautica 1.2.5",
+    if base not in starts:
+        starts.append(base)
+    envelope.update(release=tag, display="MonoCreate Aeronautica " + tag.removeprefix("v"),
                     starts=",".join(starts),
-                    **{"start." + BASE: core.sha(before["target.mca"]),
+                    **{"start." + base: core.sha(before["target.mca"]),
                        "descriptor-sha256": core.sha(content["target.mca"])})
     content["envelope.mca"] = core.wire("MCA-ENVELOPE-1", envelope)
     for name, raw in before.items():
@@ -107,7 +109,7 @@ def assemble(base_dir, output):
         "release-files.zip": core.archive(content),
         "target.mca": content["target.mca"], "envelope.mca": content["envelope.mca"],
         "channel.mca": core.wire("MCA-CHANNEL-1", {"pack": "monocreate-aeronautica",
-            "channel": "stable", "release": TAG,
+            "channel": "stable", "release": tag,
             "envelope-sha256": core.sha(content["envelope.mca"])}),
         "delivery-source.zip": core.archive({n: raw for n, raw in tree.items() if n != "SHA256SUMS"})})
     assets["SHA256SUMS"] = "".join(f"{core.sha(raw)}  {n}\n" for n, raw in sorted(assets.items())).encode()
@@ -122,13 +124,13 @@ def assemble(base_dir, output):
             p = output / folder / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(raw)
-    proposal = {"release": TAG, "baseline": BASE, "destination": "Materie/monocreate-aeronautica",
+    proposal = {"release": tag, "baseline": base, "destination": "Materie/monocreate-aeronautica",
         "source_files": {n: core.sha(raw) for n, raw in sorted(tree.items())},
         "source_archive_members": sorted(n for n in tree if n != "SHA256SUMS"),
         "release_assets": {n: {"sha256": core.sha(raw), "bytes": len(raw)} for n, raw in sorted(assets.items())},
         "candidate_members": {n: core.sha(raw) for n, raw in sorted(content.items())},
         "graph_changed_files": sorted(graph_delta),
-        "updater_and_server": "Byte-identical to 1.2.4; no tool/admin bundle replacement",
+        "updater_and_server": "Byte-identical to " + base + "; no tool/admin bundle replacement",
         "runtime_acceptance": "Owner live test pending", "publication": "Not performed by this builder"}
     (output / "PUBLICATION-ALLOWLIST.json").write_bytes(core.js(proposal))
     print(json.dumps({"stage": str(output), "assets": len(assets), "source_files": len(tree),

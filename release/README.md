@@ -1,5 +1,29 @@
 # Reproduce releases
 
+## 1.2.6 — client-only Copper Pot JEI label
+
+Original label assembler/verification work, 2026-12-08; scoped MIT under
+`updater/LICENSE`. Use the published 1.2.5 assets as the immutable baseline:
+
+```powershell
+python -B release/label.py --base-assets "<downloaded v1.2.5 assets>" --output "<NEW external staging directory>"
+python -B release/verify_hotfix.py --release v1.2.6 --stage "<staging directory>" --base-assets "<downloaded v1.2.5 assets>"
+```
+
+`baseline-v1.2.5.sha256` pins all inherited assets. The label overlay verifies
+the original script, then appends the separate original translation source.
+Only the existing managed client script and its pack/index/payload pins change;
+all server files, dependencies, updater/source, setup bundles and admin tools
+are inherited byte-for-byte. Source exports and coherent release metadata/notes
+are refreshed. The hotfix assembler and independent verifier accept explicit
+release inputs while retaining their original 1.2.5 defaults.
+
+Run the label, cleanup and actual Rhino fixtures against the assembled client
+script, plus the read-only role/bootstrap probes using release v1.2.6 and
+predecessor v1.2.5. Packaging validation is not in-game acceptance. The owner
+chose publication followed by their own live test; no agent live installation
+or world operation is performed.
+
 ## 1.2.5 — client-only JEI hotfix
 
 Original hotfix assembler/verification work, 2026-12-08; scoped MIT under

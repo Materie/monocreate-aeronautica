@@ -1,4 +1,20 @@
-# JEI cleanup hotfix — 1.2.5
+# Copper Pot JEI label — 1.2.6
+
+Original Materie/AI-assisted workaround, 2026-12-08; scoped MIT.
+
+The client supplies the obsolete translation key used by Miner's Delight 1.4.5
+as **Copper Pot Cooking**. Farmer's Delight's normal **Cooking** label is left
+alone. No recipes, workstation behavior or categories are removed or merged.
+English fallback is provided; no new non-English translations are claimed.
+
+The separate label source is bundled into the existing managed client script.
+Only that script and its client graph pins change from 1.2.5. Server graphs,
+dependencies, updater/source, both setup bundles and admin tools remain identical.
+No server upgrade or manual tool refresh is needed. See the original source in
+`jei-label-fixes/` inside the pack source archive for reproduction and retirement.
+Automated checks passed; visible JEI acceptance awaits the owner's live test.
+
+## JEI cleanup hotfix — 1.2.5
 
 Original Materie/AI-assisted correction, 2026-12-08; scoped MIT.
 

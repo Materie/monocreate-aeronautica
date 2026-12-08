@@ -35,7 +35,19 @@ Do not modify a published release's notes to describe a later version. Correctio
 to factual errors are appropriate; identify material corrections rather than
 silently changing the stated validation or compatibility scope.
 
-## Release 1.2.5 and testing decision
+## Release 1.2.6 and testing decision
+
+1.2.6 changes the existing client JEI script by appending the Copper Pot label
+translation, its graph pins, pack source and release metadata/documentation.
+Use `release/label.py` and `release/verify_hotfix.py --release v1.2.6` against
+published 1.2.5. Server graphs, dependencies, updater/source, setup bundles and
+admin tools remain byte-identical to 1.2.5; no server update is needed.
+
+The owner authorized deployment of this client-only fix and chose to test live
+after publication. Complete automated/staged checks but do not claim in-game
+acceptance or operate a live installation/world on the owner's behalf.
+
+## Historical release 1.2.5 and testing decision
 
 1.2.5 changes only the client JEI script and its graph pins, matching pack source
 and release metadata/documentation. Server graphs, updater/source, setup bundles,

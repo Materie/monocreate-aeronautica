@@ -43,6 +43,15 @@ public final class RhinoViewerTest {
             calls.add(category + "\t" + ids[0]);
         }
     }
+    public static final class LangEvent {
+        int calls;
+        // Pinned LangKubeEvent.add(String namespace, String key, String value).
+        public void add(String namespace, String key, String value) {
+            if (!namespace.equals("farmersdelight") || !key.equals("farmersdelight.jei.cooking")
+                    || !value.equals("Copper Pot Cooking")) throw new AssertionError("Unexpected translation");
+            calls++;
+        }
+    }
     public static void main(String[] args) throws Exception {
         String script = Files.readString(Path.of(args[0]));
         Level level = new Level();
@@ -52,8 +61,15 @@ public final class RhinoViewerTest {
         Context cx = new ContextFactory().enter();
         var scope = cx.initStandardObjects();
         cx.addToScope(scope, "fixtureLevel", level);
+        LangEvent lang = new LangEvent();
+        cx.addToScope(scope, "fixtureLang", lang);
         String preamble = """
             var callback;
+            var langCallback;
+            var ClientEvents = { lang: function(language, f) {
+              if (language !== 'en_us') throw Error('Unexpected language');
+              langCallback = f;
+            } };
             var RecipeViewerEvents = { removeRecipes: function(f) { callback = f; } };
             var Java = { loadClass: function(name) {
               if (name === 'net.minecraft.client.Minecraft')
@@ -72,6 +88,11 @@ public final class RhinoViewerTest {
             + " throw Error('Fixture must reproduce interface wrapping without Object.equals');",
             "bridge-shape", 1, null);
         cx.evaluateString(scope, script, "selected-viewer-script", 1, null);
+        if (script.contains("ClientEvents.lang(")) {
+            cx.evaluateString(scope, "langCallback(fixtureLang); langCallback(fixtureLang);",
+                "language-load-and-reload", 1, null);
+            if (lang.calls != 2) throw new AssertionError("Language calls " + lang.calls);
+        }
         Event event = new Event();
         cx.addToScope(scope, "fixtureEvent", event);
         cx.evaluateString(scope, "callback(fixtureEvent)", "full-selection", 1, null);

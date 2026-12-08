@@ -24,7 +24,7 @@ def fields(raw):
     return dict(line.split("=", 1) for line in raw.decode("ascii").splitlines()[1:])
 
 
-def verify(stage, base):
+def verify(stage, base, release="v1.2.5", predecessor="v1.2.4"):
     assets = {p.name: p.read_bytes() for p in (stage / "release-assets").iterdir() if p.is_file()}
     proposal = json.loads((stage / "PUBLICATION-ALLOWLIST.json").read_bytes())
     assert set(assets) == set(proposal["release_assets"])
@@ -55,10 +55,10 @@ def verify(stage, base):
     assert content["updater.jar"] == assets["updater.jar"]
     channel, envelope, target = (fields(assets[n]) for n in ("channel.mca", "envelope.mca", "target.mca"))
     old_envelope, old_target = fields(previous["envelope.mca"]), fields(previous["target.mca"])
-    assert channel["release"] == envelope["release"] == target["release"] == "v1.2.5"
+    assert channel["release"] == envelope["release"] == target["release"] == release
     assert envelope["updater"] == old_envelope["updater"]
     assert target["updater"] == old_target["updater"]
-    assert envelope["start.v1.2.4"] == sha(previous["target.mca"])
+    assert envelope["start." + predecessor] == sha(previous["target.mca"])
     assert channel["envelope-sha256"] == sha(assets["envelope.mca"])
     assert envelope["descriptor-sha256"] == sha(assets["target.mca"])
     assert content["envelope.mca"] == assets["envelope.mca"]
@@ -75,7 +75,8 @@ def verify(stage, base):
         pack = tomllib.loads(content[role + "/pack.toml"].decode())
         indexraw = content[role + "/index.toml"]
         assert sha(indexraw) == pack["index"]["hash"]
-        assert pack["version"] == ("v1.2.5" if role == "client-integrated" else "v1.2.4")
+        assert pack["version"] == (release if role == "client-integrated" else
+            tomllib.loads(previous[role + "/pack.toml"].decode())["version"])
         rows = {}
         for entry in tomllib.loads(indexraw.decode())["files"]:
             raw = content[role + "/" + entry["file"]]
@@ -95,6 +96,13 @@ def verify(stage, base):
     assert graph == {n: sha(raw) for n, raw in content.items()
                      if n.startswith(("client-integrated/", "dedicated-server/"))}
     pack_source = unzip(assets["pack-customization-source.zip"])
+    if release == "v1.2.6":
+        script_path = "client-integrated/kubejs/client_scripts/monocreate_jei_cleanup.js"
+        label = pack_source["jei-label-fixes/client-script.js"]
+        assert content[script_path] == previous[script_path] + b"\n" + label
+        assert b"ClientEvents.lang('en_us'" in label
+        assert b"'farmersdelight', 'farmersdelight.jei.cooking', 'Copper Pot Cooking'" in label
+        assert b"'jei.farmersdelight.cooking'" not in label
     assert content["sources/pack-customization-source.zip"] == assets["pack-customization-source.zip"]
     assert pack_source["recipe-fixes/monocreate_coconut_milk.js"] == content[
         "dedicated-server/kubejs/server_scripts/monocreate_coconut_milk.js"]
@@ -103,7 +111,7 @@ def verify(stage, base):
     assert set(delivery) == set(proposal["source_archive_members"])
     assert {n: sha(raw) for n, raw in delivery.items()} == {
         n: h for n, h in proposal["source_files"].items() if n != "SHA256SUMS"}
-    print(json.dumps({"verified": True, "release": "v1.2.5", "assets": len(assets),
+    print(json.dumps({"verified": True, "release": release, "assets": len(assets),
                       "source_members": len(delivery), "server_and_tools_unchanged": True,
                       "gameplay_acceptance": "Owner live test pending"}, indent=2))
 
@@ -112,5 +120,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=Path, required=True)
     parser.add_argument("--base-assets", type=Path, required=True)
+    parser.add_argument("--release", choices=("v1.2.5", "v1.2.6"), default="v1.2.5")
     args = parser.parse_args()
-    verify(args.stage, args.base_assets)
+    verify(args.stage, args.base_assets, args.release,
+           "v1.2.5" if args.release == "v1.2.6" else "v1.2.4")

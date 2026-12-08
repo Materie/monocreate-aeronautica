@@ -9,6 +9,13 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+## [1.2.6] — 2026-12-08 — Copper Pot JEI label
+
+### Fixed
+
+- Label Miner's Delight's JEI cooking tab "Copper Pot Cooking" instead of
+  displaying an untranslated key. Client-only; no server upgrade is needed.
+
 ## [1.2.5] — 2026-12-08 — JEI cleanup hotfix
 
 ### Fixed
@@ -98,6 +105,7 @@ The public 1.1 release selects the tested rc3 target, so its installer identity
 continues to display rc3.
 
 [1.2.5]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.5
+[1.2.6]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.6
 [1.2.4]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.4
 [1.2.3]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.3
 [1.2.2]: https://github.com/Materie/monocreate-aeronautica/releases/tag/v1.2.2

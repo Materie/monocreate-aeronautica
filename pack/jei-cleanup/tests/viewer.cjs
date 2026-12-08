@@ -34,6 +34,8 @@ function run(options = {}) {
   }
   const level = options.noLevel ? null : { getRecipeManager: () => manager }
   vm.runInNewContext(script, {
+    // Bundled cosmetic language event is checked separately by the label fixture.
+    ClientEvents: { lang() {} },
     RecipeViewerEvents: { removeRecipes(callback) { listener = callback } },
     Java: {
       loadClass(name) {
