@@ -20,7 +20,7 @@ public final class SafetyProbe {
         throw new AssertionError("Expected refusal: " + message);
     }
     static byte[] bytes(String value) { return value.getBytes(StandardCharsets.UTF_8); }
-    static String b64(String value) {
+    private static String b64(String value) {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes(value));
     }
     static void policy() throws Exception {
