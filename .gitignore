@@ -1,0 +1,24 @@
+# Local AI guidance and private working notes (not public project policy).
+AGENTS.md
+.local-notes/
+/.planning-archive/
+
+# OS metadata and editor swap/backup files; do not hide shared editor settings.
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Reproducible compiled output and Python caches.
+__pycache__/
+*.pyc
+*.class
+build/
+
+# Accidental local cache/staging directories. Use external directories instead.
+/.cache/
+/dependency-cache/
+staging/
+/private-inputs/

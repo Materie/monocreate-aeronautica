@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-create-food-compat"
+filename = "monocreate-aeronautica-create-food-compat.zip"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "0672041794b3f5e3af131bdf00be3c7bbb5f7334b05dce6169f889080ce381dc"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-create-food-compat-1.0.0.zip"

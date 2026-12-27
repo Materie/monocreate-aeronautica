@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Panda's Falling Trees"
+filename = "fallingtrees-neoforge-1.21.1-0.14.0.jar"
+side = "both"
+
+[download]
+hash = "9a7a4efd1f71e73243221d67659ed487212af959decb90fcf5073e5f7fa96dd8c4a7333e9e4fbf053418319f883e1ae3044f3f182c35214c3d6a7de4ef68b8b7"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/i2kUe4lq/versions/26ZXBAbi/fallingtrees-neoforge-1.21.1-0.14.0.jar"
+
+[update.modrinth]
+mod-id = "i2kUe4lq"
+version = "26ZXBAbi"

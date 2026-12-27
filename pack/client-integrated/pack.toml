@@ -1,0 +1,13 @@
+name = "Testing candidate MonoCreate Aeronautica client-integrated"
+author = "Materie"
+version = "v1.2.6"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "bafc36810ae4dc47b5509be21442d87695e8a41e9aad5e8859123a3637a59e61"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.266"

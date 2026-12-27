@@ -72,10 +72,8 @@ def assemble(base_dir, output, *, tag=TAG, base=BASE, baseline_lock=None,
                    and content[n] != before[n]}
     if graph_delta != expected:
         raise ValueError("Unexpected graph delta")
-    for name, raw in tree.items():
-        if "/" not in name and name.endswith((".md", ".txt", ".json")):
-            content[name] = raw
-    pack_source = {n.removeprefix("pack/"): raw for n, raw in tree.items() if n.startswith("pack/")}
+    content.update(core.player_documents(tree))
+    pack_source = core.component_source(tree, "pack")
     pack_source_zip = core.archive(pack_source)
     content["sources/pack-customization-source.zip"] = pack_source_zip
     paths = sorted(n for n in content if n.startswith(("client-integrated/", "dedicated-server/")))

@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Villager Names"
+filename = "villagernames-1.21.1-8.9.jar"
+side = "both"
+
+[download]
+hash = "6918d9d3f10f4d995f4a0e7b840b9e48e4ed505450bbc377cad6b9b9452a906dd3e9b5f68035e9aeaf5c7734fb6fb734088aaf41d7cddd73654074fa9015667b"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/gqRXDo8B/versions/2rssTlyX/villagernames-1.21.1-8.9.jar"
+
+[update.modrinth]
+mod-id = "gqRXDo8B"
+version = "2rssTlyX"

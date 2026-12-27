@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "MakeUp - Ultra Fast"
+filename = "MakeUp-UltraFast-9.6.zip"
+side = "both"
+
+[download]
+hash = "fa7af14ac14bd77bc1c5d8abf5243e9f3dae08777272790de62b9f388db2f5383f8b00c61da358a356a43635afb7cab80ea7196ffd3a97e22d3184b76e9f3fd3"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/izsIPI7a/versions/t4YRxQug/MakeUp-UltraFast-9.6.zip"
+
+[update.modrinth]
+mod-id = "izsIPI7a"
+version = "t4YRxQug"

@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-dungeons-1.0.2"
+filename = "monocreate-aeronautica-dungeons-1.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "8cfb12a89667ebc230527fe375781fcfdef25d384696fd1cc3596200fdc37448"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-dungeons/releases/download/v1.0.2/monocreate-aeronautica-dungeons-1.0.2.jar"

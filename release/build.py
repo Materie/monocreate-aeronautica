@@ -21,6 +21,7 @@ TAG = "v1.2.4"
 UPDATER = "2026.12.07.2"
 ROLES = ("client-integrated", "dedicated-server")
 EXTRA_SOURCE = ("PACK-FIXES.md", "release/build.py", "release/verify.py", "release/README.md",
+                "release/export-rules.json",
                 "release/ReleaseProbe.java", "release/BootstrapProbe.java",
                 "release/baseline-v1.2.3.sha256")
 
@@ -44,6 +45,11 @@ def members(raw):
         result = {}
         folded = set()
         for info in z.infolist():
+            if info.orig_filename != info.filename:
+                raise ValueError("Normalized/unsafe archive member")
+            safe(info.filename.removesuffix("/") if info.is_dir() else info.filename)
+            if (info.external_attr >> 16) & 0o170000 == 0o120000:
+                raise ValueError("Archive symlink")
             if info.is_dir():
                 continue
             safe(info.filename)
@@ -53,10 +59,17 @@ def members(raw):
                 raise ValueError("Archive symlink")
             folded.add(info.filename.casefold())
             result[info.filename] = z.read(info)
+        if any(n[:i] in folded for n in folded for i, c in enumerate(n) if c == "/"):
+            raise ValueError("Archive file/directory alias")
         return result
 
 
 def archive(files):
+    if len(files) != len({n.casefold() for n in files}):
+        raise ValueError("Duplicate/aliased archive member")
+    folded = {n.casefold() for n in files}
+    if any(n[:i] in folded for n in folded for i, c in enumerate(n) if c == "/"):
+        raise ValueError("Archive file/directory alias")
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
         for name, raw in sorted(files.items()):
@@ -80,19 +93,78 @@ def wire(magic, values):
     return (magic + "\n" + "".join(f"{k}={v}\n" for k, v in sorted(values.items()))).encode("ascii")
 
 
-def source_tree():
-    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-    names = set(n for n in tracked if n) | set(EXTRA_SOURCE)
+def export_rules():
+    return json.loads((HERE / "export-rules.json").read_bytes())
+
+
+def local_member(name):
+    parts = [p.casefold() for p in PurePosixPath(name).parts]
+    return any(p in ("agents.md", ".local-notes", ".planning-archive", ".git", ".cache", "dependency-cache",
+                     "private-inputs", "build", "staging", "__pycache__") for p in parts)
+
+
+def select_source(names, root):
+    rules = export_rules()
     result = {}
+    folded = set()
     for name in sorted(names):
         safe(name)
+        if name.casefold() in folded:
+            raise ValueError("Duplicate/aliased source member: " + name)
+        folded.add(name.casefold())
+        if local_member(name):
+            continue
         parts = PurePosixPath(name).parts
-        if (any(p in (".git", "build", "staging", "__pycache__", "docs", "private-inputs") for p in parts)
-                or name.endswith((".jar", ".zip", ".class", ".pyc"))):
+        allowed = (name in rules["repository_root_files"] + rules["player_documents"]
+                   or (len(parts) > 1 and parts[0] in rules["repository_roots"]))
+        if not allowed or name.endswith((".jar", ".zip", ".class", ".pyc")):
             raise ValueError("Unreviewed source-export member: " + name)
-        # Git's canonical text representation, independent of Windows checkout EOLs.
-        result[name] = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+        path = root / name
+        if any(p.is_symlink() for p in (path, *path.parents)) or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError("Source symlink/outside root: " + name)
+        result[name] = path.read_bytes().replace(b"\r\n", b"\n")
     return result
+
+
+def component_source(tree, component):
+    rules = export_rules()
+    names = (rules["pack_source"] if component == "pack" else
+             json.loads(tree["updater/PROVENANCE.json"])["export_allowlist"])
+    if len(names) != len({n.casefold() for n in names}):
+        raise ValueError("Aliased component source allowlist")
+    result = {}
+    for name in names:
+        safe(name)
+        if local_member(name) or any(p.startswith("REPOSITORY-") or p == "repository-tasks"
+                                     for p in PurePosixPath(name).parts):
+            raise ValueError("Local/planning component source: " + name)
+        result[name] = tree[component + "/" + name]
+    return result
+
+
+def player_documents(tree):
+    return {n: tree[n] for n in export_rules()["player_documents"]}
+
+
+def working_source_names(include_untracked=False):
+    args = ["git", "ls-files", "--cached"]
+    if include_untracked:
+        args += ["--others", "--exclude-standard"]
+    names = subprocess.check_output([*args, "-z"], cwd=ROOT).decode().split("\0")
+    deleted = subprocess.check_output(["git", "ls-files", "--deleted", "-z"],
+                                      cwd=ROOT).decode().split("\0")
+    return set(names) - set(deleted) - {""}
+
+
+def source_tree():
+    names = working_source_names() | set(EXTRA_SOURCE)
+    ignored = subprocess.run(
+        ["git", "check-ignore", "--no-index", "-z", "--stdin"], cwd=ROOT,
+        input=("\0".join(sorted(names)) + "\0").encode(), stdout=subprocess.PIPE, check=False)
+    if ignored.returncode not in (0, 1):
+        raise ValueError("Cannot determine ignored source paths")
+    names -= set(ignored.stdout.decode().split("\0"))
+    return select_source(names, ROOT)
 
 
 def inspect(files, prefix=""):
@@ -121,10 +193,9 @@ def assemble(base_dir, dependency_cache, output, jdk):
         raise ValueError("Wrong base release")
     tree = source_tree()
     # Existing script source and checked-in license are the corresponding source.
-    pack_source = {n.removeprefix("pack/"): b for n, b in tree.items() if n.startswith("pack/")}
+    pack_source = component_source(tree, "pack")
     pack_source_zip = archive(pack_source)
-    export = json.loads(tree["updater/PROVENANCE.json"])["export_allowlist"]
-    updater_source = {n: tree["updater/" + n] for n in export}
+    updater_source = component_source(tree, "updater")
     updater_source_zip = archive(updater_source)
     output.mkdir(parents=True, exist_ok=False)
     for name, raw in updater_source.items():
@@ -147,10 +218,7 @@ def assemble(base_dir, dependency_cache, output, jdk):
         path = role + "/pack.toml"
         content[path] = re.sub(rb'^version = ".*"$', b'version = "v1.2.4"',
                                content[path], count=1, flags=re.M)
-    # Root operational documentation follows the selected source, not older notes.
-    for name, raw in tree.items():
-        if "/" not in name and name.endswith((".md", ".txt", ".json")):
-            content[name] = raw
+    content.update(player_documents(tree))
     content["updater.jar"] = jar
     content["sources/updater-source.zip"] = updater_source_zip
     content["sources/pack-customization-source.zip"] = pack_source_zip

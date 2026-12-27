@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-tide-gates"
+filename = "monocreate-aeronautica-tide-gates.zip"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "6cd73936e0d06cd3708f6d2deb09bd111b8903ccc3b52601f886eb32a68adf99"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-overrides/releases/download/v1.0.0/monocreate-aeronautica-tide-gates-1.0.0.zip"

@@ -1,0 +1,13 @@
+name = "Dio's Lib"
+filename = "diolib-neoforge-1.21-9.7.38.jar"
+side = "both"
+
+[download]
+hash = "fba0268a5bc17ff464735d1b307b159454781f3850a5a09469ca6e89916ae73990c7a7454e54dedd8af76f3c1c92d559a612a6f0931bba812df8585071eb231e"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/7eBc8VDu/versions/uFVtsath/diolib-neoforge-1.21-9.7.38.jar"
+
+[update.modrinth]
+mod-id = "7eBc8VDu"
+version = "uFVtsath"

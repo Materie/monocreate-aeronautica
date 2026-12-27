@@ -1,0 +1,146 @@
+/* Original synthetic regression fixtures, MIT; no live server/world operations. */
+package dev.materie.monocreate.setup;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+
+public final class SafetyProbe {
+    interface Action { void run() throws Exception; }
+    static void require(boolean ok, String why) {
+        if (!ok) throw new AssertionError(why);
+    }
+    static void refuses(String message, Action action) throws Exception {
+        try { action.run(); }
+        catch (IOException error) {
+            require(error.getMessage().contains(message), "Wrong refusal: " + error);
+            return;
+        }
+        throw new AssertionError("Expected refusal: " + message);
+    }
+    static byte[] bytes(String value) { return value.getBytes(StandardCharsets.UTF_8); }
+    static void policy() throws Exception {
+        var policy = ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"));
+        Map<String, byte[]> state = new HashMap<>();
+        state.put("options.txt", bytes("music:0.3\n"));
+        state.put("config/iris.properties", bytes("enableShaders=true\n"));
+        state.put(ConfigPolicy.SOLO_SEED, bytes("# personal seed\n"));
+        var context = new ConfigPolicy.Context(ReleaseTarget.CLIENT, true, null);
+        var plan = ConfigPolicy.preview(policy, context, state::get, "a".repeat(64));
+        require(!plan.outputs().containsKey("config/iris.properties"), "Preserve personal shader choice");
+        require(!plan.outputs().containsKey(ConfigPolicy.SOLO_SEED), "Never replace existing solo seed");
+        require(new String(plan.outputs().get("options.txt"), StandardCharsets.UTF_8).contains("music:0.3"),
+                "Preserve unrelated personal option");
+        require(plan.outputs().containsKey(ConfigPolicy.CEI), "Required CEI enforced");
+        plan.revalidate(state::get);
+        state.put("options.txt", bytes("music:0.9\n"));
+        refuses("Preview input changed", () -> plan.revalidate(state::get));
+        var existing = ConfigPolicy.preview(policy,
+                new ConfigPolicy.Context(ReleaseTarget.CLIENT, false, null), p -> null, "b".repeat(64));
+        require(!existing.outputs().containsKey("config/iris.properties"), "Shaders seed is fresh-only");
+        var fresh = ConfigPolicy.preview(policy, context, p -> null, "c".repeat(64));
+        require(fresh.outputs().containsKey("config/iris.properties"), "Fresh shader seed");
+        refuses("Conflicting obsolete CEI key", () -> ConfigPolicy.preview(policy, context,
+                p -> p.equals(ConfigPolicy.CEI)
+                        ? bytes("[enchantments]\nblazeEnchanterMaxLevelExtension = 1\n") : null, "d".repeat(64)));
+        var tuning = ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-tuning-v1\n"));
+        var freshTuning = ConfigPolicy.preview(tuning, context, p -> null, "e".repeat(64));
+        var existingTuning = ConfigPolicy.preview(tuning,
+            new ConfigPolicy.Context(ReleaseTarget.CLIENT, false, null), p -> null, "e".repeat(64));
+        require(RequiredOptions.values(freshTuning.outputs().get("options.txt")).get("resourcePacks")
+            .toString().contains(RequiredOptions.GLOW), "Fresh-only glow pack enabled");
+        require(!RequiredOptions.values(existingTuning.outputs().get("options.txt")).get("resourcePacks")
+            .toString().contains(RequiredOptions.GLOW), "Existing players choose glow pack themselves");
+        state.put(PostReleaseSettings.VEINMINER, bytes("{\"metrics\":true,\"personal\":{\"mode\":7}}"));
+        var metrics = ConfigPolicy.preview(tuning, context, state::get, "e".repeat(64));
+        require(new String(metrics.outputs().get(PostReleaseSettings.VEINMINER), StandardCharsets.UTF_8)
+            .equals("{\"metrics\":false,\"personal\":{\"mode\":7}}"), "Only enforced metrics changes");
+        Map<String, byte[]> server = new HashMap<>();
+        String override = "custom-world/serverconfig/create_enchantment_industry-server.toml";
+        server.put(override, bytes("[kinetics.enchantments]\nblazeEnchanterMaxLevelExtension = 8\n"));
+        server.put(ConfigPolicy.CEI, bytes("# lower priority config remains untouched\n"));
+        server.put("server.properties", bytes("generate-structures=false\nfunction-permission-level=4\nmotd=personal\n"));
+        var dedicated = ConfigPolicy.preview(policy, new ConfigPolicy.Context(ReleaseTarget.SERVER, false, "custom-world"),
+            server::get, "f".repeat(64));
+        require(dedicated.outputs().containsKey(override) && !dedicated.outputs().containsKey(ConfigPolicy.CEI),
+            "Existing dedicated world override owns effective CEI settings");
+        require(RequiredToml.consumerValues(dedicated.outputs().get(override))
+            .get("kinetics.enchantments.blazeEnchanterMaxLevelExtension").equals(0L), "CEI required value enforced");
+        require(!dedicated.outputs().containsKey("server.properties"), "Existing operator values preserved");
+        require(dedicated.observed().keySet().stream().noneMatch(p -> p.startsWith("saves/")), "No client world editing");
+        refuses("explicit operator disposition", () -> ConfigPolicy.preview(policy,
+            new ConfigPolicy.Context(ReleaseTarget.SERVER, true, null), server::get, "f".repeat(64)));
+        server.put("server.properties", bytes("generate-structures=false\nfunction-permission-level=1\n"));
+        refuses("Operator permission below 2", () -> ConfigPolicy.preview(policy,
+            new ConfigPolicy.Context(ReleaseTarget.SERVER, false, "custom-world"), server::get, "f".repeat(64)));
+        refuses("Duplicate", () -> ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
+            + "file.a=shared|seed|config/custom.txt|bytes|eA|-|-\n"
+            + "file.b=shared|seed|config/CUSTOM.txt|bytes|eA|-|-\n")));
+    }
+    static void backup(Path base) throws Exception {
+        Path server = Files.createDirectory(base.resolve("server"));
+        Path world = Files.createDirectory(server.resolve("world"));
+        Path destination = Files.createDirectory(base.resolve("backups"));
+        Files.writeString(server.resolve("server.properties"), "level-name=world\n");
+        Files.writeString(world.resolve("synthetic.txt"), "synthetic bytes, not a world\n");
+        var request = new ServerBackup.Request(server, destination, List.of(world), List.of(), List.of(), true);
+        refuses("shutdown confirmation required", () ->
+                new ServerBackup.Gate(request, () -> false, () -> false, null).complete(server));
+        try (var list = Files.list(destination)) { require(list.findAny().isEmpty(), "No copy without consent"); }
+        var unconfirmed = new ServerBackup.Request(server, destination, List.of(world), List.of(), List.of(), false);
+        refuses("Confirm actual", () ->
+                new ServerBackup.Gate(unconfirmed, () -> true, () -> false, null).complete(server));
+        refuses("Backup cancelled", () ->
+                new ServerBackup.Gate(request, () -> true, () -> true, null).complete(server));
+        refuses("Insufficient backup capacity", () ->
+                new ServerBackup.Gate(request, () -> true, () -> false, null, new ServerBackup.IO() {
+                    public long usable(Path path) { return 0; }
+                }).complete(server));
+        refuses("injected copy failure", () ->
+                new ServerBackup.Gate(request, () -> true, () -> false, null, new ServerBackup.IO() {
+                    public void copy(Path from, Path to) throws IOException { throw new IOException("injected copy failure"); }
+                }).complete(server));
+        try (var dirs = Files.list(destination)) {
+            for (Path failed : dirs.toList()) {
+                require(Files.exists(failed.resolve("INCOMPLETE.txt")), "Keep partial evidence");
+                require(!Files.exists(failed.resolve("COMPLETE.mca")), "No successful receipt after failure");
+            }
+        }
+        var receipt = new ServerBackup.Gate(request, () -> true, () -> false, null).complete(server);
+        require(Files.exists(receipt.directory().resolve("COMPLETE.mca")), "Complete copy receipt");
+        require(!Files.exists(receipt.directory().resolve("INCOMPLETE.txt")), "No incomplete success");
+        require(Files.readString(receipt.directory().resolve("files/root-0/world/synthetic.txt"))
+                .equals(Files.readString(world.resolve("synthetic.txt"))), "Verified full synthetic copy");
+        int[] confirmations = {0};
+        refuses("Shutdown confirmation withdrawn", () ->
+                new ServerBackup.Gate(request, () -> ++confirmations[0] == 1, () -> false, null).complete(server));
+        require(Files.readString(world.resolve("synthetic.txt")).equals("synthetic bytes, not a world\n"),
+                "Backup fixtures never mutate source");
+        var overlap = new ServerBackup.Request(server, world, List.of(world), List.of(), List.of(), true);
+        refuses("overlaps source", () ->
+            new ServerBackup.Gate(overlap, () -> true, () -> false, null).complete(server));
+        var omitted = new ServerBackup.Request(server, destination, List.of(), List.of(), List.of(), true);
+        refuses("omit configured", () ->
+            new ServerBackup.Gate(omitted, () -> true, () -> false, null).complete(server));
+        boolean[] changed = {false};
+        refuses("Source changed during backup", () ->
+            new ServerBackup.Gate(request, () -> true, () -> false, progress -> {
+                if (progress.stage().equals("copy") && !changed[0]) {
+                    changed[0] = true;
+                    try { Files.writeString(world.resolve("drift.txt"), "synthetic concurrent writer"); }
+                    catch (IOException error) { throw new java.io.UncheckedIOException(error); }
+                }
+            }).complete(server));
+        try (var dirs = Files.list(destination)) {
+            for (Path entry : dirs.toList()) if (Files.exists(entry.resolve("INCOMPLETE.txt")))
+                require(!Files.exists(entry.resolve("COMPLETE.mca")), "Failed/drifting copies never get complete receipts");
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Path base = Files.createDirectory(Path.of(args[0]));
+        policy();
+        backup(base);
+        System.out.println("PASS policy ownership/revalidation and synthetic stopped-server backup gates/failures");
+    }
+}

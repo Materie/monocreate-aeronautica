@@ -27,9 +27,10 @@ settings in the original local editors, plus corrected nested CEI, both-role FML
 solo seed, shader seed and notes handling below. Target pins the updater implementing
 this expansion. Never silently change the meaning of this profile in a future
 release: introduce a new profile/capability and test declared direct starts.
-No published predecessor is currently claimed. Only empty and exact same-target
-are intended production starts initially; synthetic predecessor cases are private
-test evidence, not public history. The target producer declares starts and pins;
+The target producer declares supported starts and exact predecessor descriptor
+pins; published pack envelopes now include older starts as well as empty and
+same-target. This library does not invent compatibility or certify world migration.
+Synthetic predecessor fixtures are not actual historical installation evidence;
 the installation-state backend must establish observed empty/complete state before `supportsStart`.
 
 Optional cumulative rules have field names `file.<unique-id>` and seven pipe

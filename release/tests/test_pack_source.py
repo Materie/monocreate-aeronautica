@@ -1,0 +1,121 @@
+"""Pack source closure, authored/generated ownership and fixed-baseline guards."""
+import os
+from pathlib import Path
+import sys
+import tempfile
+import tomllib
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import pack_source as source
+
+
+class PackSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.tree = source.read_tree(source.ROOT / "pack/client-integrated")
+
+    def test_both_roles_closed_and_refresh_is_idempotent(self):
+        for role in source.ROLES:
+            tree = source.read_tree(source.ROOT / "pack" / role)
+            source.graph(tree)
+            self.assertEqual(tree, source.refreshed(tree))
+            self.assertFalse(any(n.endswith((".jar", ".zip")) for n in tree))
+
+    def test_generated_scripts_match_authored_sources(self):
+        for name, raw in source.generated_scripts().items():
+            self.assertEqual(raw, (source.ROOT / "pack" / name).read_bytes(), name)
+
+    def test_damaged_index_and_payload_are_refused(self):
+        for name in ("index.toml", "payloads.tsv", source.SCRIPT):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                source.graph({**self.tree, name: self.tree[name] + b"\n# damage"})
+
+    def test_unindexed_and_missing_members_refused(self):
+        with self.assertRaises(ValueError):
+            source.graph({**self.tree, "config/unreviewed.toml": b"x"})
+        del self.tree[source.SCRIPT]
+        with self.assertRaises(ValueError):
+            source.graph(self.tree)
+
+    def test_rehashed_metadata_does_not_hide_payload_change(self):
+        name = "mods/kubejs.pw.toml"
+        digest = tomllib.loads(self.tree[name].decode())["download"]["hash"]
+        changed = ("0" if digest[0] != "0" else "1") + digest[1:]
+        self.tree[name] = self.tree[name].replace(digest.encode(), changed.encode())
+        with self.assertRaisesRegex(ValueError, "Payload manifest/graph mismatch"):
+            source.graph(source.refreshed(self.tree))
+
+    def test_duplicate_installed_payload_refused(self):
+        index = self.tree["index.toml"].decode()
+        name = "mods/kubejs.pw.toml"
+        alias = "mods/duplicate.pw.toml"
+        self.tree[alias] = self.tree[name]
+        self.tree["index.toml"] = (index + f'\n[[files]]\nfile = "{alias}"\n'
+                                  f'hash = "{source.sha(self.tree[alias])}"\nmetafile = true\n').encode()
+        with self.assertRaises(ValueError):
+            source.graph(source.refreshed(self.tree))
+
+    def test_component_references_have_exact_hosted_runtime_and_source_pins(self):
+        assets = source.hosted_assets()
+        for role in source.ROLES:
+            tree = source.read_tree(source.ROOT / "pack" / role)
+            for name, raw in tree.items():
+                if name.endswith(".pw.toml") and b"Exact separately hosted component;" in raw:
+                    meta = tomllib.loads(raw.decode())
+                    self.assertTrue(any(a["url"] == meta["download"]["url"] and
+                                        a["sha256"] == meta["download"]["hash"] for a in assets))
+
+
+@unittest.skipUnless(os.environ.get("MCA_BASELINE_CACHE"), "requires pinned external baseline cache")
+class BaselineComparisonTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cache = Path(os.environ["MCA_BASELINE_CACHE"])
+        cls.archive = source.baseline(cls.cache)
+
+    def test_baseline_and_import_overwrite_refusal(self):
+        with patch.object(source, "baseline", return_value=self.archive):
+            source.compare(self.cache)
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                source.import_baseline(self.cache)
+
+    def test_changed_provider_id_is_refused_even_with_valid_closure(self):
+        original = source.read_tree
+        def changed(path):
+            tree = original(path)
+            if path.name == "client-integrated":
+                name = "mods/kubejs.pw.toml"
+                tree[name] = tree[name].replace(b'version = "', b'version = "changed-', 1)
+                tree = source.refreshed(tree)
+                source.graph(tree)  # Pin-consistent serialization is insufficient.
+            return tree
+        with patch.object(source, "baseline", return_value=self.archive), \
+                patch.object(source, "read_tree", side_effect=changed), \
+                self.assertRaisesRegex(ValueError, "Baseline source changed"):
+            source.compare(self.cache)
+
+    def test_policy_drift_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "pack").mkdir()
+            (root / "pack/selected-policy.mca").write_bytes(b"changed policy")
+            trees = {role: source.read_tree(source.ROOT / "pack" / role) for role in source.ROLES}
+            # Supply exact graph/script inputs, changing only the settings policy.
+            for name, raw in source.generated_scripts().items():
+                path = root / "pack" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            assets = source.hosted_assets()
+            scripts = source.generated_scripts()
+            with patch.object(source, "ROOT", root), \
+                    patch.object(source, "baseline", return_value=self.archive), \
+                    patch.object(source, "read_tree", side_effect=lambda p: trees[p.name]), \
+                    patch.object(source, "hosted_assets", return_value=assets), \
+                    patch.object(source, "generated_scripts", return_value=scripts), \
+                    self.assertRaisesRegex(ValueError, "settings policy changed"):
+                source.compare(self.cache)
+
+
+if __name__ == "__main__":
+    unittest.main()

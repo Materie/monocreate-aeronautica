@@ -1,0 +1,13 @@
+name = "Dio's Pressure Plates"
+filename = "dio_pressure_plates-1.0.1.jar"
+side = "both"
+
+[download]
+hash = "d1f800cb4a3629aa2183c8d480531efb1e805b2ecbee54fe8c4b4d3f110b6987293438ef2f3703cccce523405f92cd856034f594df5ab1f02649ed046224bcf1"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/K1dnuSir/versions/b3vqpurG/dio_pressure_plates-1.0.1.jar"
+
+[update.modrinth]
+mod-id = "K1dnuSir"
+version = "b3vqpurG"

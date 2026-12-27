@@ -1,0 +1,12 @@
+name = "1:1 Nether"
+filename = "1-to-1-nether.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/n8u2QC56/versions/iI1nFn1P/1-to-1-nether.zip"
+hash-format = "sha256"
+hash = "543c566a9e068dc277ce47df270b68be269fcc6cdfe5f612061df48eadc589e9"
+
+[update.modrinth]
+mod-id = "n8u2QC56"
+version = "iI1nFn1P"

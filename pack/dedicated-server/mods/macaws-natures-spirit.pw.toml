@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Macaw's Nature's Spirit"
+filename = "mcwnaturesspirit-neoforge-1.21.1-1.6.jar"
+side = "both"
+
+[download]
+hash = "e751bc1ec605a1a4f2cd4f5fe9a77e70317ca13216d35f9384aaae48a998e6a1c1ea9ee74848b18833dcfa59a0b1d00354e11ced723a0349f50a6c521d81c2f4"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/z9puNODX/versions/AlRhTwCn/mcwnaturesspirit-neoforge-1.21.1-1.6.jar"
+
+[update.modrinth]
+mod-id = "z9puNODX"
+version = "AlRhTwCn"

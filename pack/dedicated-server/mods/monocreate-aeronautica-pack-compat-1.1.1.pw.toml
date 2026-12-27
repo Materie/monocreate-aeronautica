@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-pack-compat-1.1.1"
+filename = "monocreate-aeronautica-pack-compat-1.1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "921bf77531378f28ddc2c6273b6a1f9064bfa2633b81029621b31abd86dfb995"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-pack-compat/releases/download/v1.1.1/monocreate-aeronautica-pack-compat-1.1.1.jar"

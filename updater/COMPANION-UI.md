@@ -40,6 +40,11 @@ already running accepted work may finish, retaining state/logs.
 - Progress is honest indeterminate stage activity: checking, preview, installation/
   verification. The backend does not expose byte-level progress through this API;
   no invented percentages or transaction/rollback claim.
+- Unreleased: **Launch anyway…** is separate from Play and Update. For eligible
+  local payload changes/removals it opens a warning with Cancel as the default.
+  Explicit confirmation permits only this launch; no repair, download, setting
+  enforcement or update consent. Pending recovery and damaged receipts do not
+  get this button.
 - Details & recovery is read-only, includes initial observation even without a last
   outcome, full warning, log/attempt/backup and manual actions. The bundled guide
   works offline. Copy details uses the local clipboard only on explicit click;

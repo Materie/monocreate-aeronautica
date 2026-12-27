@@ -6,13 +6,15 @@ import json
 from pathlib import Path
 import tomllib
 
-from verify import fields, sha, unzip
+from verify import fields, sha, unzip, verify_exports, require_unoptimized
 
 TAG, BASE = "v1.2.7", "v1.2.6"
 
 
 def verify(stage, base):
+    require_unoptimized()
     assets = {p.name: p.read_bytes() for p in (stage / "release-assets").iterdir()}
+    verify_exports(assets)
     baseline = {p.name: p.read_bytes() for p in base.iterdir()}
     lock = dict((name, h) for h, name in (line.split("  ", 1) for line in
                 Path(__file__).with_name("baseline-v1.2.6.sha256").read_text().splitlines()))
@@ -69,7 +71,9 @@ def verify(stage, base):
     source = unzip(assets["updater-source.zip"])
     old_source = unzip(baseline["updater-source.zip"])
     assert {n for n in source if n.endswith(".java") and not n.startswith("tests/")
-            and source[n] != old_source.get(n)} == {"CompanionController.java", "CompanionWindow.java"}
+            and source[n] != old_source.get(n)} == {
+                "CompanionController.java", "CompanionWindow.java", "InstallState.java",
+                "ToolMaintenance.java", "PrismOnboarding.java"}
     provenance = json.loads(source["PROVENANCE.json"])
     assert set(source) == set(provenance["export_allowlist"])
     assert sha(assets["updater.jar"]) == provenance["updater_jar_sha256"]

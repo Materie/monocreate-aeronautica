@@ -34,7 +34,7 @@ disabled. No second payload installer. No real installer acceptance is claimed.
    manifest destinations are bound by the descriptor-pinned role manifest from
    the graph producer. No generic arbitrary packwiz graph import is supported.
 2. Review `Prepared.policy()` and plan/baseline digests. `accept(attempt)` is only
-   for explicit session-local Install/Update consent. It produces the task-03 exact
+   for explicit session-local Install/Update consent. It produces the exact
    binding. Construction is not a GUI consent mechanism; 07/08/14 own callers.
 3. `apply(accepted, stoppedConfirmation, listener)` acquires the cooperative lock,
    revalidates observed state, policy inputs and adapter plan, backs up all affected
@@ -45,7 +45,7 @@ disabled. No second payload installer. No real installer acceptance is claimed.
 4. `observe(root)` is read-only and never discovers/downloads/applies settings.
    Complete means payload/ledger/declared ancillary bytes match committed receipts,
    not merely files/marker presence. `completion(accepted)` requires current complete
-   state with the exact attempt/target/plan. Parent must also verify task-03 binding
+   state with the exact attempt/target/plan. Parent must also verify handoff binding
    and state digest, not merely exit zero or the completion document.
 
 Trusted adapter `preflight` is read-only; `affected` declares root-relative files
@@ -82,7 +82,7 @@ Other adapters retain their original empty-binding behaviour.
 
 All new installation records live under game-root `.mca/install/`; checking
 preference remains separate for task 08. UTF-8 root strings/path strings are
-canonical unpadded URL-base64 inside strict task-03 ASCII/LF key=value framing.
+canonical unpadded URL-base64 inside strict handoff ASCII/LF key=value framing.
 Unknown/missing/duplicate fields, malformed identities, unsafe/aliased paths,
 unknown schema or unreadable files refuse eligibility. Root association remains
 strict for servers and non-Prism installations; the client exception below applies.
@@ -112,6 +112,14 @@ case/prefix aliases and symlink/reparse/special paths remain refused.
   `update.lock` is cooperative only. Backups/logs are not public export material.
 
 ## Recovery and launch eligibility
+
+Unreleased client-only exception: `localChanges(root)` returns a separate
+launch-warning description for changed/missing owned payloads after a completed
+installation. It never changes `observe().play()`, COMPLETE/update admission,
+receipts, policy or recovery rules. Installed receipt, packwiz ledger, ancillary
+files and Prism metadata must remain valid; pending current/legacy work,
+unreadable/unsafe paths and server installs do not qualify. The tool-maintenance
+wrapper additionally refuses unresolved handoffs.
 
 Client relocation extension: original Materie/AI-assisted work, 2026-12-07; MIT.
 A completed Prism client may be renamed, moved or copied with its whole instance.

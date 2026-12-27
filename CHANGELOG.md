@@ -9,6 +9,12 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+### Changed
+
+- Clients with locally changed or removed pack files can explicitly choose
+  **Launch anyway** after a warning. This does not repair files, accept an update,
+  or bypass interrupted-update, recovery, launcher or receipt checks.
+
 ## [1.2.7] — 2026-12-08 — Clearer patcher feedback
 
 ### Fixed

@@ -13,18 +13,17 @@ With Python 3.11+ and a JDK 21:
 python build.py --jdk "<JDK directory>" --output "<new output directory>"
 ```
 
-The output directory must not already exist. The builder compiles the eighteen Java
+The output directory must not already exist. The builder compiles the twenty Java
 sources with `javac --release 21`, includes LICENSE and the main-class manifest,
 and writes deterministic ZIP timestamps/order. Use the same compiler as the
 published artifact for byte-identical class output; different JDK builds may
 produce different class bytes despite targeting Java 21.
 
-Alternatively, for a functional build:
-
-```
-javac --release 21 -encoding UTF-8 -d classes PracticalUpdate.java ServerAdoption.java RequiredToml.java RequiredProperties.java ReleaseTarget.java ConfigPolicy.java RequiredOptions.java InstallState.java PackwizAdapter.java ToolMaintenance.java CompanionController.java CompanionWindow.java PrismPlatform.java ReleaseTransport.java PrismOnboarding.java ServerBackup.java ServerPlatform.java ServerEntry.java
-jar --create --file updater.jar --main-class dev.materie.monocreate.setup.PrismOnboarding -C classes . LICENSE MAINTENANCE.txt
-```
+Use the builder's explicit `SOURCES` list rather than maintaining a second manual
+compiler command. It also includes `MAINTENANCE.txt` and the entry-bootstrap
+protocol resource. For byte-exact reproduction use exported LF source, Python
+3.14.2 and Temurin 21.0.13+9; raw Windows checkout line endings in embedded text
+can change the JAR. Documentation-only edits change the source ZIP, not the runtime.
 
 ## Use with a complete pack bundle
 
@@ -139,4 +138,7 @@ backup/recovery checks and a post-metadata continuation guard. See
 Pre-Load plus Pre-Launch entry wiring. It does not replace Prism, download loader
 libraries or silently enable the legacy check hook as a companion.
 
-Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.
+Pack-specific tuning is summarized in TUNING.md. For older exact-pair entry refresh
+see the [player procedure](https://github.com/Materie/monocreate-aeronautica/blob/main/docs/players/entry-refresh.md);
+it does not install bootstrap hooks. This source archive remains self-contained
+for updater builds and format contracts; the full repository has pack build guidance.

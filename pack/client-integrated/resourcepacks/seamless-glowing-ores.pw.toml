@@ -1,0 +1,13 @@
+name = "Seamless Glowing Ores"
+filename = "SeamlessGlowingOres-Glow.zip"
+side = "both"
+
+[download]
+hash = "4b6752b00ef262601836db76b81dda561fa0a3591c89628bcf843a69fdfd99fbf78b8b968207efb5458db0540914d2de185aa2a1f6c4047fc6b8c64dd47f1287"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/NqARqOaz/versions/q3FR3naU/SeamlessGlowingOres-Glow.zip"
+
+[update.modrinth]
+mod-id = "NqARqOaz"
+version = "q3FR3naU"

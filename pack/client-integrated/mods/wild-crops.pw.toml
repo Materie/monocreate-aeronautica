@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Wild Crops"
+filename = "wildcrops-1.0.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash = "cebe77319f079da2c4531dacd5d975a6c2a716f45c02af7b02b3746802ed5a6f75bfd28e8106fe7a66ae0e72dd9ff4b99258787fa6447f463448ae4a2b208360"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/zzM3iHrq/versions/bOe7F4k2/wildcrops-1.0.0-neoforge-1.21.1.jar"
+
+[update.modrinth]
+mod-id = "zzM3iHrq"
+version = "bOe7F4k2"

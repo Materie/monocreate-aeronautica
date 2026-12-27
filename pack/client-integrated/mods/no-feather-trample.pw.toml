@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "No Feather Trample"
+filename = "nofeathertrample-1.21.1-1.4.jar"
+side = "both"
+
+[download]
+hash = "c83493da87d7eda779fcc1a243e6c89de15da63d0b0662bbc8375b67a2d24d77c81646680abb4880360cad5781a621edbb2a7df0054b06049bfdbf1b6be3364b"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/VmGOLJeH/versions/Znf3FYFb/nofeathertrample-1.21.1-1.4.jar"
+
+[update.modrinth]
+mod-id = "VmGOLJeH"
+version = "Znf3FYFb"

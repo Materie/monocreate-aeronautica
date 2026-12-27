@@ -69,6 +69,15 @@ public final class ToolMaintenance {
                 "Unresolved tool handoff; close updater processes, inspect retained attempt/log, then recoverHandoff",
                 state.backup());
     }
+    /** Deliberately separate from ordinary Play and update admission. */
+    public static InstallState.LocalChanges localChanges(Path root) {
+        try {
+            if (Files.exists(file(root.toRealPath(), ACTIVE))) return null;
+            return InstallState.localChanges(root);
+        } catch (Exception e) {
+            return null;
+        }
+    }
     /** No restoration/commit/pending cleanup. Explicit stopped-tools acknowledgement after orphan/failure. */
     public static InstallState.Observation recoverHandoff(Path input, boolean toolsStopped) throws Exception {
         Path root = input.toRealPath();

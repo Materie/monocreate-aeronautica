@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Applied Sorting"
+filename = "appliedsorting-1.21.1-neoforge-v2.1.0.jar"
+side = "both"
+
+[download]
+hash = "6f3611b17f088d41e401b063c136e550c49090e5f060a4556e443909e3f73a1b9c7f42b56ddf389a06b03ad3252fb49d6fe61eccbbe769e25b702de02c7d6bbb"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/1vwGom2N/versions/PWEkhgiv/appliedsorting-1.21.1-neoforge-v2.1.0.jar"
+
+[update.modrinth]
+mod-id = "1vwGom2N"
+version = "PWEkhgiv"

@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-loot-enchantment-caps-0.1.1"
+filename = "monocreate-aeronautica-loot-enchantment-caps-0.1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "6808a3b8fe9c3d1c1df7fa3b2243554ab9ca550b2a0192ea69c6a8863c8e87a8"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-loot-enchantment-caps/releases/download/v0.1.1/monocreate-aeronautica-loot-enchantment-caps-0.1.1.jar"

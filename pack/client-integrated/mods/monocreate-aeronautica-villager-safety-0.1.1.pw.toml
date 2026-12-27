@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-villager-safety-0.1.1"
+filename = "monocreate-aeronautica-villager-safety-0.1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "196a4cf4842b7e61ed396aedb1d378792eabd354a6e11e5556f43cabad0fe34e"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-villager-safety/releases/download/v0.1.1/monocreate-aeronautica-villager-safety-0.1.1.jar"

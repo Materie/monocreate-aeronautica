@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Advanced Chimneys"
+filename = "AdChimneys-1.21.1-11.1.14.0-NeoForge-build.1236.jar"
+side = "both"
+
+[download]
+hash = "ff0e11c2b6d252a783d5009541302c49b2f383187b9363072e40d3fd2b31fc9242d67a1ff9f70b06e18d33b76bab85550d099a0cbd12d4cb95c5b6a6a4d4a7e2"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/r2rWUhnP/versions/A2wTbGn9/AdChimneys-1.21.1-11.1.14.0-NeoForge-build.1236.jar"
+
+[update.modrinth]
+mod-id = "r2rWUhnP"
+version = "A2wTbGn9"

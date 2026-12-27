@@ -35,6 +35,7 @@ public final class CompanionWindow {
     final JCheckBox checking = check("Check for updates on startup"),
             stopped = check("Minecraft and other updaters for this instance are closed");
     final JButton primary = button("Install", true), play = button("Play", false),
+            launchAnyway = button("Launch anyway…", false),
             notNow = button("Not now", false), retry = button("Check again", false),
             cancelReview = button("Back", false), accept = button("Install & continue", true),
             details = button("Details & recovery", false);
@@ -98,7 +99,7 @@ public final class CompanionWindow {
         root.add(bodyScroll, BorderLayout.CENTER);
         JPanel footer = new JPanel(new BorderLayout(0, 12)); footer.setOpaque(false);
         JPanel actions = row();
-        for (JButton b : List.of(details, retry, notNow, play, primary)) actions.add(b);
+        for (JButton b : List.of(details, retry, notNow, play, launchAnyway, primary)) actions.add(b);
         footer.add(consentPanel, BorderLayout.NORTH);
         footer.add(actions, BorderLayout.CENTER);
         footer.add(label("Separate pack companion · Closing this window cancels launch", 12, MUTED),
@@ -119,6 +120,22 @@ public final class CompanionWindow {
         primary.addActionListener(e -> event(controller::preview));
         retry.addActionListener(e -> event(controller::check));
         play.addActionListener(e -> event(() -> controller.play()));
+        launchAnyway.setName("launch-anyway");
+        launchAnyway.addActionListener(e -> {
+            var changes = current == null ? null : current.localChanges();
+            if (changes == null || pending || closed) return;
+            Object[] choices = {"Cancel", "Launch anyway"};
+            int choice = JOptionPane.showOptionDialog(frame,
+                    "Some installed pack files were changed or removed.\n"
+                    + "The game may crash or behave differently. Nothing will be repaired or updated.\n"
+                    + "Updates remain unavailable until the original files are restored.\n\n"
+                    + String.join("\n", changes.paths().stream().limit(8).toList())
+                    + (changes.paths().size() > 8 ? "\n…and more" : "")
+                    + "\n\nLaunch these modified files for this launch only?",
+                    "Locally modified installation", JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.WARNING_MESSAGE, null, choices, choices[0]);
+            if (choice == 1) event(() -> controller.launchAnyway(changes.digest()));
+        });
         notNow.addActionListener(e -> event(() -> controller.notNow()));
         cancelReview.addActionListener(e -> event(controller::dismissPreview));
         stopped.addActionListener(e -> accept.setEnabled(!pending && stopped.isSelected() && previewToken != null));
@@ -168,7 +185,7 @@ public final class CompanionWindow {
         SwingUtilities.invokeLater(() -> { if (!closed && !pending) render(view); });
     }
     private void disableActions() {
-        for (AbstractButton b : List.of(checking, stopped, primary, play, notNow, retry, cancelReview, accept))
+        for (AbstractButton b : List.of(checking, stopped, primary, play, launchAnyway, notNow, retry, cancelReview, accept))
             b.setEnabled(false);
     }
     void render(CompanionController.View v) {
@@ -189,6 +206,8 @@ public final class CompanionWindow {
                 && v.phase() != CompanionController.Phase.PREVIEWING
                 && v.phase() != CompanionController.Phase.CHECKING && v.phase() != CompanionController.Phase.VERIFYING);
         play.setVisible(v.play()); play.setEnabled(v.play());
+        launchAnyway.setVisible(v.localChanges() != null && !consent);
+        launchAnyway.setEnabled(v.localChanges() != null && !consent);
         notNow.setVisible(v.notNow()); notNow.setEnabled(v.notNow());
         retry.setVisible(!applying && !terminal && !consent && v.checkingEnabled()
                 && v.phase() == CompanionController.Phase.READY);
@@ -213,6 +232,7 @@ public final class CompanionWindow {
         String description = switch (v.phase()) {
             case READY -> v.play() ? "Your verified installation is ready. Play without changing it."
                     : v.install() ? "Install the pack into this new instance to begin."
+                    : v.localChanges() != null ? "Local pack files differ. You can review a warning and launch anyway."
                     : "Play is unavailable until the installation is verified. See Details & recovery.";
             case CHECKING -> v.play() ? "Looking for an update. You can Play now and disregard this check."
                     : "Looking for a complete installation target. Nothing is being installed.";

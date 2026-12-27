@@ -104,6 +104,26 @@ def ini_command(value):
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def source_export(source):
+    provenance = json.loads((source / "PROVENANCE.json").read_text(encoding="utf-8"))
+    expected = provenance["export_allowlist"]
+    if len(expected) != len({n.casefold() for n in expected}):
+        raise ValueError("Aliased source allowlist")
+    for n in expected:
+        safe(n)
+        parts = [p.casefold() for p in PurePosixPath(n).parts]
+        if any(p in ("agents.md", ".local-notes", "repository-tasks", "private-inputs",
+                     "build", "staging", "__pycache__", ".git", ".cache", "dependency-cache")
+               or p.startswith("repository-") and p.endswith(".md") for p in parts):
+            raise ValueError("Local/planning source member")
+    paths = list(source.rglob("*"))
+    if any(p.is_symlink() for p in paths):
+        raise ValueError("Source symlink")
+    if sorted(p.relative_to(source).as_posix() for p in paths if p.is_file()) != sorted(expected):
+        raise ValueError("Source export differs from reviewed allowlist")
+    return {n: (source / n).read_bytes() for n in expected}
+
+
 def generate(source, tools_path, tools_hash, jdk, output, channel="stable"):
     if channel not in ("stable", "testing"):
         raise ValueError("Choose the bounded stable/testing preset")
@@ -126,15 +146,11 @@ def generate(source, tools_path, tools_hash, jdk, output, channel="stable"):
             raise ValueError("Pinned unchanged tool mismatch: " + n)
     if "tool-notices/PROVENANCE.json" not in tools or "tool-notices/source/public_suffix_list.dat" not in tools:
         raise ValueError("Missing scoped provenance/matching MPL source")
+    source_files = source_export(source)
     output.mkdir(parents=True, exist_ok=False)
     subprocess.run([sys.executable, source / "build.py", "--jdk", jdk,
                     "--output", output / "updater-build"], check=True)
     # Export only the explicit source allowlist supplied by the reviewed exporter.
-    provenance = json.loads((source / "PROVENANCE.json").read_text(encoding="utf-8"))
-    expected = provenance["export_allowlist"]
-    if sorted(p.name for p in source.iterdir()) != sorted(expected):
-        raise ValueError("Source export differs from reviewed allowlist")
-    source_files = {n: (source / n).read_bytes() for n in expected}
     archive(output / "updater-source.zip", source_files)
     cfg = ("[General]\nConfigVersion=1.3\nInstanceType=OneSix\n"
            "name=MonoCreate Aeronautica - staged setup\n"

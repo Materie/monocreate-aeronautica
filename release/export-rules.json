@@ -1,0 +1,37 @@
+{
+  "repository_roots": ["docs", "entry-refresh", "pack", "release", "tool-notices", "updater"],
+  "repository_root_files": [".gitattributes", ".gitignore", "CONTRIBUTING.md", "LICENSE.md", "MODLIST.md", "SHA256SUMS"],
+  "current_documents": [
+    "LICENSE.md", "docs/players/README.md",
+    "docs/players/install.md", "docs/players/bootstrap.md",
+    "docs/players/entry-refresh.md", "docs/players/recovery.md",
+    "docs/players/server.md", "docs/players/pack-fixes.md",
+    "docs/reference/guarantees.md", "docs/reference/licenses.md"
+  ],
+  "setup_document_roots": [
+    "CHANGELOG.md", "HOSTED-COMPONENTS.json", "LICENSE-RELEASE-NOTES.txt", "RELEASE-NOTES.md", "RELEASING.md"
+  ],
+  "player_documents": [
+    "BOOTSTRAP.md", "CHANGELOG.md", "CLIENT-RELOCATION.md", "DISTRIBUTION.md",
+    "ENTRY-REFRESH.md", "HOSTED-COMPONENTS.json", "INSTALL.md",
+    "LICENSE-RELEASE-NOTES.txt", "OFFICIAL-TUNING-REFERENCES.json",
+    "PACK-FIXES.md", "README.md", "RECOVERY-SUPPORT.md", "RELEASE-NOTES.md",
+    "RELEASING.md", "SERVER.md", "STREAMS.md", "TESTING-CANDIDATE.md",
+    "UPDATE-SUCCESSOR.md"
+  ],
+  "pack_source": [
+    "README.md",
+    "jei-cleanup/LICENSE", "jei-cleanup/PROVENANCE.md", "jei-cleanup/README.md",
+    "jei-cleanup/build.py", "jei-cleanup/client-script.js.in",
+    "jei-cleanup/dependencies.json", "jei-cleanup/hide-pairs.tsv",
+    "jei-cleanup/tests/ManagedScriptTest.java", "jei-cleanup/tests/PackwizScriptTest.java",
+    "jei-cleanup/tests/RhinoViewerTest.java", "jei-cleanup/tests/test_build.py",
+    "jei-cleanup/tests/viewer.cjs",
+    "jei-label-fixes/README.md", "jei-label-fixes/build.py",
+    "jei-label-fixes/client-script.js", "jei-label-fixes/tests/label.cjs",
+    "jei-label-fixes/tests/test_build.py",
+    "recipe-fixes/PROVENANCE.md", "recipe-fixes/monocreate_coconut_milk.js",
+    "recipe-fixes/tests/RhinoRecipeTest.java", "recipe-fixes/tests/recipe-fixture.js",
+    "recipe-fixes/tests/recipe.cjs"
+  ]
+}

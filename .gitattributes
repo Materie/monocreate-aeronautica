@@ -1,0 +1,10 @@
+# Normalize text in Git and use LF in working copies, independent of autocrlf.
+# Binary files remain auto-detected. Do not mass-renormalize existing files.
+* text=auto eol=lf
+
+# Windows command launchers require an intentional CRLF working-copy policy.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# PowerShell scripts use LF; PowerShell accepts LF on Windows.
+*.ps1 text eol=lf

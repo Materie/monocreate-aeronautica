@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Seamless Ores"
+filename = "seamlessores-neoforge-5.1.0.jar"
+side = "both"
+
+[download]
+hash = "5e162e2988ecefbc29bb7500de24752c094c6432bc97eb77eae1f5e2b4678e6ede75f8f378cf809eef2b04edfe445403017e5548963cd453198c8a6f1a1f2032"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/oWpIIBJu/versions/oF8jXewA/seamlessores-neoforge-5.1.0.jar"
+
+[update.modrinth]
+mod-id = "oWpIIBJu"
+version = "oF8jXewA"

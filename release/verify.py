@@ -5,7 +5,8 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path
+import os
+from pathlib import Path, PurePosixPath
 import tomllib
 import zipfile
 
@@ -18,11 +19,93 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def require_unoptimized():
+    """Historical assertions must never silently become no-ops, including imports."""
+    if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
+        raise ValueError("Optimized Python is unsupported: verification assertions are required")
+
+
+def archive_require(condition, message):
+    # Keep the historical exception contract without removable assert statements.
+    if not condition:
+        raise AssertionError(message)
+
+
 def unzip(raw):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         names = z.namelist()
-        assert len(names) == len(set(names))
+        archive_require(len(names) == len({n.casefold() for n in names}), "Aliased archive members")
+        files = {n.casefold() for n in names if not n.endswith("/")}
+        archive_require(not any(n[:i] in files for n in files for i, c in enumerate(n) if c == "/"),
+                        "File/directory archive alias")
+        for info in z.infolist():
+            archive_require(info.orig_filename == info.filename, "Truncated archive member")
+            n = info.filename.removesuffix("/") if info.is_dir() else info.filename
+            archive_require(n and not PurePosixPath(n).is_absolute() and "\\" not in n and ":" not in n,
+                            "Unsafe archive member")
+            archive_require(all(p not in ("", ".", "..") for p in n.split("/")), "Unsafe archive path")
+            archive_require((info.external_attr >> 16) & 0o170000 != 0o120000, "Linked archive member")
         return {n: z.read(n) for n in names if not n.endswith("/")}
+
+
+def verify_exports(assets):
+    """Independent boundary checks, also valid for the published baseline."""
+    require_unoptimized()
+    documents = {
+        "BOOTSTRAP.md", "CHANGELOG.md", "CLIENT-RELOCATION.md", "DISTRIBUTION.md",
+        "ENTRY-REFRESH.md", "HOSTED-COMPONENTS.json", "INSTALL.md",
+        "LICENSE-RELEASE-NOTES.txt", "OFFICIAL-TUNING-REFERENCES.json",
+        "PACK-FIXES.md", "README.md", "RECOVERY-SUPPORT.md", "RELEASE-NOTES.md",
+        "RELEASING.md", "SERVER.md", "STREAMS.md", "TESTING-CANDIDATE.md", "UPDATE-SUCCESSOR.md"
+    }
+    delivery = unzip(assets["delivery-source.zip"])
+    content = unzip(assets["release-files.zip"])
+    for n in delivery:
+        parts = PurePosixPath(n).parts
+        assert (n in documents | {".gitattributes", ".gitignore", "CONTRIBUTING.md", "LICENSE.md", "MODLIST.md"}
+                or len(parts) > 1 and parts[0] in
+                {"docs", "entry-refresh", "pack", "release", "tool-notices", "updater"}), n
+        assert not n.endswith((".jar", ".zip", ".class", ".pyc")), n
+    operational = {"updater.jar", "target.mca", "envelope.mca", "selected-policy.mca",
+                   "graph-files.tsv", "LICENSE-pack-customization.txt", "LICENSE-updater.txt",
+                   "MAINTENANCE.txt", "SERVER-ENTRY.md", "TUNING.md", "update-server.cmd"}
+    # Historical releases retain their exact document contract. New assembly adds
+    # only the explicitly derived inventory, checked against its exported source.
+    generated = {"MODLIST.md"} if "MODLIST.md" in content else set()
+    license_entry = {"LICENSE.md"} if "LICENSE.md" in content else set()
+    assert {n for n in content if "/" not in n} == documents | operational | generated | license_entry
+    for n in license_entry:
+        assert content[n] == delivery[n], n
+    if generated:
+        import mod_list
+        mod_list.check(delivery)
+        assert content["MODLIST.md"] == mod_list.render(delivery, release=fields(content["target.mca"])["release"])
+    for n in documents:
+        assert content[n] == delivery[n], n
+
+    def public(files, component=False):
+        for n, raw in files.items():
+            parts = [p.casefold() for p in PurePosixPath(n).parts]
+            assert not set(parts) & {"agents.md", ".local-notes", "private-inputs",
+                                     ".cache", "dependency-cache", ".git", "__pycache__", "staging", "build"}, n
+            if component:
+                assert ".github" not in parts, n
+                assert not any(p.startswith("repository-") and p.endswith(".md")
+                               or p == "repository-tasks" for p in parts), n
+            if n.endswith((".zip", ".jar")):
+                public(unzip(raw), component)
+
+    public(delivery)
+    for n in ("release-files.zip", "Prism-Setup.zip", "Server-Setup.zip",
+              "updater-source.zip", "pack-customization-source.zip"):
+        public(unzip(assets[n]), component=True)
+    source = unzip(assets["updater-source.zip"])
+    assert content["sources/updater-source.zip"] == assets["updater-source.zip"]
+    provenance = json.loads(source["PROVENANCE.json"])
+    assert set(source) == set(provenance["export_allowlist"])
+    assert sha(assets["updater.jar"]) == provenance["updater_jar_sha256"]
+    for n, h in provenance["java_source_sha256"].items():
+        assert sha(source[n]) == h, n
 
 
 def fields(raw):
@@ -30,8 +113,10 @@ def fields(raw):
 
 
 def verify(stage, base):
+    require_unoptimized()
     directory = stage / "release-assets"
     assets = {p.name: p.read_bytes() for p in directory.iterdir() if p.is_file()}
+    verify_exports(assets)
     sums = dict((name, value) for value, name in
                 (line.split("  ", 1) for line in assets["SHA256SUMS"].decode().splitlines()))
     assert set(sums) == set(assets) - {"SHA256SUMS"}

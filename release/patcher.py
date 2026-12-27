@@ -30,8 +30,7 @@ def assemble(base_dir, output, jdk):
         raise ValueError("Wrong baseline release")
     core.EXTRA_SOURCE += NEW_SOURCE
     tree = core.source_tree()
-    export = json.loads(tree["updater/PROVENANCE.json"])["export_allowlist"]
-    sources = {n: tree["updater/" + n] for n in export}
+    sources = core.component_source(tree, "updater")
     output.mkdir(parents=True, exist_ok=False)
     for name, raw in sources.items():
         p = output / "updater-source" / name
@@ -51,9 +50,7 @@ def assemble(base_dir, output, jdk):
     before = dict(content)
     content["updater.jar"] = jar
     content["sources/updater-source.zip"] = source_zip
-    for name, raw in tree.items():
-        if "/" not in name and name.endswith((".md", ".txt", ".json")):
-            content[name] = raw
+    content.update(core.player_documents(tree))
     target = core.fields(before["target.mca"])
     old_id, new_id = target["updater"], "updater-" + UPDATER
     target.update(release=TAG, updater=new_id)

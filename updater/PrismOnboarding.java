@@ -6,6 +6,8 @@ package dev.materie.monocreate.setup;
 import java.io.*;
 import java.nio.file.*;
 import java.time.Duration;
+import java.time.Instant;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.*;
 import javax.swing.*;
@@ -13,6 +15,7 @@ import javax.swing.*;
 public final class PrismOnboarding {
     private PrismOnboarding() {}
     public static final String ENTRY = ".mca/entry/companion.jar";
+    static final String LOCAL_LAUNCH = ".mca/companion/local-launch.mca";
     public static String hook(String phase) {
         if (!Set.of("pre-load","pre-launch").contains(phase)) throw new IllegalArgumentException("Hook phase");
         return "\"$INST_JAVA\" -cp \"$INST_DIR/.minecraft/" + ENTRY
@@ -53,6 +56,18 @@ public final class PrismOnboarding {
         }
         throw new IOException("No supported Prism parent; manual game continuation is not permitted");
     }
+    static String launchSession() throws IOException {
+        var process = ProcessHandle.current().parent();
+        for (int i = 0; i < 12 && process.isPresent(); i++, process = process.get().parent()) {
+            var p = process.get();
+            var command = p.info().command();
+            if (command.isPresent() && Path.of(command.get()).getFileName().toString()
+                    .equalsIgnoreCase("prismlauncher.exe"))
+                return p.pid() + "-" + p.info().startInstant().orElseThrow(
+                        () -> new IOException("Cannot identify Prism launch session")).toEpochMilli();
+        }
+        throw new IOException("No supported Prism launch session");
+    }
     static PrismPlatform.Context context(Path prism, PrismPlatform.Phase phase) {
         boolean bootstrap = "1".equals(System.getenv("MCA_ENTRY_BOOTSTRAP"));
         return new PrismPlatform.Context(prism, "12.0.0", phase,
@@ -86,9 +101,40 @@ public final class PrismOnboarding {
     }
     /** Quiet, offline, read-only post-resolution gate. No discovery/policy/install. */
     static void guard(Path root) throws Exception {
+        guard(root, "", true);
+    }
+    /** One warning approval crosses the two Prism hooks only. A new pre-load clears it;
+     * pre-launch consumes it. It never changes installed receipts or grants update consent. */
+    static void approveLocalLaunch(Path root, InstallState.LocalChanges consent, String session) throws Exception {
+        var current = ToolMaintenance.localChanges(root);
+        require(current != null && current.equals(consent), "Local files changed since warning confirmation");
+        PrismPlatform.verifyContinuation(root, current.installed());
+        String raw = "MCA-LOCAL-LAUNCH-1\nfiles=" + current.digest() + "\nprism=" + session
+                + "\nexpires=" + Instant.now().plus(Duration.ofMinutes(15)).toEpochMilli() + "\n";
+        Path path = PracticalUpdate.path(root, LOCAL_LAUNCH);
+        Files.createDirectories(path.getParent());
+        Files.writeString(path, raw, StandardCharsets.US_ASCII, StandardOpenOption.CREATE_NEW);
+    }
+    static void guard(Path root, String session, boolean consume) throws Exception {
         var state = ToolMaintenance.observe(root);
-        require(state.play() && state.installed() != null, "Launch refused: " + state.reason());
-        PrismPlatform.verifyContinuation(root, state.installed());
+        if (state.play() && state.installed() != null) {
+            PrismPlatform.verifyContinuation(root, state.installed());
+        } else {
+            var changes = ToolMaintenance.localChanges(root);
+            require(changes != null && !session.isEmpty(), "Launch refused: " + state.reason());
+            Path path = PracticalUpdate.path(root, LOCAL_LAUNCH);
+            require(Files.isRegularFile(path), "Local launch approval missing; confirm the warning again");
+            require(Files.size(path) <= 1024, "Local launch approval size limit");
+            var approval = ReleaseTarget.parse(Files.readAllBytes(path), "MCA-LOCAL-LAUNCH-1");
+            require(approval.keySet().equals(Set.of("files", "prism", "expires"))
+                    && session.equals(approval.get("prism"))
+                    && changes.digest().equals(approval.get("files")), "Local launch approval no longer matches");
+            long expires = Long.parseLong(approval.get("expires")), now = Instant.now().toEpochMilli();
+            require(expires > now && expires <= now + Duration.ofMinutes(15).toMillis(),
+                    "Local launch approval expired");
+            PrismPlatform.verifyContinuation(root, changes.installed());
+        }
+        if (consume) Files.deleteIfExists(PracticalUpdate.path(root, LOCAL_LAUNCH));
     }
     static String channel(Path root) throws IOException {
         Path file = PracticalUpdate.path(root, ".mca/entry/channel.mca");
@@ -123,10 +169,11 @@ public final class PrismOnboarding {
         Path root = root(System.getenv()), prism = prismAncestor();
         var context = context(prism, mode.equals("pre-launch") ? PrismPlatform.Phase.PRE_LAUNCH : PrismPlatform.Phase.PRE_LOAD);
         PrismPlatform.verifyLaunchContext(root, context);
-        if (mode.equals("pre-launch")) { guard(root); return 0; }
+        if (mode.equals("pre-launch")) { guard(root, launchSession(), true); return 0; }
         Path java = Path.of(System.getenv("INST_JAVA")).toRealPath();
         var backend = backend(root, prism, java);
         if (mode.equals("maintenance-child")) { backend.child(Path.of(args[1])); return 0; }
+        Files.deleteIfExists(PracticalUpdate.path(root, LOCAL_LAUNCH));
         // Discovery uses the same trusted source as resolve/child preparation.
         Path discoveryCache = Files.createTempDirectory(root.getParent().resolve(".mca-cache"), "channel-");
         var discovery = new ReleaseTransport(discoveryCache,channel(root));
@@ -141,7 +188,9 @@ public final class PrismOnboarding {
         });
         try {
             if (!result.get()) return 23;
-            guard(root); return 0;
+            String session = launchSession();
+            if (controller.launchConsent() != null) approveLocalLaunch(root, controller.launchConsent(), session);
+            guard(root, session, false); return 0;
         } finally { worker.shutdown(); }
     }
     public static void main(String[] args) {

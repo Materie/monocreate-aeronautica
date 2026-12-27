@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Everlast Gear"
+filename = "everlast_gear-1.0.2.jar"
+side = "both"
+
+[download]
+hash = "96167d51a1bef9d85aac4f32af2b56c792f88b1262cc97ca0d4499772a230fd492d187f9c1c87e4c5e1b3ae24509cb54ef7897b073ba3bd7ab2762d0a565ff00"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/MmXNOOcc/versions/51m0jraX/everlast_gear-1.0.2.jar"
+
+[update.modrinth]
+mod-id = "MmXNOOcc"
+version = "51m0jraX"

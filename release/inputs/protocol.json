@@ -1,0 +1,340 @@
+{
+  "envelope": {
+    "bootstrap": "0.0.3",
+    "descriptor": "target.mca",
+    "descriptor-schema": "1",
+    "guide": "bundled",
+    "installer": "0.5.14",
+    "java-min": "21",
+    "operations": "payloads,config-policy-v1,curseforge-metadata-v1,tuning-policy-v1",
+    "operations.client-integrated": "prism-neoforge-v1",
+    "operations.dedicated-server": "dedicated-neoforge-v1",
+    "pack": "monocreate-aeronautica",
+    "pack-format": "packwiz-1",
+    "policy-schema": "1",
+    "stable-min": "1",
+    "updater-protocol": "1"
+  },
+  "shared": {
+    "bootstrap-0.0.3": {
+      "deps": "-",
+      "kind": "bootstrap",
+      "path": "tools/bootstrap-0.0.3.jar"
+    },
+    "client-relocation-guide": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "CLIENT-RELOCATION.md"
+    },
+    "graph-manifest": {
+      "deps": "-",
+      "kind": "metadata",
+      "path": "graph-files.tsv"
+    },
+    "installer-0.5.14": {
+      "deps": "-",
+      "kind": "installer",
+      "path": "tools/installer-0.5.14.jar"
+    },
+    "loader-neoforge-21.1.266": {
+      "deps": "-",
+      "external": {
+        "bytes": 6992413,
+        "locator": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-installer.jar",
+        "sha256": "4f312ec39ff935c661f4053ef398056a8f946057b04be1c1eebf0518a18b2ba2"
+      },
+      "kind": "loader",
+      "path": "official/neoforge-installer.jar"
+    },
+    "maintenance-guide": {
+      "deps": "-",
+      "kind": "metadata",
+      "path": "MAINTENANCE.txt"
+    },
+    "notice-0": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/PROVENANCE.json"
+    },
+    "notice-1": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/THIRD-PARTY-TOOLS.md"
+    },
+    "notice-10": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/kotlin-guava-Apache-2.0.txt"
+    },
+    "notice-11": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/kotlin-gwt-Apache-2.0.txt"
+    },
+    "notice-12": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/minimal-json-0.9.5-MIT.txt"
+    },
+    "notice-13": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/okhttp-4.10.0-Apache-2.0.txt"
+    },
+    "notice-14": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/pcollections-MIT.txt"
+    },
+    "notice-15": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/protobuf-2.6.1-LICENSE.txt"
+    },
+    "notice-16": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/notices/bootstrap-Apache-2.0.txt"
+    },
+    "notice-17": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/notices/bootstrap-Commons-CLI-NOTICE.txt"
+    },
+    "notice-18": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/notices/installer-Commons-CLI-1.5.0-NOTICE.txt"
+    },
+    "notice-19": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/notices/installer-bundled-LICENSES.md"
+    },
+    "notice-2": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/4koma-1.1.0-MIT.txt"
+    },
+    "notice-20": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/notices/okhttp-publicsuffix-NOTICE.txt"
+    },
+    "notice-21": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/source/public_suffix_list.dat"
+    },
+    "notice-3": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/MPL-2.0.txt"
+    },
+    "notice-4": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/antlr-4.10.1-LICENSE.txt"
+    },
+    "notice-5": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/bootstrap-MIT.txt"
+    },
+    "notice-6": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/installer-MIT.txt"
+    },
+    "notice-7": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/kotlin-1.7.10-COPYRIGHT.txt"
+    },
+    "notice-8": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/kotlin-1.7.10-LICENSE.txt"
+    },
+    "notice-9": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "tool-notices/licenses/kotlin-boost-1.0.txt"
+    },
+    "pack-customization-license": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "LICENSE-pack-customization.txt"
+    },
+    "pack-customization-source": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/pack-customization-source.zip"
+    },
+    "pack-fixes-guide": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "PACK-FIXES.md"
+    },
+    "policy": {
+      "deps": "-",
+      "kind": "policy",
+      "path": "selected-policy.mca"
+    },
+    "release-note-0": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "DISTRIBUTION.md"
+    },
+    "release-note-1": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "HOSTED-COMPONENTS.json"
+    },
+    "release-note-2": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "INSTALL.md"
+    },
+    "release-note-3": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "LICENSE-RELEASE-NOTES.txt"
+    },
+    "release-note-4": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "README.md"
+    },
+    "release-note-5": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "RECOVERY-SUPPORT.md"
+    },
+    "release-note-6": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "SERVER.md"
+    },
+    "release-note-7": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "TESTING-CANDIDATE.md"
+    },
+    "server-command": {
+      "deps": "-",
+      "kind": "metadata",
+      "path": "update-server.cmd"
+    },
+    "server-guide": {
+      "deps": "-",
+      "kind": "metadata",
+      "path": "SERVER-ENTRY.md"
+    },
+    "source-459": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-artifacts-controls-1.0.0-source.zip"
+    },
+    "source-460": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-create-food-compat-1.0.0-source.zip"
+    },
+    "source-461": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-dungeons-1.0.2-source.zip"
+    },
+    "source-462": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-enchantments-1.0.1-source.zip"
+    },
+    "source-463": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-loot-enchantment-caps-0.1.1-source.zip"
+    },
+    "source-465": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-pack-compat-1.1.1-source.zip"
+    },
+    "source-466": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-recipe-raid-controls-1.0.0-source.zip"
+    },
+    "source-467": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-tide-compat-1.0.0-source.zip"
+    },
+    "source-468": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-villager-safety-0.1.1-source.zip"
+    },
+    "source-469": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/monocreate-aeronautica-villages-1.6.13-source.zip"
+    },
+    "source-470": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/villager-names-trade-cycling-compat-1.0.1-source.zip"
+    },
+    "source-471": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/wandering-traders-expanded-1.0.4-source.zip"
+    },
+    "streams-guide": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "STREAMS.md"
+    },
+    "successor-guide": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "UPDATE-SUCCESSOR.md"
+    },
+    "tuning-guide": {
+      "deps": "-",
+      "kind": "notice",
+      "path": "TUNING.md"
+    },
+    "updater-2026.12.08.1": {
+      "deps": "server-command,server-guide,maintenance-guide,updater-license",
+      "kind": "updater",
+      "path": "updater.jar"
+    },
+    "updater-license": {
+      "deps": "-",
+      "kind": "metadata",
+      "path": "LICENSE-updater.txt"
+    },
+    "updater-source": {
+      "deps": "-",
+      "kind": "source",
+      "path": "sources/updater-source.zip"
+    }
+  },
+  "target": {
+    "bootstrap": "bootstrap-0.0.3",
+    "client-integrated": "c-pack",
+    "dedicated-server": "s-pack",
+    "installer": "installer-0.5.14",
+    "java-min": "21",
+    "loader": "loader-neoforge-21.1.266",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.266",
+    "notices": "notice-0,notice-1,notice-2,notice-3,notice-4,notice-5,notice-6,notice-7,notice-8,notice-9,notice-10,notice-11,notice-12,notice-13,notice-14,notice-15,notice-16,notice-17,notice-18,notice-19,notice-20,notice-21,release-note-0,release-note-1,release-note-2,release-note-3,release-note-4,release-note-5,release-note-6,release-note-7,successor-guide,tuning-guide,streams-guide,client-relocation-guide,pack-fixes-guide,pack-customization-license",
+    "pack": "monocreate-aeronautica",
+    "policy": "policy",
+    "sources": "updater-source,source-459,source-460,source-461,source-462,source-463,source-465,source-466,source-467,source-468,source-469,source-470,source-471,pack-customization-source",
+    "updater": "updater-2026.12.08.1"
+  }
+}

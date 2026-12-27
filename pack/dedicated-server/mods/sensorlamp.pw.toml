@@ -1,0 +1,8 @@
+name = "Sensor Lamp"
+filename = "sensorlamp-1.1.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Fallatori/Sensorlamp/releases/download/v1.1.1/sensorlamp-1.1.1.jar"
+hash-format = "sha256"
+hash = "32f940a1bf0247252e1f920413c4094ae7ddb9a8020386271e70987924c3f03d"

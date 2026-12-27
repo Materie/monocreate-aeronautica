@@ -80,6 +80,18 @@ itself enforce timeouts, origin/redirect bounds and approved endpoints.
 
 ## Production integration
 
+### Unreleased local-file launch warning
+
+Ordinary `play()` and `notNow()` remain strict. `View.localChanges()` offers a
+separate warning only when a completed client receipt and all non-payload checks
+are valid, no update/recovery/handoff is pending, and owned payload files differ
+or are missing. `launchAnyway(digest)` re-observes and requires the exact warning's
+file digest before continuing; it does not prepare/apply an update or rewrite
+receipts. Closing/cancelling does not consent. The entry receives `launchConsent()`
+only after that explicit action and separately enforces the platform and
+two-hook one-launch approval. A locally modified installation remains ineligible
+for automatic update admission until original owned files are restored.
+
 `Backend` wires `ReleaseTarget.resolve`, the trusted read-only `Preparation`,
 `Prepared.accept`, `ToolMaintenance.launch/observe` and validated completion.
 It resolves the moving offer once. Parent maintenance revalidates only accepted

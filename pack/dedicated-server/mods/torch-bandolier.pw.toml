@@ -1,0 +1,14 @@
+# Independently generated from pinned selected-input identifiers; hash-pinned testing candidate.
+name = "Torch Bandolier"
+filename = "torch-bandolier-1.21-neoforge-1.12.0.jar"
+side = "both"
+
+[download]
+hash = "bd5098ed84af6695b52f9f30bd5ca5d7605e9a1208875397092ac62ecbd504fa520c5f39d9c07902b2cce459aa24ee4f8baf4f3dc12a95a6c08a26494d0ed159"
+hash-format = "sha512"
+mode = "url"
+url = "https://cdn.modrinth.com/data/O2BG4W7a/versions/poDZOnFN/torch-bandolier-1.21-neoforge-1.12.0.jar"
+
+[update.modrinth]
+mod-id = "O2BG4W7a"
+version = "poDZOnFN"

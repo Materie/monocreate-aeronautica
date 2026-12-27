@@ -9,12 +9,15 @@ from pathlib import Path
 import tomllib
 import zipfile
 
+from verify import verify_exports, require_unoptimized
+
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
 def unzip(raw):
+    require_unoptimized()
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         assert len(z.namelist()) == len(set(z.namelist()))
         return {n: z.read(n) for n in z.namelist() if not n.endswith("/")}
@@ -25,7 +28,9 @@ def fields(raw):
 
 
 def verify(stage, base, release="v1.2.5", predecessor="v1.2.4"):
+    require_unoptimized()
     assets = {p.name: p.read_bytes() for p in (stage / "release-assets").iterdir() if p.is_file()}
+    verify_exports(assets)
     proposal = json.loads((stage / "PUBLICATION-ALLOWLIST.json").read_bytes())
     assert set(assets) == set(proposal["release_assets"])
     assert all(sha(raw) == proposal["release_assets"][name]["sha256"] for name, raw in assets.items())

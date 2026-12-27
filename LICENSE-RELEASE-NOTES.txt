@@ -38,3 +38,8 @@ release notes. No dependency code/resources or upstream material are relicensed.
 PACK-FIXES.md and release/ original assembler/guidance: Materie/AI-assisted,
 2026-12-07; scoped MIT under updater/LICENSE for original code and prose only.
 The assembler does not relicense inherited dependency/tool/component material.
+
+Relocated/adapted original guidance retains the above MIT scopes and authorship:
+docs/players/, docs/maintainers/ and docs/reference/ (original project prose only),
+LICENSE.md and the short root redirects. This does not license any referenced
+third-party code, artwork, dependency, component or resource.

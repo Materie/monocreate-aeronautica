@@ -26,8 +26,8 @@ client script** at its already-managed destination:
 This intentionally refines the separate-destination plan: a new script path
 would require new updater support for no gameplay benefit. Neither updater nor
 server upgrade is needed. No new dependency or enabled resource pack is required.
-The historical assemblers retain their original default inputs; the 1.2.6
-assembler explicitly selects the new baseline and bundled script.
+Current complete releases render this source into the tracked role script through
+`release/pack_source.py` and use the snapshot-based `release/assemble.py` workflow.
 
 Obtain official [v1.2.5 `release-files.zip`](https://github.com/Materie/monocreate-aeronautica/releases/download/v1.2.5/release-files.zip):
 
@@ -43,7 +43,9 @@ closure, and permits only the client script and its pack/index/payload pins to
 change. Dedicated graph bytes remain identical. Outputs omit release descriptors:
 this is not a new release or a mutation of 1.2.5. Future release assembly must
 include this source, coherent target/envelope/channel pins and normal verification.
-The 1.2.6 release assembler is `release/label.py`; see `release/README.md`.
+The superseded one-off 1.2.6 release assembler is available in Git history and
+published 1.2.6 full source, not maintained as a current command. See
+[`../../release/BUILD.md`](../../release/BUILD.md) for complete-source assembly.
 
 ## Acceptance and retirement
 

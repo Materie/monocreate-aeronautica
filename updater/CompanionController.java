@@ -25,7 +25,8 @@ public final class CompanionController {
     public record View(Phase phase, boolean checkingEnabled, boolean play, boolean install,
             boolean update, boolean notNow, ReleaseTarget.Identity installed, String installedVersion,
             ReleaseTarget.Identity offered, String offeredVersion, Preview preview, String message,
-            ToolMaintenance.Outcome outcome, InstallState.Observation observation) {}
+            ToolMaintenance.Outcome outcome, InstallState.Observation observation,
+            InstallState.LocalChanges localChanges) {}
     @FunctionalInterface public interface Discovery {
         /** Trusted channel adapter supplies one digest-anchored offer, or null if no candidate. */
         ReleaseTarget.Offer latest() throws Exception;
@@ -37,6 +38,7 @@ public final class CompanionController {
     /** Trusted integration boundary, not target-selected code. Production uses Backend below. */
     public interface Driver {
         InstallState.Observation observe(Path root);
+        default InstallState.LocalChanges localChanges(Path root) { return ToolMaintenance.localChanges(root); }
         ReleaseTarget.CompleteTarget resolve(ReleaseTarget.Offer offer) throws Exception;
         InstallState.Prepared prepare(Path root, ReleaseTarget.CompleteTarget target) throws Exception;
         ToolMaintenance.Outcome apply(Path root, InstallState.Accepted accepted, boolean stopped);
@@ -87,13 +89,18 @@ public final class CompanionController {
     private Preview preview;
     private String message = "";
     private ToolMaintenance.Outcome outcome;
+    private InstallState.LocalChanges localChanges, launchConsent;
+    private void observe() {
+        state = driver.observe(root);
+        localChanges = state.play() ? null : driver.localChanges(root);
+    }
 
     /** Executor must be an asynchronous worker, not the UI event thread.
      * UI polls view() or schedules its own repaint; no callbacks under this monitor. */
     public CompanionController(Path root, Discovery discovery, Driver driver, Executor worker) throws IOException {
         this.root = root.toRealPath(); this.discovery = Objects.requireNonNull(discovery);
         this.driver = Objects.requireNonNull(driver); this.worker = Objects.requireNonNull(worker);
-        state = driver.observe(this.root);
+        observe();
         if (state.installed() != null && !state.installed().role().equals(ReleaseTarget.CLIENT))
             throw new IOException("Companion requires the client-integrated role");
         try {
@@ -132,7 +139,7 @@ public final class CompanionController {
                         : offered.identity().release(), preview,
                 !state.play() && state.status() != InstallState.Status.EMPTY
                         ? state.reason() + (message.isBlank() ? "" : "; " + message) : message,
-                outcome, state);
+                outcome, state, !busy() && !terminal() ? localChanges : null);
     }
     public synchronized void start() {
         if (started || terminal()) return;
@@ -165,7 +172,7 @@ public final class CompanionController {
     }
     private synchronized void fail(long token, String why) {
         if (!current(token)) return;
-        clear(); state = driver.observe(root); phase = Phase.READY; message = why;
+        clear(); observe(); phase = Phase.READY; message = why;
     }
     private void check(boolean installAfter) {
         long token = ++generation;
@@ -185,7 +192,7 @@ public final class CompanionController {
                 var target = offer == null ? null : driver.resolve(offer);
                 synchronized (this) {
                     if (!current(token)) return;
-                    state = driver.observe(root);
+                    observe();
                     if (target != null && !target.identity().role().equals(ReleaseTarget.CLIENT))
                         throw new IOException("Wrong target role");
                     if (target != null && state.installed() != null)
@@ -208,7 +215,7 @@ public final class CompanionController {
      * Fresh Install with checks off explicitly requests discovery, without enabling startup checks. */
     public synchronized void preview() {
         if (terminal() || busy() || phase == Phase.PREVIEWING) return;
-        state = driver.observe(root);
+        observe();
         if (!state.play() && state.status() != InstallState.Status.EMPTY) {
             generation++; clear(); phase = Phase.READY; message = state.reason(); return;
         }
@@ -262,7 +269,7 @@ public final class CompanionController {
             catch (RuntimeException e) { fail(operation, "Installation failed: " + e.getMessage()); return; }
             synchronized (this) {
                 if (!current(operation)) return; // Close never continues launch, even after a commit.
-                outcome = result; state = driver.observe(root);
+                outcome = result; observe();
                 if (result.completed() && result.play() && state.play()
                         && state.status() == InstallState.Status.COMPLETE && target.equals(state.installed())) {
                     generation++; phase = Phase.CONTINUE; message = "Accepted installation verified";
@@ -280,12 +287,27 @@ public final class CompanionController {
     }
     private boolean play(boolean postpone) {
         if (terminal() || busy()) return false;
-        state = driver.observe(root);
+        observe();
         if (!state.play()) { message = state.reason(); return false; }
         generation++; clear(); phase = Phase.CONTINUE;
         message = postpone ? "Launch unchanged; check again next enabled launch" : "Launch verified installed pack";
         return true;
     }
+    /** Explicit warning confirmation only; never normal Play/Not now or saved consent.
+     * Bind to the exact files shown by the warning and re-read before continuing. */
+    public synchronized boolean launchAnyway(String digest) {
+        if (terminal() || busy()) return false;
+        observe();
+        if (localChanges == null || !localChanges.digest().equals(digest)) {
+            message = "Files or recovery state changed; review the current warning again";
+            return false;
+        }
+        launchConsent = localChanges;
+        generation++; clear(); phase = Phase.CONTINUE;
+        message = "Launching locally modified files without updating or repairing";
+        return true;
+    }
+    public synchronized InstallState.LocalChanges launchConsent() { return launchConsent; }
     /** Cancels launch, invalidates reads/queued work. A running accepted backend may finish;
      * it remains bounded by maintenance timeout and cannot request continuation here. */
     public synchronized void close() {

@@ -19,6 +19,10 @@ public final class InstallState {
     public enum Mutation { NONE, POSSIBLE, VERIFIED }
     public record Observation(Status status, ReleaseTarget.Identity installed, boolean play,
             boolean safeRetry, String reason, String backup) {}
+    /** A launch-only warning, never completion, update admission or recovery consent. */
+    public record LocalChanges(ReleaseTarget.Identity installed, String digest, List<String> paths) {
+        public LocalChanges { paths = List.copyOf(paths); }
+    }
     public record Result(String attempt, ReleaseTarget.Identity target, String stage, Mutation mutation,
             Observation state, String reason, String log, String backup, String manualAction) {}
     public record Progress(String attempt, ReleaseTarget.Identity target, String stage, Mutation mutation) {}
@@ -299,6 +303,35 @@ public final class InstallState {
             return new Observation(Status.EMPTY, null, false, true, "Fresh incomplete installation", null);
         } catch (Exception e) {
             return new Observation(Status.UNKNOWN, null, false, false, e.getMessage(), null);
+        }
+    }
+    /** Client-only escape hatch for changed/missing owned payloads after a completed
+     * installation. All non-payload receipts, ledger and launcher checks remain strict.
+     * Unsafe/unreadable paths and pending work never qualify. Does not write or repair. */
+    public static LocalChanges localChanges(Path input) {
+        try {
+            Path root = input.toRealPath();
+            require(read(root, PENDING) == null
+                    && read(root, PracticalUpdate.STATE + "/PENDING.txt") == null, "Pending recovery");
+            Installed i = installed(root);
+            require(i.identity.role().equals(ReleaseTarget.CLIENT), "Client launch only");
+            List<String> changed = new ArrayList<>();
+            Map<String, String> observed = snapshot(root, i.checks.keySet());
+            for (var e : i.checks.entrySet()) {
+                if (!e.getValue().equals(observed.get(e.getKey()))) {
+                    require(i.payloads.containsKey(e.getKey()), "Changed ancillary state: " + e.getKey());
+                    changed.add(e.getKey());
+                }
+            }
+            require(!changed.isEmpty(), "No local payload changes");
+            PrismPlatform.verifyInstalled(root, i.identity, i.root);
+            ServerPlatform.verifyInstalled(root, i.identity);
+            Map<String, String> binding = new TreeMap<>(rows(observed));
+            binding.put("receipt", hash(read(root, INSTALLED)));
+            binding.put("root", b64(root.toString()));
+            return new LocalChanges(i.identity, hash(wire("MCA-LOCAL-CHANGES-1", binding)), changed);
+        } catch (Exception e) {
+            return null;
         }
     }
     private static void payloadPath(String p) throws IOException {

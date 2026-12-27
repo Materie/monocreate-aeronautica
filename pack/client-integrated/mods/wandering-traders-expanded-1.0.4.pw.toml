@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "wandering-traders-expanded-1.0.4"
+filename = "wandering-traders-expanded-1.0.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "42940694921c51340ef8d3c017f49d8c365a3473f2e044f5fcef93bbc1686846"
+mode = "url"
+url = "https://github.com/Materie/wandering-traders-expanded/releases/download/v1.0.4/wandering-traders-expanded-1.0.4.jar"

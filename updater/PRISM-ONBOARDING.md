@@ -4,7 +4,16 @@ Original Materie/AI-assisted work, 2026-12-05; MIT within this updater.
 No copied Prism implementation, metadata, artwork or account/global settings.
 This document describes implementation, not hosted or game acceptance.
 
-## Fixed entry
+## Current and retained entries
+
+Complete releases use the corrected original entry bootstrap described in
+BOOTSTRAP.md, Java 21 and NeoForge 21.1.266. It discovers Java before invoking the
+companion and preserves existing instance choices. The older generator's direct
+Java hooks described below remain a retained compatibility path, not the normal
+fresh-setup workflow. New complete setup bundles come from the full repository's
+`release/assemble.py`.
+
+### Retained direct-hook contract
 
 `PrismOnboarding` is the executable manifest main. `pre-load` opens the companion;
 `pre-launch` is a quiet, offline read-only shared-state/platform guard.
@@ -29,6 +38,13 @@ returns nonzero; no second Prism invocation/relaunch. The post-metadata hook
 requires an accepted Prism receipt and verifies the installed platform after
 Prism's in-memory metadata writes. A missing/changed hook refuses before mutation.
 
+Unreleased: explicit **Launch anyway** warning consent can cross these two hooks
+using `.mca/companion/local-launch.mca`. It binds the observed local files/receipt/
+root and the Prism process ID/start time, expires within 15 minutes, is cleared at
+every new Pre-Load and consumed at Pre-Launch. Both gates recheck eligibility and
+platform. It is not a persistent bypass or completion/update receipt. Modified
+payloads remain unverified; no marker or installed payload is repaired or adopted.
+
 Preparation determines empty/complete state and the exact declared predecessor,
 stages verified target-local graph/tool/policy/source/notice bytes, builds the
 bounded platform plan, then composes PackwizAdapter with the shared policy/state
@@ -37,10 +53,10 @@ The versioned child re-prepares the same plan and verifies its acceptance bindin
 The entire child/installer tree has the existing bounded maintenance timeout.
 Ordinary Play/disabled checking performs no transport, policy or tool acquisition.
 
-## Hosted contract (to prepare/approve in the component/hosting approval stages)
+## Fixed transport contract
 
 Fixed repository: `https://github.com/Materie/monocreate-aeronautica`.
-No endpoint is claimed to exist or be approved for publication by this code.
+Endpoint configuration does not itself authorize publication or prove availability.
 The stable discovery asset is `releases/latest/download/channel.mca`:
 
 ```
@@ -63,9 +79,8 @@ The setup generator's `--channel stable|testing` writes the bounded local record
 `.minecraft/.mca/entry/channel.mca` (`MCA-ENTRY-CHANNEL-1`, `channel=stable` or
 `testing`). No user/target-supplied URL is accepted. The testing preset reads only
 this same repository's `releases/download/testing-channel/channel.mca`, whose
-channel field must be `testing`, never the normal promoted latest. This proposed
-testing-channel destination still requires hosted candidate approval; no tag/upload exists
-by implication. Both feeds resolve into the SAME immutable target identity, which
+channel field must be `testing`, never the normal promoted latest. Existing hosted
+state is not permission to change either pointer. Both feeds resolve into the SAME immutable target identity, which
 does not include channel. Hosted candidate preparation must preserve that identity through promotion.
 Testing-feed changes may offer a second immutable target for same-instance update acceptance without
 changing normal latest. Promotion/setup-channel selection is separately reviewed.
@@ -95,7 +110,8 @@ as tools. No automatic cache cleanup, rollback or existing-world adoption.
 
 ## Packaging, source and recovery
 
-`prism_onboarding.py` runs from the inspected source export. It needs Python 3,
+The retained historical `prism_onboarding.py` runs from the inspected source export.
+It is not the normal complete-release builder. It needs Python 3,
 a local JDK 21, and the exact separately supplied unchanged tool/notice bundle:
 
 ```
@@ -122,6 +138,7 @@ No automatic rollback or generic full-world restore is claimed.
 Actual GUI import, every-launch behavior, online delivery and gameplay/solo
 remain hosted/client acceptance; fixtures/archive inspection do not establish them.
 
-Post-release tuning and entry refresh: see TUNING.md and release ENTRY-REFRESH.md.
+Settings ownership: see TUNING.md and CONFIG-POLICY.md. Operator entry refresh:
+[exact-pair procedure](https://github.com/Materie/monocreate-aeronautica/blob/main/docs/players/entry-refresh.md).
 
 Corrected fresh entry: BOOTSTRAP.md supersedes the old explicit-Java/hook assumption. Legacy direct hooks remain supported.

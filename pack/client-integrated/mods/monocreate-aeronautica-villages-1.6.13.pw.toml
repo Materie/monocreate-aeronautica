@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "monocreate-aeronautica-villages-1.6.13"
+filename = "monocreate-aeronautica-villages-1.6.13.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "471bbc71d9eb8dad1093cdc88b0034ff0b15986c9873efd06336edfc5300cfb6"
+mode = "url"
+url = "https://github.com/Materie/monocreate-aeronautica-villages/releases/download/v1.6.13/monocreate-aeronautica-villages-1.6.13.jar"

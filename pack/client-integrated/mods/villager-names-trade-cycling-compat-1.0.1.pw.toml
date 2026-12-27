@@ -1,0 +1,10 @@
+# Exact separately hosted component; retain its scoped notices and matching source.
+name = "villager-names-trade-cycling-compat-1.0.1"
+filename = "villager-names-trade-cycling-compat-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha256"
+hash = "ed40bd37738614addaabd45296d443dab5913babdb413a669eef437386aa44e4"
+mode = "url"
+url = "https://github.com/Materie/villager-names-trade-cycling-compat/releases/download/v1.0.1/villager-names-trade-cycling-compat-1.0.1.jar"
