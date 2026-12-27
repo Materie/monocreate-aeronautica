@@ -76,6 +76,8 @@ public final class AssemblyProbe {
                 var starts = new TreeSet<>(List.of(envelope.get("starts").split(",")));
                 var expectedPins = new TreeMap<>(BackendProbe.STARTS);
                 if (!release.equals("v1.2.7")) expectedPins.put("v1.2.7", BackendProbe.V127);
+                if (!Set.of("v1.2.7", "v1.2.8").contains(release))
+                    expectedPins.put("v1.2.8", BackendProbe.V128);
                 var expected = new TreeSet<>(expectedPins.keySet());
                 expected.addAll(Set.of("empty", "same-target"));
                 require(starts.equals(expected), "Exact supported-start inventory for generated release");

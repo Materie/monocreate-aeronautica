@@ -9,6 +9,7 @@ from check import verified_assets
 from verify import fields, sha, unzip, verify_exports
 import pack_source
 import client_qol
+import client_startup
 from verify_contract import verify_graphs, fields as strict_fields
 
 # Independent documentation contract, not read from the builder/export mapping.
@@ -63,13 +64,14 @@ def verify_bindings(assets, current, old, delivery):
     require(channel["envelope-sha256"] == sha(assets["envelope.mca"]), "Envelope binding mismatch")
 
 def verify_updater_revision(assets, baseline, delivery):
-    """Owner-approved local-file launch change, with exact source/runtime bounds.
+    """Local-file launch and client INI fix, with exact source/runtime bounds.
     Keep original baseline pins; never treat arbitrary updater changes as cleanup."""
     source, old_source = (unzip(a["updater-source.zip"]) for a in (assets, baseline))
     changed = {n for n in source if n.endswith(".java") and not n.startswith("tests/")
                and source[n] != old_source.get(n)}
     require(changed == {"CompanionController.java", "CompanionWindow.java", "InstallState.java",
-                        "ToolMaintenance.java", "PrismOnboarding.java"}, "Unexpected updater source delta")
+                         "ToolMaintenance.java", "PrismOnboarding.java", "ConfigPolicy.java",
+                         "RequiredToml.java"}, "Unexpected updater source delta")
     provenance = json.loads(source["PROVENANCE.json"])
     require(set(source) == set(provenance["export_allowlist"]), "Updater source membership mismatch")
     require(sha(assets["updater.jar"]) == provenance["updater_jar_sha256"], "Updater runtime pin mismatch")
@@ -166,7 +168,8 @@ def verify_archives(assets, baseline):
                  for p in client_qol.binary_inputs().values()}
     assert actual == original | converted | additions
     assert current["selected-policy.mca"] == old["selected-policy.mca"].replace(
-        b"profile=selected-tuning-v1\n", b"profile=selected-tuning-v1\n" + client_qol.POLICY_ADDITION)
+        b"profile=selected-tuning-v1\n",
+        b"profile=selected-tuning-v1\n" + client_startup.POLICY_ADDITION + client_qol.POLICY_ADDITION)
     for name, source in {
         "MAINTENANCE.txt": "updater/MAINTENANCE.txt", "TUNING.md": "updater/TUNING.md",
         "SERVER-ENTRY.md": "updater/SERVER-ENTRY.md", "update-server.cmd": "updater/update-server.cmd",
@@ -196,6 +199,9 @@ def verify_archives(assets, baseline):
     if envelope["release"] != "v1.2.7":
         expected_starts["start.v1.2.7"] = sha(old["target.mca"])
         expected_inventory += ",v1.2.7"
+    if envelope["release"] not in ("v1.2.7", "v1.2.8"):
+        expected_starts["start.v1.2.8"] = "f1f3dbd5617246c189daf00cf7c9868adba794f603f1114dd7e19ce1bf242f9d"
+        expected_inventory += ",v1.2.8"
     assert {k: v for k, v in envelope.items() if k.startswith("start.")} == expected_starts
     assert envelope["starts"] == expected_inventory
     config = json.loads(delivery["release/release.json"])

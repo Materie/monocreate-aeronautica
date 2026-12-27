@@ -73,7 +73,7 @@ def verify(stage, base):
     assert {n for n in source if n.endswith(".java") and not n.startswith("tests/")
             and source[n] != old_source.get(n)} == {
                 "CompanionController.java", "CompanionWindow.java", "InstallState.java",
-                "ToolMaintenance.java", "PrismOnboarding.java"}
+                 "ToolMaintenance.java", "PrismOnboarding.java", "ConfigPolicy.java", "RequiredToml.java"}
     provenance = json.loads(source["PROVENANCE.json"])
     assert set(source) == set(provenance["export_allowlist"])
     assert sha(assets["updater.jar"]) == provenance["updater_jar_sha256"]

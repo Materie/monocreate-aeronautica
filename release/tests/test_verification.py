@@ -21,7 +21,7 @@ def wire(header, values):
 class VerificationTests(unittest.TestCase):
     def test_local_launch_updater_revision_is_exact_and_pinned(self):
         names = ("CompanionController.java", "CompanionWindow.java", "InstallState.java",
-                 "ToolMaintenance.java", "PrismOnboarding.java")
+                 "ToolMaintenance.java", "PrismOnboarding.java", "ConfigPolicy.java", "RequiredToml.java")
         def archive(files):
             out = io.BytesIO()
             with zipfile.ZipFile(out, "w") as z:

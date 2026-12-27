@@ -9,6 +9,27 @@ explicit owner approval and justification.
 
 ## Proportionate scope
 
+### v1.2.9 client startup hotfix — 2026-12-27
+
+The owner requested publication after testing the local workaround on their
+Windows Prism client: main menu reached, unchanged server joined, and JEI's
+configuration button worked. The original failure was MezzConfig GUI 0.5.5
+dereferencing a null mod event bus during native-config discovery; the later
+Iris/Sodium config-registration crash was secondary.
+
+The hotfix disables that discovery in default and personal client GUI settings,
+preserving unrelated values. Saved personal preferences take precedence over
+defaults, so both locations must be covered. The matching updater adds only the
+bounded boolean-merge format; exact automatic preservation/creation, idempotence,
+invalid-input refusal and dedicated-role exclusion are regression-tested.
+No dependency versions, role graphs, recipes or server files change from 1.2.8.
+The published 1.2.8 descriptor is admitted without retiring earlier starts.
+
+The local game test is not a completed published-updater delivery test, nor
+exhaustive gameplay coverage. Routine checks and offline repeat/export
+qualification remain required. Map/waypoint and DH-notification runtime checks
+are not claimed passed by this workaround test.
+
 ### v1.2.8 publication decision — 2026-12-27
 
 The owner explicitly approved publishing v1.2.8 to stable on GitHub with the

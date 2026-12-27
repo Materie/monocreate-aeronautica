@@ -69,6 +69,9 @@ final class RequiredToml {
         this(raw, false);
     }
     private RequiredToml(byte[] raw, boolean consumer) throws IOException {
+        this(raw, consumer, false);
+    }
+    private RequiredToml(byte[] raw, boolean consumer, boolean mezzIni) throws IOException {
         try { text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(raw)).toString(); }
         catch (java.nio.charset.CharacterCodingException bad) { throw new IOException("Invalid TOML UTF-8", bad); }
         if (text.codePoints().anyMatch(c -> (c < 32 && c != '\t' && c != '\n' && c != '\r') || c == 127)
@@ -95,7 +98,7 @@ final class RequiredToml {
                 if (tables.stream().anyMatch(t -> t.equals(name) || t.startsWith(name + ".")))
                     throw new IOException("TOML value/table conflict");
                 String token = key.group(2);
-                Object value = consumer ? consumerScalar(token) : scalar(token);
+                Object value = mezzIni ? mezzIniScalar(token) : consumer ? consumerScalar(token) : scalar(token);
                 if (values.putIfAbsent(name, value) != null) throw new IOException("Duplicate TOML key");
                 spans.put(name, new Span(offset + key.start(2), offset + key.end(2)));
             }
@@ -220,6 +223,22 @@ final class RequiredToml {
         throw new IOException("Unsupported TOML scalar/format");
     }
     static Map<String, Object> values(byte[] raw) throws IOException { return Map.copyOf(new RequiredToml(raw).values); }
+    // MezzConfig uses section/key syntax with unquoted enums and ranges, not TOML.
+    // Preserve non-boolean tokens verbatim; only boolean requirements are editable.
+    private static Object mezzIniScalar(String token) throws IOException {
+        if (token.equals("true") || token.equals("false")) return Boolean.valueOf(token);
+        if (token.isEmpty()) throw new IOException("Empty MezzConfig INI value");
+        return token;
+    }
+    static Map<String, Object> mezzIniValues(byte[] raw) throws IOException {
+        return Map.copyOf(new RequiredToml(raw, true, true).values);
+    }
+    static byte[] requiredMezzIni(byte[] raw, Map<String, Object> required) throws IOException {
+        if (required.entrySet().stream().anyMatch(e ->
+                !e.getKey().matches("[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+") || !(e.getValue() instanceof Boolean)))
+            throw new IOException("MezzConfig INI policy requires section-qualified booleans");
+        return transform(raw, required, false, true, true);
+    }
     static byte[] transform(byte[] raw, Map<String, Object> required, boolean cei) throws IOException {
         return transform(raw, required, cei, false);
     }
@@ -229,7 +248,11 @@ final class RequiredToml {
     }
     private static byte[] transform(byte[] raw, Map<String, Object> required, boolean cei,
             boolean consumer) throws IOException {
-        RequiredToml doc = new RequiredToml(raw == null ? new byte[0] : raw, consumer);
+        return transform(raw, required, cei, consumer, false);
+    }
+    private static byte[] transform(byte[] raw, Map<String, Object> required, boolean cei,
+            boolean consumer, boolean mezzIni) throws IOException {
+        RequiredToml doc = new RequiredToml(raw == null ? new byte[0] : raw, consumer, mezzIni);
         List<Edit> edits = new ArrayList<>();
         Map<String, List<String>> inserts = new TreeMap<>();
         for (var requirement : new TreeMap<>(required).entrySet()) {
@@ -279,7 +302,7 @@ final class RequiredToml {
         String result = doc.text;
         for (Edit edit : edits) result = result.substring(0, edit.start) + edit.value + result.substring(edit.end);
         byte[] output = result.getBytes(StandardCharsets.UTF_8);
-        RequiredToml post = new RequiredToml(output, consumer);
+        RequiredToml post = new RequiredToml(output, consumer, mezzIni);
         Map<String, Object> expected = new TreeMap<>(doc.values);
         expected.putAll(required);
         if (!post.values.equals(expected)) throw new IOException("Required TOML postimage/preservation mismatch");

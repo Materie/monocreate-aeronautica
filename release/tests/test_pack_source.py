@@ -10,6 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pack_source as source
 import client_qol
+import client_startup
 
 
 class PackSourceTests(unittest.TestCase):
@@ -33,6 +34,12 @@ class PackSourceTests(unittest.TestCase):
             self.assertEqual(tomllib.loads(raw.decode())["side"], "client")
         policy = (source.ROOT / "pack/selected-policy.mca").read_bytes()
         self.assertEqual(policy.count(client_qol.POLICY_ADDITION), 1)
+        self.assertEqual(policy.count(client_startup.POLICY_ADDITION), 1)
+        self.assertEqual(tomllib.loads(client_startup.SETTINGS.decode()), {
+            "integrations": {"enableNativeConfigDiscovery": False}})
+        self.assertEqual(client_startup.PATHS, (
+            "config/mezz_config_gui/client/default/mezz_config_gui.ini",
+            "config/mezz_config_gui/client/mezz_config_gui.ini"))
         self.assertEqual(tomllib.loads(client_qol.DH_SETTINGS.decode()), {
             "client": {"advanced": {"autoUpdater": {
                 "enableAutoUpdater": False, "enableSilentUpdates": False}}}})

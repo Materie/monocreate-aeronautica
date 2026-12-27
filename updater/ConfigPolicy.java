@@ -121,8 +121,16 @@ public final class ConfigPolicy {
             for (String p : paths)
                 require(p.equals(v[2].toLowerCase(Locale.ROOT)) || !p.startsWith(v[2].toLowerCase(Locale.ROOT) + "/")
                         && !v[2].toLowerCase(Locale.ROOT).startsWith(p + "/"), "File/directory policy alias");
-            require(Set.of("toml", "properties", "bytes").contains(v[3]), "Unknown policy format");
+            require(Set.of("toml", "properties", "bytes", "mezz-ini").contains(v[3]), "Unknown policy format");
             byte[] desired = decode(v[4]), retired = decode(v[5]);
+            if (v[3].equals("mezz-ini")) {
+                require(v[1].equals("mixed") && retired == null, "MezzConfig INI supports boolean merge only");
+                require(Set.of("config/mezz_config_gui/client/default/mezz_config_gui.ini",
+                        "config/mezz_config_gui/client/mezz_config_gui.ini").contains(v[2])
+                        && v[0].equals(ReleaseTarget.CLIENT), "MezzConfig INI confined to client GUI settings");
+                require(values(desired, v[3]).equals(Map.of("integrations.enableNativeConfigDiscovery", false)),
+                        "MezzConfig INI policy only disables native config discovery");
+            }
             Set<String> known = new HashSet<>();
             if (!v[6].equals("-")) for (String h : v[6].split(",", -1))
                 require(h.matches("[0-9a-f]{64}") && known.add(h), "Invalid/duplicate known preimage");
@@ -282,6 +290,7 @@ public final class ConfigPolicy {
         if (raw == null) return Map.of();
         return switch (format) {
             case "toml" -> RequiredToml.consumerValues(raw);
+            case "mezz-ini" -> RequiredToml.mezzIniValues(raw);
             case "properties" -> RequiredProperties.values(raw);
             case "server-properties" -> RequiredProperties.values(raw, RequiredProperties.Encoding.SERVER_UTF8_THEN_LATIN1);
             case "options" -> RequiredOptions.values(raw);
@@ -338,6 +347,11 @@ public final class ConfigPolicy {
     }
     private static byte[] mixed(byte[] raw, byte[] desired, byte[] retired, String format) throws IOException {
         Map<String, ?> wanted = values(desired, format), removed = values(retired, format);
+        if (format.equals("mezz-ini")) {
+            Map<String, Object> required = new TreeMap<>();
+            wanted.forEach(required::put);
+            return RequiredToml.requiredMezzIni(raw, required);
+        }
         byte[] input = remove(raw, removed, format);
         if (format.equals("properties")) {
             Map<String, String> strings = new TreeMap<>();

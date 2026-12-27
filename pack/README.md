@@ -39,6 +39,25 @@ present in either published role graph. The historical
 the updater source; it lacks this pack's BetterF3 rule and is not the editable
 full-pack policy. This is source, not an installation.
 
+## v1.2.9 client startup hotfix
+
+`selected-policy.mca` disables only
+`integrations.enableNativeConfigDiscovery` in both MezzConfig GUI client files:
+`config/mezz_config_gui/client/default/mezz_config_gui.ini` and
+`config/mezz_config_gui/client/mezz_config_gui.ini`. The latter can override pack
+defaults, so both are covered. Other GUI preferences remain player-owned.
+
+The matching updater adds a bounded `mezz-ini` boolean merge; these files are
+not TOML (their enums and ranges are unquoted). They are not whole-file managed
+payloads. Missing files receive the minimal section/key; existing comments,
+layout and unrelated values are preserved. Dedicated rules never read/write them.
+`release/client_startup.py` binds the exact policy delta. No dependency or role
+graph bytes change from v1.2.8.
+
+The owner verified the default-file workaround reaches the main menu, joins
+the unchanged server and opens JEI configuration. Map/waypoint and DH prompt
+checks below remain separate; no exhaustive gameplay result is claimed.
+
 ## Editable versus generated
 
 ### v1.2.8 client QoL delta
@@ -57,7 +76,8 @@ Do not put the entire DH configuration into the managed payload graph.
 
 `release/client_qol.py` records the exact reviewed additions. The baseline
 comparison removes only these exact definitions/payload rows before applying
-all existing baseline assertions; it permits only the exact added DH policy rule.
+all existing baseline assertions; it permits only the exact added DH policy rule
+and the separately bound v1.2.9 client startup rules.
 No published baseline/checksum expectations are regenerated.
 
 DH 3.5.0 (available 2026-12-27) is deferred to a coordinated client/server patch;

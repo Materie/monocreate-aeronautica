@@ -149,7 +149,18 @@ class AssemblyIntegration(unittest.TestCase):
         cache = Path(os.environ["MCA_BASELINE_CACHE"])
         # Independently reimport metadata in memory to check the one-time pins.
         for n, raw in import_build_inputs.capture(cache).items():
-            self.assertEqual((build.HERE / "inputs" / n).read_bytes(), raw, n)
+            current = (build.HERE / "inputs" / n).read_bytes()
+            if n == "compatibility.json":
+                # Preserve the original import, plus the independently reviewed
+                # published 1.2.8 descriptor admitted by this hotfix.
+                current = json.loads(current)
+                self.assertEqual(current.pop("start.v1.2.8"),
+                                 "f1f3dbd5617246c189daf00cf7c9868adba794f603f1114dd7e19ce1bf242f9d")
+                self.assertTrue(current["starts"].endswith(",v1.2.8"))
+                current["starts"] = current["starts"].removesuffix(",v1.2.8")
+                self.assertEqual(current, json.loads(raw), n)
+            else:
+                self.assertEqual(current, raw, n)
         with tempfile.TemporaryDirectory(dir=cache, prefix="normal-build-") as d:
             root = Path(d)
             inputs = root / "inputs"

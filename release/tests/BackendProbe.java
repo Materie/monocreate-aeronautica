@@ -24,6 +24,7 @@ public final class BackendProbe {
         "v1.2.5", "9c2f8af515d0081408e9971dc6cdb9327d4099f206080b5434c58c78dbc644b7",
          "v1.2.6", "4123826ec4413f69b180ce3099bcab4d47f8fd8d3cbc6e3134759771359e3075");
     static final String V127 = "4771dc822f41a30b15e96d8013b4c45180c7ba0a1c7770fe36aa25c0669dada5";
+    static final String V128 = "f1f3dbd5617246c189daf00cf7c9868adba794f603f1114dd7e19ce1bf242f9d";
     static final ReleaseTarget.Capabilities CAPS = new ReleaseTarget.Capabilities(
         1, 21, Set.of(1), Set.of(1), Set.of("payloads", ConfigPolicy.OPERATION),
         Set.of(1), Set.of("fixture"), Set.of("fixture"), Set.of("fixture"));
@@ -155,6 +156,7 @@ public final class BackendProbe {
         var published = ReleaseTarget.inspect(Files.readAllBytes(publishedEnvelope));
         var starts = new TreeMap<>(STARTS);
         if (!published.value("release").equals("v1.2.7")) starts.put("v1.2.7", V127);
+        if (!Set.of("v1.2.7", "v1.2.8").contains(published.value("release"))) starts.put("v1.2.8", V128);
         var expected = new TreeSet<>(starts.keySet()); expected.addAll(Set.of("empty", "same-target"));
         require(new TreeSet<>(List.of(published.value("starts").split(","))).equals(expected), "Published start inventory");
         starts.forEach((name, pin) -> require(pin.equals(published.value("start." + name)), "Published predecessor pin " + name));

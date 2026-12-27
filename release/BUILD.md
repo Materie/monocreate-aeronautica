@@ -9,7 +9,7 @@ Independent reproducibility qualification is documented below.
 
 Edit `release/release.json` **before** taking a snapshot: enclosing release,
 display name, stable/testing preset and updater version are centralized there.
-The current identity is `v1.2.8`; never replace the already published `v1.2.7`
+The current identity is `v1.2.9`; never replace the already published `v1.2.7`
 comparison baseline. Future candidates need their
 own reviewed identity. Historical role names/versions remain intentionally
 unchanged, independently of the enclosing release.
@@ -18,6 +18,10 @@ The current updater source additionally contains the owner-approved v1.2.8
 local-file **Launch anyway** warning. Its newly pinned runtime/source are not the
 published v1.2.7 updater. Builds are not byte-exact historical updater
 reproduction or uploadable replacements for v1.2.7.
+The v1.2.9 hotfix also adds a narrowly confined `mezz-ini` boolean merge for the
+MezzConfig GUI default/personal client files, disabling native-config discovery
+without replacing unrelated GUI preferences. No dependency versions change.
+The exact published v1.2.8 descriptor is additionally admitted as a direct start.
 No dependency or pack version change is needed to compile/test the updater locally:
 `python -B updater/build.py --jdk "<JDK 21>" --output "<NEW external directory>"`.
 Do not drop that JAR into a bootstrap-managed entry without pairing source/pins;
@@ -103,8 +107,9 @@ another dependency's pin. Missing or unused pins fail. Baseline pins were import
 from the verified published baseline. The three v1.2.8 client QoL additions
 are recorded in `release/client_qol.py`: their SHA-256/sizes were measured only
 after verifying the exact Modrinth artifacts against their pinned SHA-512 hashes.
-Both baseline comparison gates admit only those exact additions and the client
-DH updater-policy rule; dedicated payloads remain unchanged.
+Both baseline comparison gates admit only those exact additions, the client
+DH updater-policy rule and the exact v1.2.9 MezzConfig GUI policy rules;
+dedicated payloads remain unchanged.
 They are not proof that every remote payload is still downloadable.
 
 `curseforge:<project>:<file>` stays a provider metadata locator, never a guessed
@@ -184,7 +189,7 @@ python -B release/check.py --cache "<baseline regression cache>" --jdk "<pinned 
 The first command is the bounded v1.2.7-baseline comparison gate for this release,
 not a generic future gameplay-change approval. It checks the fixed baseline
 asset inventory, unchanged baseline installed identities/provider definitions,
-the three exact client additions and DH policy rule,
+the three exact client additions, DH policy rule and client startup rules,
 complete descriptor reachability, all bundled hashes, setup hooks/source pairing
 and exact corresponding sources. `test_assembly.py` is mandatory in the routine
 suite, builds with only the fourteen cache objects (no predecessor archives), and

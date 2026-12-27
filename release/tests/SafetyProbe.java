@@ -20,6 +20,9 @@ public final class SafetyProbe {
         throw new AssertionError("Expected refusal: " + message);
     }
     static byte[] bytes(String value) { return value.getBytes(StandardCharsets.UTF_8); }
+    static String b64(String value) {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes(value));
+    }
     static void policy() throws Exception {
         var policy = ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"));
         Map<String, byte[]> state = new HashMap<>();
@@ -103,6 +106,55 @@ public final class SafetyProbe {
             new ConfigPolicy.Context(ReleaseTarget.SERVER, false, "custom-world"), server::get, "a".repeat(64));
         require(!dhServer.observed().containsKey(dhPath) && !dhServer.outputs().containsKey(dhPath),
             "Client DH policy never reads or writes dedicated config");
+        String mezzDefault = "config/mezz_config_gui/client/default/mezz_config_gui.ini";
+        String mezzPersonal = "config/mezz_config_gui/client/mezz_config_gui.ini";
+        String mezzValue = b64("[integrations]\nenableNativeConfigDiscovery = false\n");
+        String mezzRule = "file.default=client-integrated|mixed|" + mezzDefault + "|mezz-ini|" + mezzValue + "|-|-\n";
+        var mezzPolicy = ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
+            + mezzRule + "file.personal=client-integrated|mixed|" + mezzPersonal + "|mezz-ini|" + mezzValue + "|-|-\n"));
+        byte[] personalMezz = bytes("# personal GUI preferences\r\n[display]\r\n"
+            + "\tguiMode = WINDOW\r\n\twindowWidth = 523\r\n"
+            + "[navigation]\r\n\tnavigationDepth = 1..10\r\n[modList]\r\n"
+            + "\thiddenMods = [\"some_mod\", \"other_mod\"]\r\n"
+            + "[integrations]\r\n\tshowKeyMappings = false\r\n"
+            + "\tenableNativeConfigDiscovery = true # keep comment\r\n"
+            + "[advanced]\r\n\tdiscoveryLogging = WARNINGS\r\n");
+        var mezzPlan = ConfigPolicy.preview(mezzPolicy, context,
+            p -> p.equals(mezzDefault) || p.equals(mezzPersonal) ? personalMezz : null, "a".repeat(64));
+        for (String path : List.of(mezzDefault, mezzPersonal)) {
+            byte[] updatedMezz = mezzPlan.outputs().get(path);
+            require(Arrays.equals(updatedMezz, bytes(new String(personalMezz, StandardCharsets.UTF_8)
+                .replace("enableNativeConfigDiscovery = true", "enableNativeConfigDiscovery = false"))),
+                "Only native discovery changes; preserve all other INI bytes/comments/CRLF");
+            require(!ConfigPolicy.preview(mezzPolicy, context,
+                p -> p.equals(mezzDefault) || p.equals(mezzPersonal) ? updatedMezz : null, "a".repeat(64))
+                .outputs().containsKey(path), "INI enforcement idempotent");
+        }
+        var freshMezz = ConfigPolicy.preview(mezzPolicy, context, p -> null, "a".repeat(64));
+        for (String path : List.of(mezzDefault, mezzPersonal))
+            require(RequiredToml.mezzIniValues(freshMezz.outputs().get(path))
+                .equals(Map.of("integrations.enableNativeConfigDiscovery", false)), "Create minimal missing INI");
+        var missingKeyMezz = ConfigPolicy.preview(mezzPolicy, context,
+            p -> p.equals(mezzDefault) || p.equals(mezzPersonal) ? bytes("[integrations]\nshowKeyMappings = true\n[advanced]\ndiscoveryLogging = WARNINGS\n") : null,
+            "a".repeat(64));
+        require(new String(missingKeyMezz.outputs().get(mezzDefault), StandardCharsets.UTF_8)
+            .contains("enableNativeConfigDiscovery=false\n[advanced]"), "Insert INI key into correct existing section");
+        for (String invalid : List.of(
+                "[integrations]\nenableNativeConfigDiscovery = MAYBE\n",
+                "[integrations]\nenableNativeConfigDiscovery = true\nenableNativeConfigDiscovery = false\n",
+                "[integrations]\nx = true\n[integrations]\ny = false\n",
+                "[integrations]\nenableNativeConfigDiscovery = true\ninvalid statement\n")) {
+            refuses("", () -> ConfigPolicy.preview(mezzPolicy, context,
+                p -> p.equals(mezzPersonal) ? bytes(invalid) : null, "a".repeat(64)));
+        }
+        var mezzServer = ConfigPolicy.preview(mezzPolicy,
+            new ConfigPolicy.Context(ReleaseTarget.SERVER, false, "custom-world"), server::get, "a".repeat(64));
+        require(!mezzServer.observed().containsKey(mezzDefault) && !mezzServer.observed().containsKey(mezzPersonal),
+            "Dedicated policy never reads or writes either client INI");
+        refuses("confined", () -> ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
+            + mezzRule.replace(mezzDefault, "config/unrelated.ini"))));
+        refuses("only disables", () -> ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
+            + mezzRule.replace(mezzValue, b64("[integrations]\nenableNativeConfigDiscovery = true\n")))));
     }
     static void backup(Path base) throws Exception {
         Path server = Files.createDirectory(base.resolve("server"));

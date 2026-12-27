@@ -10,9 +10,10 @@
   "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
   "patcher_feedback_authorship": "Original Materie/AI-assisted controller/UI feedback and public synthetic regression tests, 2026-12-08; MIT; no upstream implementation/resources copied.",
   "local_launch_authorship": "Original Materie/AI-assisted client-only explicit local-payload launch warning and two-hook one-launch consent, 2026-12-20; owner-approved unreleased behavior change. No upstream code copied; no dependency or published checksum changes.",
+  "client_startup_authorship": "Original Materie/AI-assisted bounded MezzConfig GUI INI boolean merge, 2026-12-27; MIT. Only client default/personal native-discovery=false rules admitted; unrelated bytes preserved. No upstream implementation copied.",
   "documentation_current_sha256": {
     "BOOTSTRAP.md": "8a05c56851e7bc573466674f936da0fe197ccd88e5222937718a1c4adfd491df",
-    "CONFIG-POLICY.md": "d6bea79c7f194bf455777f7935a93b9d0a3284dc7bda8da2e0a8ca3a9a0ca0cc",
+    "CONFIG-POLICY.md": "bc016afa0b66903a72505c91837ed318bf6c85b6de893306017b1f8a28027e48",
     "INSTALL-STATE.md": "e2580c9a7013b9a3aed2c5b4c6a6ff80eef2d9cd44088c0a43c1826d60b7c506",
     "PRISM-ONBOARDING.md": "9d40849a62adf6d706d5853e63f7cf56a2ba74a8ce23a4b39e703130cf7e37f1",
     "COMPANION-CONTROLLER.md": "e5923dcbfdef3d263fb22bb8f33c2567e28de1a657ac69c7c3cdd861ceb175e0",
@@ -122,7 +123,7 @@
   "java_source_sha256": {
     "CompanionController.java": "de5649166dc0c478ea9fd068125be4208e1c3b16f1caed889bb690331ad63185",
     "CompanionWindow.java": "37eb9582c1c0aa55fe9a8a3664a2c4f53ae95593aa0b9cdac7b99681aca67cce",
-    "ConfigPolicy.java": "7ad4fbc4755d52bda3b96d6daf4f74bf1f44c15706928f160bc22da04458cf0b",
+    "ConfigPolicy.java": "123fd81de3dfb806ef18f80e7121d0d0ae55d293da5b9cbfe280aa7dacdc34ca",
     "EntryBootstrap.java": "83cc666cae0e532fe2c87e0969432cd471d70980ab28c152e51f094d5fd21024",
     "InstallState.java": "83e0023a0f25c9c47137838886749d040c742a9f20ae1af91300d4ba96e4bff8",
     "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
@@ -134,7 +135,7 @@
     "ReleaseTransport.java": "b4e451534e5d7c14aec92837cd597cef56c6b4873931103c7d36725c3cc3da7f",
     "RequiredOptions.java": "a7e756f1cfbe40e3aad1394c6bd4b7f52a122a0e2feeafd42786d8784c0edcb0",
     "RequiredProperties.java": "0e48973b00cd347353de1335d6ac337f67bd3b0c3d5eadd85c03190762791a6a",
-    "RequiredToml.java": "a6175a71dfe5de8f54ab742ddd6f039e5ccee33378c7a195c9e9af34cee58396",
+    "RequiredToml.java": "80dd046221e8070e047d753d6c88869d3ce93d9e00a12978b0a60a3c612632c6",
     "ServerAdoption.java": "b680aa75fb6e5b12a3d73b4f90468c2a989e5a562e63e09ce16271d8658d0b2a",
     "ServerBackup.java": "54dad17ff64e923a7a8acd235b1c91e8bee89abcce8da2c458841add08bcba8b",
     "ServerEntry.java": "809ea12b39d9731ae83459c71a0d87aabd1af7d96b6aa8a1d6bc8869a74ae496",
@@ -144,5 +145,5 @@
   "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
   "tuning_authorship": "Original Materie/AI-assisted changes, 2026-12-06; MIT; measured interface identifiers only",
   "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
-  "updater_jar_sha256": "9831f9a0c88f97b67d36cd22ea269f930287a3e41c50f13a6a7fe2c0d906389f"
+  "updater_jar_sha256": "0dfe77593a37fce51151f9c65d542f6e6ea6a75530b9e10f6b0d8ecd4218bac5"
 }

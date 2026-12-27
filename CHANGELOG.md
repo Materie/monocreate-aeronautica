@@ -9,6 +9,15 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+## [1.2.9] — 2026-12-27 — Client startup hotfix
+
+### Fixed
+
+- Disable MezzConfig GUI's native-config discovery to prevent a client startup
+  crash. JEI's in-game configuration remains available.
+- Apply the workaround to pack defaults and saved GUI preferences while
+  preserving unrelated settings. No mod upgrades or server patch are required.
+
 ## [1.2.8] — 2026-12-27 — Client quality of life
 
 ### Added

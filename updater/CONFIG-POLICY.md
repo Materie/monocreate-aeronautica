@@ -55,6 +55,10 @@ role|mode|relative-path|format|desired-base64-or--|retired-keys-base64-or--|know
   including empty, malformed or customized content.
 - Format `toml`, `properties`, or opaque `bytes`; mixed cannot use opaque bytes.
   Whole owned/seed content is exact target bytes, not a serializer.
+- Format `mezz-ini` is a narrowly scoped client-only boolean merge for the two
+  MezzConfig GUI default/personal files. It only permits
+  `integrations.enableNativeConfigDiscovery=false`, with no retirement. This
+  extension is delivered with the exact pinned updater, not older runtimes.
 - Base64 is canonical unpadded URL-safe base64. `-` means absence, not empty bytes;
   an empty pipe-delimited base64 field represents an empty file/document.
 - Hashes are unique lowercase SHA-256, comma separated. Mixed/seed have no hashes.
@@ -112,6 +116,12 @@ WorldOptions, EULA, JVM/memory/launch settings, gamerules or world resources.
   Required types must match exactly (integer is not floating point). Root-key
   insertion is explicitly handled before tables. Retirement removes only parsed
   statements, retaining separate and inline comments and unrelated raw bytes.
+- MezzConfig INI: reuses the section/key source-span mapping, keeping unrelated
+  single-line enums, ranges and lists as opaque tokens rather than parsing them
+  as TOML. Changes only the named boolean in pack defaults and saved preferences;
+  creates minimal missing documents/tables. Duplicate sections/keys, invalid
+  UTF-8, controls, ambiguous syntax and a non-boolean target value refuse.
+  Other text bytes, comments and line endings are preserved.
 - Properties: original bounded Reader-properties mapper, standard-library Reader
   oracle, decoded-key duplicate detection, single natural line only. UTF-8 helper
   files; server UTF-8 with explicit Latin-1 fallback. No continuations/BOM. Existing

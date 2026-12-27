@@ -1,35 +1,23 @@
-# 1.2.8 — Client quality of life
-
-## Added
-
-- [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) 26.6.0 and
-  [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) 1.47.0 by xaero96,
-  sourced from Modrinth. Both are client-only additions to this pack.
-- MezzConfig GUI 0.5.5 (upstream beta) for editing JEI settings in game,
-  using the existing MezzConfig library.
+# 1.2.9 — Client startup hotfix
 
 ## Fixed
 
-- Disable Distant Horizons' startup update checker and silent updates.
-  The pack manages mod versions; other personal DH settings are preserved.
-
-## Changed
-
-- Clients with locally changed or removed pack files can explicitly choose
-  **Launch anyway** after a warning. This does not repair files, accept an
-  update, or bypass interrupted-update, recovery, launcher or receipt checks.
+- Fix the client startup crash introduced in 1.2.8 by disabling MezzConfig GUI's
+  automatic discovery of other mods' native configs. JEI's in-game configuration
+  remains available.
+- Apply the workaround to pack defaults and saved GUI preferences, preserving
+  unrelated settings. Native-config discovery stays disabled while this
+  compatibility workaround is required.
 
 ## Updating
 
-**No server patch is needed.** Update your client through the normal pack
-updater. Current bootstrap-based Prism entries also receive the matching
-updater when startup checking is enabled; no manual JAR replacement is needed.
-Older entries retain their documented entry-refresh route.
+**Client-only hotfix; no server patch is needed.** Accept the update through the
+normal pack updater. No manual config edit or mod replacement is required.
 
-Dedicated-server mods, recipes and loader are unchanged. Distant Horizons
-remains at 3.4.0 on both sides; its 3.5.0 upgrade and AE2 Utility (which requires
-both client and server) are deferred to a later coordinated patch.
+Mod versions, maps, recipes, server files and Distant Horizons' update policy
+are unchanged from 1.2.8.
 
-Automated regression and packaging checks passed. Pre-release in-game smoke
-testing is explicitly deferred by the owner in favor of testing after
-publication; no live gameplay result is claimed.
+The owner verified that the local workaround reaches the main menu, joins the
+unchanged server and opens JEI's configuration screen. Automated delivery and
+policy regression results are recorded separately; this is not a claim of
+exhaustive gameplay testing.
