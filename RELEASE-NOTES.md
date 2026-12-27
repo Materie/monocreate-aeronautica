@@ -1,25 +1,35 @@
-# 1.2.7 — Clearer patcher feedback
+# 1.2.8 — Client quality of life
+
+## Added
+
+- [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) 26.6.0 and
+  [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) 1.47.0 by xaero96,
+  sourced from Modrinth. Both are client-only additions to this pack.
+- MezzConfig GUI 0.5.5 (upstream beta) for editing JEI settings in game,
+  using the existing MezzConfig library.
 
 ## Fixed
 
-- Show a discovered release immediately, then explain that compatibility and
-  release-file verification are still in progress. Update is enabled only after
-  verification succeeds; unchanged Play remains available where eligible.
-- Keep the target version visible while installing an accepted update.
-- Use matching short release IDs, such as `v1.2.6` and `v1.2.7`, in both version cards.
+- Disable Distant Horizons' startup update checker and silent updates.
+  The pack manages mod versions; other personal DH settings are preserved.
+
+## Changed
+
+- Clients with locally changed or removed pack files can explicitly choose
+  **Launch anyway** after a warning. This does not repair files, accept an
+  update, or bypass interrupted-update, recovery, launcher or receipt checks.
 
 ## Updating
 
-**Patcher-only fixes.** With startup checking enabled, current bootstrap-based
-Prism instances pick up the new patcher when launched normally. No reinstall,
-reimport or manual JAR replacement is needed. Disabled checking also disables
-automatic patcher refresh; enable it and relaunch if necessary.
+**No server patch is needed.** Update your client through the normal pack
+updater. Current bootstrap-based Prism entries also receive the matching
+updater when startup checking is enabled; no manual JAR replacement is needed.
+Older entries retain their documented entry-refresh route.
 
-Mods, recipes, settings, launcher hooks and client/server payloads are unchanged
-from 1.2.6. Existing servers need no upgrade. Fresh setup bundles include the
-matching rebuilt patcher and source. Older installations without the current
-bootstrap still need their documented entry-refresh procedure.
+Dedicated-server mods, recipes and loader are unchanged. Distant Horizons
+remains at 3.4.0 on both sides; its 3.5.0 upgrade and AE2 Utility (which requires
+both client and server) are deferred to a later coordinated patch.
 
-The underlying release downloads and verification are unchanged; this improves
-feedback, not download speed. Validation covers automated controller regressions,
-packaging, matching-source rebuild and the bootstrap update path, not live gameplay.
+Automated regression and packaging checks passed. Pre-release in-game smoke
+testing is explicitly deferred by the owner in favor of testing after
+publication; no live gameplay result is claimed.

@@ -22,7 +22,8 @@ public final class BackendProbe {
         "v1.2.3", "93dfb2cf637da9403f39a1d5e19259023e5c446a1307d33715474212eb57d0a2",
         "v1.2.4", "a3e290c6b2161f599779380e920afa937b149074d91197a9fe466c2ad76a7b0e",
         "v1.2.5", "9c2f8af515d0081408e9971dc6cdb9327d4099f206080b5434c58c78dbc644b7",
-        "v1.2.6", "4123826ec4413f69b180ce3099bcab4d47f8fd8d3cbc6e3134759771359e3075");
+         "v1.2.6", "4123826ec4413f69b180ce3099bcab4d47f8fd8d3cbc6e3134759771359e3075");
+    static final String V127 = "4771dc822f41a30b15e96d8013b4c45180c7ba0a1c7770fe36aa25c0669dada5";
     static final ReleaseTarget.Capabilities CAPS = new ReleaseTarget.Capabilities(
         1, 21, Set.of(1), Set.of(1), Set.of("payloads", ConfigPolicy.OPERATION),
         Set.of(1), Set.of("fixture"), Set.of("fixture"), Set.of("fixture"));
@@ -152,17 +153,22 @@ public final class BackendProbe {
     }
     static void admission(Path base, Path publishedEnvelope) throws Exception {
         var published = ReleaseTarget.inspect(Files.readAllBytes(publishedEnvelope));
-        var expected = new TreeSet<>(STARTS.keySet()); expected.addAll(Set.of("empty", "same-target"));
+        var starts = new TreeMap<>(STARTS);
+        if (!published.value("release").equals("v1.2.7")) starts.put("v1.2.7", V127);
+        var expected = new TreeSet<>(starts.keySet()); expected.addAll(Set.of("empty", "same-target"));
         require(new TreeSet<>(List.of(published.value("starts").split(","))).equals(expected), "Published start inventory");
-        STARTS.forEach((name, pin) -> require(pin.equals(published.value("start." + name)), "Published predecessor pin " + name));
+        starts.forEach((name, pin) -> require(pin.equals(published.value("start." + name)), "Published predecessor pin " + name));
         var next = new Fixture("synthetic-next");
+        next.envelope.put("starts", "empty,same-target," + String.join(",", starts.keySet()));
+        starts.forEach((name, pin) -> next.envelope.put("start." + name, pin));
+        next.seal();
         for (String role : List.of(CLIENT, SERVER)) {
             Path root = Files.createDirectory(base.resolve(role));
             seed(root, role);
             put(root, "config/personal.txt", bytes("personal configuration\n"));
             Path world = Files.createDirectory(root.resolve("world"));
             Path backups = Files.createDirectory(base.resolve(role + "-backups"));
-            for (var row : new TreeMap<>(STARTS).entrySet()) {
+            for (var row : starts.entrySet()) {
                 identity(root, role, row.getKey(), row.getValue());
                 var adapter = new Adapter(next, role);
                 require(next.prepare(root, role, row.getKey(), adapter).action().equals("update"), "Supported predecessor " + row);

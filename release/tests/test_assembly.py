@@ -177,8 +177,9 @@ class AssemblyIntegration(unittest.TestCase):
             published = {p.name: p.read_bytes() for p in (cache / "v1.2.7").iterdir()}
             delivery = unzip(assets["delivery-source.zip"])
             current = unzip(assets["release-files.zip"])
+            release = json.loads(delivery["release/release.json"])["release"]
             self.assertEqual(delivery["MODLIST.md"], mod_list.render(delivery))
-            self.assertEqual(current["MODLIST.md"], mod_list.render(delivery, release="v1.2.7"))
+            self.assertEqual(current["MODLIST.md"], mod_list.render(delivery, release=release))
             self.assertIn(b"](MODLIST.md)", current["README.md"])
             def archive(files):
                 buffer = io.BytesIO()
@@ -287,7 +288,7 @@ class AssemblyIntegration(unittest.TestCase):
             subprocess.run([str(jdk / "bin" / ("java" + suffix)), "-cp",
                             os.pathsep.join(map(str, (classes, jar))),
                             "dev.materie.monocreate.setup.BootstrapProbe",
-                            str(stage), str(stage / "release-assets"), str(root / "bootstrap"), "v1.2.7"],
+                             str(stage), str(stage / "release-assets"), str(root / "bootstrap"), release],
                            check=True)
             for name, arguments in (
                     ("AssemblyProbe", [str(stage / "candidate")]),

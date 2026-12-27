@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pack_source as source
+import client_qol
 
 
 class PackSourceTests(unittest.TestCase):
@@ -21,6 +22,24 @@ class PackSourceTests(unittest.TestCase):
             source.graph(tree)
             self.assertEqual(tree, source.refreshed(tree))
             self.assertFalse(any(n.endswith((".jar", ".zip")) for n in tree))
+            rows = tree["payloads.tsv"].decode().splitlines()
+            self.assertEqual(rows, sorted(rows), "Canonical installed payload order")
+
+    def test_exact_client_qol_additions_and_policy(self):
+        server = source.read_tree(source.ROOT / "pack/dedicated-server")
+        for name, raw in client_qol.definitions().items():
+            self.assertEqual(self.tree[name], raw)
+            self.assertNotIn(name, server)
+            self.assertEqual(tomllib.loads(raw.decode())["side"], "client")
+        policy = (source.ROOT / "pack/selected-policy.mca").read_bytes()
+        self.assertEqual(policy.count(client_qol.POLICY_ADDITION), 1)
+        self.assertEqual(tomllib.loads(client_qol.DH_SETTINGS.decode()), {
+            "client": {"advanced": {"autoUpdater": {
+                "enableAutoUpdater": False, "enableSilentUpdates": False}}}})
+        for role in source.ROLES:
+            tree = source.read_tree(source.ROOT / "pack" / role)
+            self.assertIn(b'DistantHorizons-3.4.0-', tree["mods/distanthorizons.pw.toml"])
+            self.assertFalse(any("ae2utility" in n for n in tree))
 
     def test_generated_scripts_match_authored_sources(self):
         for name, raw in source.generated_scripts().items():
@@ -93,6 +112,21 @@ class BaselineComparisonTests(unittest.TestCase):
         with patch.object(source, "baseline", return_value=self.archive), \
                 patch.object(source, "read_tree", side_effect=changed), \
                 self.assertRaisesRegex(ValueError, "Baseline source changed"):
+            source.compare(self.cache)
+
+    def test_changed_qol_provider_is_refused_even_with_valid_closure(self):
+        original = source.read_tree
+        def changed(path):
+            tree = original(path)
+            if path.name == "client-integrated":
+                name = "mods/xaeros-minimap.pw.toml"
+                tree[name] = tree[name].replace(b'irjR7dHk', b'other-id')
+                tree = source.refreshed(tree)
+                source.graph(tree)
+            return tree
+        with patch.object(source, "baseline", return_value=self.archive), \
+                patch.object(source, "read_tree", side_effect=changed), \
+                self.assertRaisesRegex(ValueError, "Reviewed client addition changed"):
             source.compare(self.cache)
 
     def test_policy_drift_is_refused(self):

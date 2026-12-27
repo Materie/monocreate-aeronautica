@@ -9,16 +9,15 @@ Independent reproducibility qualification is documented below.
 
 Edit `release/release.json` **before** taking a snapshot: enclosing release,
 display name, stable/testing preset and updater version are centralized there.
-The default reconstructs the current `v1.2.7` identity for comparison only; it
-does not authorize replacing that published release. Future candidates need their
+The current identity is `v1.2.8`; never replace the already published `v1.2.7`
+comparison baseline. Future candidates need their
 own reviewed identity. Historical role names/versions remain intentionally
 unchanged, independently of the enclosing release.
 
-The current updater source additionally contains the owner-approved, **unreleased**
+The current updater source additionally contains the owner-approved v1.2.8
 local-file **Launch anyway** warning. Its newly pinned runtime/source are not the
-published v1.2.7 updater. The default v1.2.7 build is therefore only a local
-comparison build, not byte-exact historical updater reproduction or an uploadable
-replacement. Assign a new reviewed release/updater identity before publication.
+published v1.2.7 updater. Builds are not byte-exact historical updater
+reproduction or uploadable replacements for v1.2.7.
 No dependency or pack version change is needed to compile/test the updater locally:
 `python -B updater/build.py --jdk "<JDK 21>" --output "<NEW external directory>"`.
 Do not drop that JAR into a bootstrap-managed entry without pairing source/pins;
@@ -100,8 +99,12 @@ packwiz. Each metafile retains its exact download hash, URL/provider IDs and
 role membership. `release/inputs/payloads.json` supplements those definitions with
 reviewed SHA-256/size/locator pins required by the updater descriptor. It is keyed
 by the **whole metafile's SHA-256**; changing metadata cannot accidentally reuse
-another dependency's pin. Missing or unused pins fail. These pins were imported
-from the verified baseline, not measured from arbitrary newly downloaded bytes.
+another dependency's pin. Missing or unused pins fail. Baseline pins were imported
+from the verified published baseline. The three v1.2.8 client QoL additions
+are recorded in `release/client_qol.py`: their SHA-256/sizes were measured only
+after verifying the exact Modrinth artifacts against their pinned SHA-512 hashes.
+Both baseline comparison gates admit only those exact additions and the client
+DH updater-policy rule; dedicated payloads remain unchanged.
 They are not proof that every remote payload is still downloadable.
 
 `curseforge:<project>:<file>` stays a provider metadata locator, never a guessed
@@ -130,7 +133,7 @@ assembly nor this task claims a full payload acquisition/install.
   are exported. `prism-provenance.json` preserves historical authorship, while
   its current member hash list/status are generated.
 - The updater and fresh bootstrap are rebuilt from the same exported LF source.
-  The unreleased client-only local-file launch warning is the approved runtime
+  The v1.2.8 client-only local-file launch warning is the approved runtime
   change; bootstrap protocol, hooks, update consent, checking preference,
   settings/recovery rules and stock tools remain unchanged. Runtime hash and Java source hashes must
   match `updater/PROVENANCE.json`. No automatic provenance repinning is provided.
@@ -178,9 +181,10 @@ python -B release/verify_assembly.py --stage "<stage>" --cache "<baseline regres
 python -B release/check.py --cache "<baseline regression cache>" --jdk "<pinned JDK directory>"
 ```
 
-The first command is the task-07 comparison gate for the default reconstruction,
+The first command is the bounded v1.2.7-baseline comparison gate for this release,
 not a generic future gameplay-change approval. It checks the fixed baseline
-asset inventory, unchanged installed identities/provider definitions/policy,
+asset inventory, unchanged baseline installed identities/provider definitions,
+the three exact client additions and DH policy rule,
 complete descriptor reachability, all bundled hashes, setup hooks/source pairing
 and exact corresponding sources. `test_assembly.py` is mandatory in the routine
 suite, builds with only the fourteen cache objects (no predecessor archives), and
@@ -220,7 +224,7 @@ The three builds are intentionally not added to every push/PR.
 The routine local command still mandates one complete build, independently corrupted archive
 fixtures, source/export checks, and `AssemblyProbe.java`. The latter exercises
 the generated full descriptor topology and all bundled bytes through the public
-resolver for both roles, replacing all 462 external bodies/hash/size fields
+resolver for both roles, replacing all 465 external bodies/hash/size fields
 explicitly with tiny original test fixtures. It checks every declared predecessor,
 wrong pins and unsupported starts; the unmodified target must refuse unavailable
 official payloads. The existing synthetic update/recovery suite also runs against
@@ -237,7 +241,7 @@ Expected differences versus published v1.2.7:
 - Full source and pack-customization source archives reflect current source/docs;
   the scoped pack source allowlist is not expanded. Updater source ZIP stays exact
   when its allowlisted source is unchanged; runtime stays provenance-pinned.
-  The unreleased launch-warning revision changes exactly five production Java
+   The launch-warning revision changes exactly five production Java
   sources (controller, window, installed state, tool-maintenance gate and Prism
   entry). Verification now requires that exact delta and the new runtime/source
   pins rather than claiming that updater bytes still match the old release.
@@ -251,7 +255,9 @@ Expected differences versus published v1.2.7:
   preserving authorship. ZIP
   serialization of the unchanged tool bundle is canonical, not inherited.
 
-No dependency/gameplay/settings-ownership change is intended. Full remote-payload
+The only mod/settings changes are the three client QoL additions and client DH
+updater-policy rule documented in `pack/README.md`. Dedicated mod payloads and
+gameplay recipes are unchanged. Full remote-payload
 verification and actual Prism/game/server/continuing-world trials remain separate
 from automated packaging proof. See [ACCEPTANCE.md](ACCEPTANCE.md) for recorded
 passes, owner-approved scope and unperformed/deferred scenarios. The owner chose

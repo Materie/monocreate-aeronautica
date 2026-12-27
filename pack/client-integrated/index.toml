@@ -771,6 +771,11 @@ hash = "ab4cef823874e3c5439658f71b41eed3a2e76a9b5b4938f5d024b1bd91205a89"
 metafile = true
 
 [[files]]
+file = "mods/mezzconfiggui.pw.toml"
+hash = "29091b6d1633df4f95bff6cda4556574e21fb576e1335c7e972657ac571bfd57"
+metafile = true
+
+[[files]]
 file = "mods/miners-delight.pw.toml"
 hash = "d54369193d68e32c9efe13eb4e5bb63cee5e04efaa94935e2da14c0388597d69"
 metafile = true
@@ -1153,6 +1158,16 @@ metafile = true
 [[files]]
 file = "mods/wild-crops.pw.toml"
 hash = "a84c60c7a23c59a1c5e624597d0d24c5a1efa9dae1c5e00f093b642d157a0842"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "02f889340fe2bd35c261eda6241339a43436d8bf223443917281db04f7a779b4"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "495841dbbe011b4d18da9b323bfc10938e396df9e3ee602326c62a1d4c153590"
 metafile = true
 
 [[files]]

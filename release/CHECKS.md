@@ -25,7 +25,7 @@ gh release download v1.2.7 --repo Materie/monocreate-aeronautica --dir "<cache>/
 ```
 
 The runner verifies both checksum-file pins and every asset against
-[`SHA256SUMS`](../SHA256SUMS) and
+[`baseline-v1.2.7.sha256`](baseline-v1.2.7.sha256) and
 [`baseline-v1.2.6.sha256`](baseline-v1.2.6.sha256) before executing tools.
 Matching publisher checksums establishes consistency, not independent trust.
 No private fixtures are required. Also acquire the three public test-only JARs

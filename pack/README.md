@@ -9,8 +9,8 @@ overlay based on published v1.2.5, without changing server files or the updater.
 
 ## Complete role definitions
 
-`client-integrated/` and `dedicated-server/` describe the verified v1.2.7 pack,
-not a dependency refresh. Each role has its own complete `pack.toml`,
+`client-integrated/` and `dedicated-server/` start from the verified v1.2.7 pack,
+with the exact v1.2.8 client QoL additions documented below. Each role has its own complete `pack.toml`,
 `index.toml`, exact dependency metafiles, scripts and `payloads.tsv`. Role
 membership is explicit; do not derive server membership from a mod's `side`.
 Historical pack names and versions are deliberately preserved (client v1.2.6,
@@ -40,6 +40,35 @@ the updater source; it lacks this pack's BetterF3 rule and is not the editable
 full-pack policy. This is source, not an installation.
 
 ## Editable versus generated
+
+### v1.2.8 client QoL delta
+
+The client graph now adds Xaero's Minimap 26.6.0, Xaero's World Map 1.47.0
+and MezzConfig GUI 0.5.5 (upstream beta), all from Modrinth for NeoForge 1.21.1.
+The maps bundle XaeroLib 1.7.3. GUI 0.5.5 requires MezzConfig >=0.6.3 and uses
+the existing 0.6.11; GUI 0.7.1 would require a separate library compatibility
+review. Dedicated-server graph bytes and all existing dependencies are unchanged.
+
+`selected-policy.mca` adds a client-only **mixed** TOML rule for
+`config/DistantHorizons.toml`, setting
+`client.advanced.autoUpdater.enableAutoUpdater` and `enableSilentUpdates` to
+false on fresh installs and updates. Other DH settings remain player-owned.
+Do not put the entire DH configuration into the managed payload graph.
+
+`release/client_qol.py` records the exact reviewed additions. The baseline
+comparison removes only these exact definitions/payload rows before applying
+all existing baseline assertions; it permits only the exact added DH policy rule.
+No published baseline/checksum expectations are regenerated.
+
+DH 3.5.0 (available 2026-12-27) is deferred to a coordinated client/server patch;
+both roles retain 3.4.0 rather than assuming cross-version LOD compatibility.
+[AE2 Utility](https://modrinth.com/mod/ae2utility) 1.8.1 declares client **and**
+server required and is likewise deferred. This patch needs no server install.
+
+Pending in-game checks: join an unchanged server, open both maps/create a
+waypoint, edit JEI settings through the GUI without restarting, and confirm no
+DH update prompt after updating an existing config that had checking enabled.
+Automated graph/policy checks do not claim those runtime results.
 
 - Root [`MODLIST.md`](../MODLIST.md) is a generated, browsable development-checkout
   inventory, not another editable manifest. After reviewed definition/index changes,

@@ -8,6 +8,7 @@ import tomllib
 from check import verified_assets
 from verify import fields, sha, unzip, verify_exports
 import pack_source
+import client_qol
 from verify_contract import verify_graphs, fields as strict_fields
 
 # Independent documentation contract, not read from the builder/export mapping.
@@ -23,7 +24,7 @@ SETUP_DOCUMENTS = CURRENT_DOCUMENTS | {
 ROOT_GUIDES = {
     "BOOTSTRAP.md", "CHANGELOG.md", "CLIENT-RELOCATION.md", "DISTRIBUTION.md", "ENTRY-REFRESH.md",
     "INSTALL.md", "LICENSE-RELEASE-NOTES.txt", "PACK-FIXES.md", "README.md",
-    "RECOVERY-SUPPORT.md", "RELEASING.md", "SERVER.md", "STREAMS.md",
+    "RECOVERY-SUPPORT.md", "RELEASING.md", "RELEASE-NOTES.md", "SERVER.md", "STREAMS.md",
     "TESTING-CANDIDATE.md", "UPDATE-SUCCESSOR.md",
 }
 
@@ -120,12 +121,24 @@ def verify_archives(assets, baseline):
         graph = {n[len(role) + 1:]: b for n, b in current.items() if n.startswith(role + "/")}
         before = {n[len(role) + 1:]: b for n, b in old.items() if n.startswith(role + "/")}
         payloads = pack_source.graph(graph)[1]
-        assert payloads == pack_source.graph(before)[1]
+        expected_payloads = pack_source.graph(before)[1]
+        if role == "client-integrated":
+            for _, _, _, _, filename, digest in client_qol.MODS:
+                expected_payloads["mods/" + filename] = ("sha512", digest)
+            for name, raw in client_qol.definitions().items():
+                assert graph[name] == raw, name
+        assert payloads == expected_payloads
         payload_counts[role] = len(payloads)
         assert graph == {n[len("pack/" + role) + 1:]: b for n, b in delivery.items()
                          if n.startswith("pack/" + role + "/")}
         for name, raw in before.items():
-            if name not in ("index.toml", "pack.toml") and not name.endswith((".jar", ".zip")):
+            if name == "payloads.tsv" and role == "client-integrated":
+                remaining = graph[name].splitlines(keepends=True)
+                for row in client_qol.payload_rows():
+                    assert remaining.count(row) == 1
+                    remaining.remove(row)
+                assert b"".join(remaining) == raw
+            elif name not in ("index.toml", "pack.toml") and not name.endswith((".jar", ".zip")):
                 assert graph[name] == raw, name
         old_pack, new_pack = (tomllib.loads(g["pack.toml"].decode()) for g in (before, graph))
         old_pack["index"]["hash"] = new_pack["index"]["hash"]
@@ -149,8 +162,11 @@ def verify_archives(assets, baseline):
                            and r[3] == role and r[4] == str(len(raw)) and r[5] != "release"]
                 assert len(matches) == 1, n
                 converted.add(external(matches[0]))
-    assert actual == original | converted
-    assert current["selected-policy.mca"] == old["selected-policy.mca"]
+    additions = {(p["sha256"], "payload", "client-integrated", str(p["bytes"]), p["locator"])
+                 for p in client_qol.binary_inputs().values()}
+    assert actual == original | converted | additions
+    assert current["selected-policy.mca"] == old["selected-policy.mca"].replace(
+        b"profile=selected-tuning-v1\n", b"profile=selected-tuning-v1\n" + client_qol.POLICY_ADDITION)
     for name, source in {
         "MAINTENANCE.txt": "updater/MAINTENANCE.txt", "TUNING.md": "updater/TUNING.md",
         "SERVER-ENTRY.md": "updater/SERVER-ENTRY.md", "update-server.cmd": "updater/update-server.cmd",
@@ -160,7 +176,8 @@ def verify_archives(assets, baseline):
         assert current[name] == delivery[source], name
     unchanged_non_graph = set(old) & set(current) - {
         "target.mca", "envelope.mca", "graph-files.tsv", "MAINTENANCE.txt", "TUNING.md",
-        "updater.jar", "sources/updater-source.zip", "sources/pack-customization-source.zip"} - ROOT_GUIDES
+        "updater.jar", "selected-policy.mca",
+        "sources/updater-source.zip", "sources/pack-customization-source.zip"} - ROOT_GUIDES
     for name in ROOT_GUIDES:
         require(current[name] == delivery[name], "Root guide differs from canonical source: " + name)
     for n in unchanged_non_graph:
@@ -174,11 +191,19 @@ def verify_archives(assets, baseline):
     assert current["graph-files.tsv"] == "".join(f"{n}\tSHA-256\t{sha(current[n])}\n" for n in graph_paths).encode()
     envelope = fields(current["envelope.mca"])
     previous = fields(old["envelope.mca"])
-    assert {k: v for k, v in envelope.items() if k.startswith("start.")} == {
-        k: v for k, v in previous.items() if k.startswith("start.")}
-    assert envelope["starts"] == previous["starts"]
+    expected_starts = {k: v for k, v in previous.items() if k.startswith("start.")}
+    expected_inventory = previous["starts"]
+    if envelope["release"] != "v1.2.7":
+        expected_starts["start.v1.2.7"] = sha(old["target.mca"])
+        expected_inventory += ",v1.2.7"
+    assert {k: v for k, v in envelope.items() if k.startswith("start.")} == expected_starts
+    assert envelope["starts"] == expected_inventory
+    config = json.loads(delivery["release/release.json"])
+    assert envelope["release"] == config["release"]
+    assert envelope["display"] == config["display"] and envelope["updater"] == config["updater"]
     assert envelope["descriptor-sha256"] == sha(current["target.mca"])
     channel = fields(assets["channel.mca"])
+    assert channel["release"] == config["release"]
     assert channel["envelope-sha256"] == sha(current["envelope.mca"])
     tools = {n: raw for n, raw in current.items() if n.startswith(("tools/", "tool-notices/"))}
     require(unzip(assets["bundled-tools.zip"]) == tools, "Tool bundle membership/bytes mismatch")

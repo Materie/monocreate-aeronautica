@@ -1,4 +1,9 @@
 {
+  "02f889340fe2bd35c261eda6241339a43436d8bf223443917281db04f7a779b4": {
+    "bytes": 2186351,
+    "locator": "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar",
+    "sha256": "d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e"
+  },
   "0405d21ee92bfade1129eae1127140142ae3365bc367a03455fddeb44ee87d30": {
     "bytes": 586133,
     "locator": "https://cdn.modrinth.com/data/EEIwvQVo/versions/ahvrY85Y/tidal-towns-2.0.jar",
@@ -214,6 +219,11 @@
     "locator": "https://cdn.modrinth.com/data/4sP0LXxp/versions/NuOf2gZd/veinminer-enchant-2.14.1%2B1.21.1.jar",
     "sha256": "0e355b65713255c36cf47c583282189ff303c4fade45816c3077fcdc4572afb7"
   },
+  "29091b6d1633df4f95bff6cda4556574e21fb576e1335c7e972657ac571bfd57": {
+    "bytes": 741784,
+    "locator": "https://cdn.modrinth.com/data/BOHUKqOz/versions/uhiOElAu/mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.5.5.jar",
+    "sha256": "a8811c08b4283be65b9623d66776a45064ff7b5213295d5e3a31f1f3453b140f"
+  },
   "2912c17136a02205e4f7dd9ce105cb326dd4cf48da2b78bf1588c29d9238f8cb": {
     "bytes": 584734,
     "locator": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1IiqEQGl/architectury-13.0.11-neoforge.jar",
@@ -368,6 +378,11 @@
     "bytes": 180413,
     "locator": "https://cdn.modrinth.com/data/V7mbOBO4/versions/fLyIEPoj/createstockbridge-1.21.1-0.2.0.jar",
     "sha256": "e1ac644064fb9276d4aa529c2c3ff67ec4eb0e87b06f27f4c7cfeb1f38a0a613"
+  },
+  "495841dbbe011b4d18da9b323bfc10938e396df9e3ee602326c62a1d4c153590": {
+    "bytes": 1427078,
+    "locator": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+    "sha256": "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7"
   },
   "4afb28388e952e5fdd3550c35f848f63ba8fe89bf8056f27b88a1478e4cdb724": {
     "bytes": 413763,

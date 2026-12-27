@@ -11,6 +11,7 @@ import tomllib
 
 from build import inspect, members, safe
 from check import verified_assets
+import client_qol
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("client-integrated", "dedicated-server")
@@ -191,6 +192,29 @@ def compare(cache):
         prefix = role + "/"
         old = {n.removeprefix(prefix): raw for n, raw in archive.items() if n.startswith(prefix)}
         current = read_tree(ROOT / "pack" / role)
+        # Admit only the owner's exact client QoL additions. Keep every original
+        # baseline assertion below, including all server bytes and provider IDs.
+        additions = client_qol.definitions() if role == "client-integrated" else {}
+        for name, raw in additions.items():
+            require(current.get(name) == raw, "Reviewed client addition changed: " + name)
+        require(current == refreshed(current), role + ": index refresh drift")
+        comparison = dict(current)
+        for name in additions:
+            del comparison[name]
+        if additions:
+            entries = tomllib.loads(comparison["index.toml"].decode())["files"]
+            comparison["index.toml"] = ('hash-format = "sha256"\n' + "".join(
+                f'\n[[files]]\nfile = {json.dumps(e["file"])}\nhash = "{e["hash"]}"\n'
+                f'metafile = {str(e["metafile"]).lower()}\n'
+                for e in entries if e["file"] not in additions)).encode()
+            rows = comparison["payloads.tsv"].splitlines(keepends=True)
+            for row in client_qol.payload_rows():
+                require(rows.count(row) == 1, "Missing/duplicate reviewed client payload")
+                rows.remove(row)
+            comparison["payloads.tsv"] = b"".join(rows)
+            comparison = refreshed(comparison)
+        graph(current)
+        current = comparison
         old_pack, old_payload = graph(old)
         pack, payload = graph(current)
         require(payload == old_payload, role + ": installed payload identities changed")
@@ -222,10 +246,14 @@ def compare(cache):
         require(sorted(expected_entries, key=lambda e: e["file"]) ==
                 tomllib.loads(current["index.toml"].decode())["files"], role + ": unexplained index delta")
         require(current == refreshed(current), role + ": index refresh drift")
-        print(f"PASS {role}: {len(current)} source files, {len(payload)} identical installed payload identities")
+        print(f"PASS {role}: {len(current)} baseline source files, {len(payload)} unchanged baseline payload "
+              f"identities; {len(additions)} exact reviewed additions")
     for name, raw in generated_scripts().items():
         require((ROOT / "pack" / name).read_bytes() == raw, "Generated script drift: " + name)
-    require((ROOT / "pack/selected-policy.mca").read_bytes() == archive["selected-policy.mca"],
+    expected_policy = archive["selected-policy.mca"].replace(
+        b"profile=selected-tuning-v1\n",
+        b"profile=selected-tuning-v1\n" + client_qol.POLICY_ADDITION)
+    require((ROOT / "pack/selected-policy.mca").read_bytes() == expected_policy,
             "Selected settings policy changed")
     # Independently bind corresponding source archives to their already tracked hosted pins.
     for name, raw in archive.items():
@@ -233,7 +261,7 @@ def compare(cache):
             require(any(a["sha256"] == sha(raw) and a["bytes"] == len(raw) for a in hosted_assets()),
                     "Missing matching source obligation pin: " + name)
     print(f"PASS baseline comparison: {components} bundled occurrences replaced by exact hosted references; "
-          "all other definitions/scripts/policy and payload manifests unchanged")
+           "only exact client QoL additions and DH update policy admitted; all baseline content unchanged")
 
 
 def refresh():

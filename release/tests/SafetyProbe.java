@@ -77,6 +77,32 @@ public final class SafetyProbe {
         refuses("Duplicate", () -> ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
             + "file.a=shared|seed|config/custom.txt|bytes|eA|-|-\n"
             + "file.b=shared|seed|config/CUSTOM.txt|bytes|eA|-|-\n")));
+        var dhPolicy = ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
+            + "file.dh-updater=client-integrated|mixed|config/DistantHorizons.toml|toml|"
+            + "W2NsaWVudC5hZHZhbmNlZC5hdXRvVXBkYXRlcl0KZW5hYmxlQXV0b1VwZGF0ZXIgPSBmYWxzZQplbmFibGVTaWxlbnRVcGRhdGVzID0gZmFsc2UK|-|-\n"));
+        String dhPath = "config/DistantHorizons.toml";
+        byte[] personalDh = bytes("# personal DH settings\n[client.advanced.autoUpdater]\n"
+            + "enableAutoUpdater = true\n enableSilentUpdates = true\nupdateBranch = \"AUTO\"\n"
+            + "[client.advanced.graphics.quality]\nlodChunkRenderDistanceRadius = 192\n");
+        var dhPlan = ConfigPolicy.preview(dhPolicy, context,
+            p -> p.equals(dhPath) ? personalDh : null, "a".repeat(64));
+        byte[] updatedDh = dhPlan.outputs().get(dhPath);
+        var dhValues = RequiredToml.consumerValues(updatedDh);
+        require(Boolean.FALSE.equals(dhValues.get("client.advanced.autoUpdater.enableAutoUpdater"))
+            && Boolean.FALSE.equals(dhValues.get("client.advanced.autoUpdater.enableSilentUpdates")),
+            "DH update checks and silent installs disabled");
+        require(dhValues.get("client.advanced.graphics.quality.lodChunkRenderDistanceRadius").equals(192L)
+            && dhValues.get("client.advanced.autoUpdater.updateBranch").equals("AUTO"),
+            "Preserve personal DH render distance and unrelated updater setting");
+        require(!ConfigPolicy.preview(dhPolicy, context, p -> p.equals(dhPath) ? updatedDh : null,
+            "a".repeat(64)).outputs().containsKey(dhPath), "DH enforcement idempotent");
+        require(ConfigPolicy.preview(dhPolicy, context, p -> null, "a".repeat(64))
+            .outputs().containsKey(dhPath), "Fresh DH settings created");
+        server.put("server.properties", bytes("generate-structures=false\nfunction-permission-level=4\n"));
+        var dhServer = ConfigPolicy.preview(dhPolicy,
+            new ConfigPolicy.Context(ReleaseTarget.SERVER, false, "custom-world"), server::get, "a".repeat(64));
+        require(!dhServer.observed().containsKey(dhPath) && !dhServer.outputs().containsKey(dhPath),
+            "Client DH policy never reads or writes dedicated config");
     }
     static void backup(Path base) throws Exception {
         Path server = Files.createDirectory(base.resolve("server"));

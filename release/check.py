@@ -12,7 +12,7 @@ import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINES = (("v1.2.7", ROOT / "SHA256SUMS",
+BASELINES = (("v1.2.7", ROOT / "release/baseline-v1.2.7.sha256",
               "168349ed36e9c8be2f4094e939e7521ccb21637ce1ecc98c1cbaf53feb8e06f0"),
              ("v1.2.6", ROOT / "release/baseline-v1.2.6.sha256",
               "76929275bd1cb735381fdfc0c1d2f6a9e5f0cd8480b16ff762b2092700ee0643"))

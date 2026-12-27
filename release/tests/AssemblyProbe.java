@@ -19,9 +19,22 @@ public final class AssemblyProbe {
         var descriptor = new TreeMap<>(ReleaseTarget.parse(originalDescriptor, "MCA-TARGET-1"));
         String release = envelope.get("release");
         Map<String, byte[]> external = new TreeMap<>();
+        var qol = Map.of(
+            "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar",
+            "d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e|2186351",
+            "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+            "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7|1427078",
+            "https://cdn.modrinth.com/data/BOHUKqOz/versions/uhiOElAu/mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.5.5.jar",
+            "a8811c08b4283be65b9623d66776a45064ff7b5213295d5e3a31f1f3453b140f|741784");
+        Set<String> foundQol = new HashSet<>();
         for (String key : new ArrayList<>(descriptor.keySet())) if (key.startsWith("asset.")) {
             String[] row = descriptor.get(key).split("\\|", -1);
             if (!row[5].equals("release")) {
+                if (qol.containsKey(row[5])) {
+                    require(row[2].equals("payload") && row[3].equals(ReleaseTarget.CLIENT)
+                        && qol.get(row[5]).equals(row[1] + "|" + row[4]) && foundQol.add(row[5]),
+                        "Exact client-only QoL payload pin and membership");
+                }
                 byte[] fixture = bytes("Original task-08 synthetic payload: " + key + "\n");
                 external.put(row[0], fixture);
                 row[1] = ReleaseTarget.sha256(fixture);
@@ -29,7 +42,8 @@ public final class AssemblyProbe {
                 descriptor.put(key, String.join("|", row));
             }
         }
-        require(external.size() == 462, "Reviewed new external-row inventory");
+        require(foundQol.equals(qol.keySet()), "All three reviewed QoL additions present");
+        require(external.size() == 462 + 3, "Baseline plus three reviewed client external rows");
         byte[] syntheticDescriptor = BackendProbe.wire("MCA-TARGET-1", descriptor);
         envelope.put("descriptor-sha256", ReleaseTarget.sha256(syntheticDescriptor));
         byte[] syntheticEnvelope = BackendProbe.wire("MCA-ENVELOPE-1", envelope);
@@ -60,12 +74,14 @@ public final class AssemblyProbe {
                 }
                 var target = ReleaseTarget.resolve(offer, role, caps, source);
                 var starts = new TreeSet<>(List.of(envelope.get("starts").split(",")));
-                var expected = new TreeSet<>(BackendProbe.STARTS.keySet());
+                var expectedPins = new TreeMap<>(BackendProbe.STARTS);
+                if (!release.equals("v1.2.7")) expectedPins.put("v1.2.7", BackendProbe.V127);
+                var expected = new TreeSet<>(expectedPins.keySet());
                 expected.addAll(Set.of("empty", "same-target"));
                 require(starts.equals(expected), "Exact supported-start inventory for generated release");
                 target.supportsStart("empty", "-");
                 target.supportsStart("same-target", target.identity().descriptorHash());
-                for (var start : BackendProbe.STARTS.entrySet()) {
+                for (var start : expectedPins.entrySet()) {
                     require(start.getValue().equals(envelope.get("start." + start.getKey())), "Exact start pin");
                     target.supportsStart(start.getKey(), start.getValue());
                     refuses("starting-state identity mismatch",
@@ -74,7 +90,7 @@ public final class AssemblyProbe {
                 refuses("unsupported starting state", () -> target.supportsStart("unsupported", "0".repeat(64)));
             }
         }
-        System.out.println("PASS generated both-role topology/bundled bytes with 462 explicitly synthetic external payloads, "
+        System.out.println("PASS generated both-role topology/bundled bytes with 465 explicitly synthetic external payloads, "
             + "all exact predecessor admissions and mismatch refusals; real missing external inputs fail closed. "
             + "NOT full official-payload resolution or installation.");
     }

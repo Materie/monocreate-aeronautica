@@ -9,6 +9,26 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+## [1.2.8] — 2026-12-27 — Client quality of life
+
+### Added
+
+- Client-only [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap)
+  26.6.0 and [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map)
+  1.47.0 by xaero96, sourced from Modrinth.
+- MezzConfig GUI 0.5.5 (beta), compatible with the existing MezzConfig 0.6.11,
+  for in-game JEI configuration.
+
+### Fixed
+
+- Disable Distant Horizons' startup update checker and silent updates through
+  client settings policy, preserving other DH settings. Mod versions remain
+  managed by the pack. No dedicated-server patch is needed for these changes.
+
+DH remains at 3.4.0 on both sides; defer the available 3.5.0 upgrade to a
+coordinated server patch. AE2 Utility 1.8.1 requires both client and server and
+is also deferred.
+
 ### Changed
 
 - Clients with locally changed or removed pack files can explicitly choose

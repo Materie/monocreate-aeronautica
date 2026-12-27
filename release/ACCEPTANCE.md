@@ -9,6 +9,17 @@ explicit owner approval and justification.
 
 ## Proportionate scope
 
+### v1.2.8 publication decision — 2026-12-27
+
+The owner explicitly approved publishing v1.2.8 to stable on GitHub with the
+client map/GUI additions, client DH updater policy and already-reviewed
+**Launch anyway** updater revision. Pre-release in-game checks for these changes
+are **DEFERRED** in favor of the owner's post-publication live test and follow-up
+fixes if needed. Automated regressions and release artifact qualification remain
+required; this decision does not claim runtime success or authorize this agent
+to operate live instances/worlds. Dedicated mod payloads remain unchanged.
+DH 3.5.0 and AE2 Utility are excluded; the owner will track them separately.
+
 For repository/build and updater-entry changes, the useful core is:
 
 1. Run the portable automated regression command and independently verify the

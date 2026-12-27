@@ -151,7 +151,7 @@ class BaselineSmoke(unittest.TestCase):
         cache = Path(os.environ["MCA_BASELINE_CACHE"])
         baseline = {p.name: p.read_bytes() for p in (cache / "v1.2.7").iterdir()}
         sums = dict((n, h) for h, n in (s.split("  ", 1) for s in
-                    (build.ROOT / "SHA256SUMS").read_text().splitlines()))
+                    (build.ROOT / "release/baseline-v1.2.7.sha256").read_text().splitlines()))
         self.assertEqual(set(baseline), set(sums) | {"SHA256SUMS"})
         self.assertTrue(all(build.sha(baseline[n]) == h for n, h in sums.items()))
         verify_exports(baseline)
