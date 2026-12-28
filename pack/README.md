@@ -58,6 +58,23 @@ The owner verified the default-file workaround reaches the main menu, joins
 the unchanged server and opens JEI configuration. Map/waypoint and DH prompt
 checks below remain separate; no exhaustive gameplay result is claimed.
 
+## Client inventory operations
+
+The client role includes ClientSort 3.89.2 for NeoForge 1.21.1, pinned from
+[Modrinth](https://modrinth.com/mod/clientsort/version/2c4hM8Ut).
+It adds sorting, fill-stacks, restocking matching items and bulk transfer.
+The existing Cloth Config 15.0.140 satisfies its configuration dependency;
+no dependency upgrade is needed. `release/client_sort.py` binds the exact
+addition and descriptor inputs. The dedicated-server graph is unchanged:
+client-side operations work without installing server acceleration.
+
+Settings and keybinds remain player-owned. Upstream defaults use middle-click
+to sort; right-click a trigger button to open the inventory editor.
+Leave upstream container exclusions intact, especially for Create toolboxes and
+specialized storage. In-game acceptance remains required for normal/double chests,
+modded storage, button/keybind interaction with Mouse Tweaks and Applied Sorting,
+and item-count/component preservation in single-player and on an unchanged server.
+
 ## Editable versus generated
 
 ### v1.2.8 client QoL delta

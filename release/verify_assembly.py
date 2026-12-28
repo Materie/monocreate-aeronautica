@@ -9,6 +9,7 @@ from check import verified_assets
 from verify import fields, sha, unzip, verify_exports
 import pack_source
 import client_qol
+import client_sort
 import client_startup
 from verify_contract import verify_graphs, fields as strict_fields
 
@@ -127,7 +128,8 @@ def verify_archives(assets, baseline):
         if role == "client-integrated":
             for _, _, _, _, filename, digest in client_qol.MODS:
                 expected_payloads["mods/" + filename] = ("sha512", digest)
-            for name, raw in client_qol.definitions().items():
+            expected_payloads["mods/" + client_sort.FILENAME] = ("sha512", client_sort.SHA512)
+            for name, raw in (client_qol.definitions() | client_sort.definitions()).items():
                 assert graph[name] == raw, name
         assert payloads == expected_payloads
         payload_counts[role] = len(payloads)
@@ -136,7 +138,7 @@ def verify_archives(assets, baseline):
         for name, raw in before.items():
             if name == "payloads.tsv" and role == "client-integrated":
                 remaining = graph[name].splitlines(keepends=True)
-                for row in client_qol.payload_rows():
+                for row in client_qol.payload_rows() + client_sort.payload_rows():
                     assert remaining.count(row) == 1
                     remaining.remove(row)
                 assert b"".join(remaining) == raw
@@ -165,7 +167,7 @@ def verify_archives(assets, baseline):
                 assert len(matches) == 1, n
                 converted.add(external(matches[0]))
     additions = {(p["sha256"], "payload", "client-integrated", str(p["bytes"]), p["locator"])
-                 for p in client_qol.binary_inputs().values()}
+                 for p in (client_qol.binary_inputs() | client_sort.binary_inputs()).values()}
     assert actual == original | converted | additions
     assert current["selected-policy.mca"] == old["selected-policy.mca"].replace(
         b"profile=selected-tuning-v1\n",

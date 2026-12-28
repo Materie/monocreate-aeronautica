@@ -1264,6 +1264,11 @@
     "locator": "https://cdn.modrinth.com/data/Si9Uim4y/versions/PyPjybBB/DetailArmorBarReconstructed-5.3.3-alpha.1%2B1.21.1-neoforge.jar",
     "sha256": "6a418726dabd247d127d86830f396f4b66a39337a3591ed1035893f330b9b0aa"
   },
+  "fbf2d3f6a1a3e84ae74687ad2ea2507255af48aeacceb3a35e5a95e1a1657f7c": {
+    "bytes": 353091,
+    "locator": "https://cdn.modrinth.com/data/K0AkAin6/versions/2c4hM8Ut/clientsort-neoforge-3.89.2+1.21.1.jar",
+    "sha256": "de14d1671e25b5446b7a9cd17f3693202ddb78351675d166e2723cbeef7c27e7"
+  },
   "fc36224291233b447a1638f76968bb99366078c257239cf304b05a4b7f3945f9": {
     "bytes": 786010,
     "locator": "https://cdn.modrinth.com/data/MBAkmtvl/versions/gMedgtzL/balm-neoforge-1.21.1-21.0.67.jar",

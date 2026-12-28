@@ -12,6 +12,7 @@ import tomllib
 from build import inspect, members, safe
 from check import verified_assets
 import client_qol
+import client_sort
 import client_startup
 import cobblestone_tuning
 
@@ -196,7 +197,8 @@ def compare(cache):
         current = read_tree(ROOT / "pack" / role)
         # Admit only the owner's exact client QoL additions. Keep every original
         # baseline assertion below, including all server bytes and provider IDs.
-        additions = client_qol.definitions() if role == "client-integrated" else {}
+        additions = ({**client_qol.definitions(), **client_sort.definitions()}
+                     if role == "client-integrated" else {})
         for name, raw in additions.items():
             require(current.get(name) == raw, "Reviewed client addition changed: " + name)
         require(current == refreshed(current), role + ": index refresh drift")
@@ -210,7 +212,7 @@ def compare(cache):
                 f'metafile = {str(e["metafile"]).lower()}\n'
                 for e in entries if e["file"] not in additions)).encode()
             rows = comparison["payloads.tsv"].splitlines(keepends=True)
-            for row in client_qol.payload_rows():
+            for row in client_qol.payload_rows() + client_sort.payload_rows():
                 require(rows.count(row) == 1, "Missing/duplicate reviewed client payload")
                 rows.remove(row)
             comparison["payloads.tsv"] = b"".join(rows)

@@ -10,6 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pack_source as source
 import client_qol
+import client_sort
 import client_startup
 
 
@@ -51,6 +52,31 @@ class PackSourceTests(unittest.TestCase):
     def test_generated_scripts_match_authored_sources(self):
         for name, raw in source.generated_scripts().items():
             self.assertEqual(raw, (source.ROOT / "pack" / name).read_bytes(), name)
+
+    def test_exact_clientsort_client_only_and_descriptor_pin(self):
+        name, raw = next(iter(client_sort.definitions().items()))
+        self.assertEqual(self.tree[name], raw)
+        meta = tomllib.loads(raw.decode())
+        self.assertEqual(meta["side"], "client")
+        self.assertEqual(meta["filename"], "clientsort-neoforge-3.89.2+1.21.1.jar")
+        self.assertEqual(meta["update"]["modrinth"], {
+            "mod-id": "K0AkAin6", "version": "2c4hM8Ut"})
+        self.assertEqual(meta["download"]["hash-format"], "sha512")
+        self.assertEqual(meta["download"]["hash"], client_sort.SHA512)
+        server = source.read_tree(source.ROOT / "pack/dedicated-server")
+        self.assertNotIn(name, server)
+        self.assertFalse(any(b"clientsort" in raw for raw in server.values()))
+        self.assertEqual(self.tree["payloads.tsv"].splitlines(keepends=True).count(
+            client_sort.payload_rows()[0]), 1)
+        import json
+        pins = json.loads((source.ROOT / "release/inputs/payloads.json").read_bytes())
+        self.assertEqual({key: pins[key] for key in client_sort.binary_inputs()},
+                         client_sort.binary_inputs())
+        for role in source.ROLES:
+            cloth = tomllib.loads((source.ROOT / "pack" / role /
+                                  "mods/cloth-config.pw.toml").read_text())
+            self.assertEqual(cloth["filename"], "cloth-config-15.0.140-neoforge.jar")
+        self.assertNotIn(b"clientsort", (source.ROOT / "pack/selected-policy.mca").read_bytes())
 
     def test_damaged_index_and_payload_are_refused(self):
         for name in ("index.toml", "payloads.tsv", source.SCRIPT):
@@ -156,6 +182,21 @@ class BaselineComparisonTests(unittest.TestCase):
                     patch.object(source, "generated_scripts", return_value=scripts), \
                     self.assertRaisesRegex(ValueError, "settings policy changed"):
                 source.compare(self.cache)
+
+    def test_changed_clientsort_provider_is_refused_even_with_valid_closure(self):
+        original = source.read_tree
+        def changed(path):
+            tree = original(path)
+            if path.name == "client-integrated":
+                name = "mods/clientsort.pw.toml"
+                tree[name] = tree[name].replace(b"2c4hM8Ut", b"other-id")
+                tree = source.refreshed(tree)
+                source.graph(tree)
+            return tree
+        with patch.object(source, "baseline", return_value=self.archive), \
+                patch.object(source, "read_tree", side_effect=changed), \
+                self.assertRaisesRegex(ValueError, "Reviewed client addition changed"):
+            source.compare(self.cache)
 
 
 if __name__ == "__main__":

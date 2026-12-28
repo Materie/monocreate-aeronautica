@@ -107,7 +107,9 @@ another dependency's pin. Missing or unused pins fail. Baseline pins were import
 from the verified published baseline. The three v1.2.8 client QoL additions
 are recorded in `release/client_qol.py`: their SHA-256/sizes were measured only
 after verifying the exact Modrinth artifacts against their pinned SHA-512 hashes.
-Both baseline comparison gates admit only those exact additions, the client
+ClientSort's exact client-only addition and verified artifact identity are recorded
+in `release/client_sort.py`, using the existing Cloth Config without upgrading it.
+Both baseline comparison gates admit only these exact dependency additions, the client
 DH updater-policy rule and the exact v1.2.9 MezzConfig GUI policy rules;
 dedicated payloads remain unchanged.
 They are not proof that every remote payload is still downloadable.
