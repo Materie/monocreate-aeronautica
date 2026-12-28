@@ -156,6 +156,37 @@ public final class SafetyProbe {
         refuses("only disables", () -> ConfigPolicy.parse(bytes("MCA-POLICY-1\nprofile=selected-v1\n"
             + mezzRule.replace(mezzValue, b64("[integrations]\nenableNativeConfigDiscovery = true\n")))));
     }
+    static void cobblestonePolicy() throws Exception {
+        String path = "config/createcobblestone-common.toml";
+        var policy = ConfigPolicy.parse(Files.readAllBytes(Path.of("pack/selected-policy.mca")));
+        byte[] original = bytes("# operator settings\r\n[common]\r\n"
+            + "outputPerSecondPerRpm = 2.5 # output rate\r\n"
+            + "generatorStress = 12\r\nmaxGeneratorStorage = 128\r\n"
+            + "[common.generatorsEnabled]\r\nstoneGeneratorEnabled = false\r\n");
+        for (String role : List.of(ReleaseTarget.CLIENT, ReleaseTarget.SERVER)) {
+            for (boolean fresh : List.of(true, false)) {
+                var context = new ConfigPolicy.Context(role, fresh,
+                    role.equals(ReleaseTarget.SERVER) && !fresh ? "custom-world" : null);
+                Map<String, byte[]> state = new HashMap<>();
+                state.put("server.properties", bytes("generate-structures=true\nfunction-permission-level=2\n"));
+                state.put(path, original);
+                var plan = ConfigPolicy.preview(policy, context,
+                    state::get, "a".repeat(64));
+                byte[] updated = plan.outputs().get(path);
+                require(Arrays.equals(updated, bytes(new String(original, StandardCharsets.UTF_8)
+                    .replace("outputPerSecondPerRpm = 2.5", "outputPerSecondPerRpm = 0.03"))),
+                    "Only generator output changes; preserve stress, storage, modes and comments");
+                state.put(path, updated);
+                require(!ConfigPolicy.preview(policy, context, state::get, "a".repeat(64)).outputs().containsKey(path),
+                    "Generator tuning idempotent for both roles and install types");
+                state.remove(path);
+                var created = ConfigPolicy.preview(policy, context, state::get, "a".repeat(64));
+                require(RequiredToml.consumerValues(created.outputs().get(path))
+                    .equals(Map.of("common.outputPerSecondPerRpm", 0.03d)),
+                    "Missing generator config gets only the required output rate");
+            }
+        }
+    }
     static void backup(Path base) throws Exception {
         Path server = Files.createDirectory(base.resolve("server"));
         Path world = Files.createDirectory(server.resolve("world"));
@@ -218,6 +249,7 @@ public final class SafetyProbe {
     public static void main(String[] args) throws Exception {
         Path base = Files.createDirectory(Path.of(args[0]));
         policy();
+        cobblestonePolicy();
         backup(base);
         System.out.println("PASS policy ownership/revalidation and synthetic stopped-server backup gates/failures");
     }

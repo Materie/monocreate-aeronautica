@@ -13,6 +13,7 @@ from build import inspect, members, safe
 from check import verified_assets
 import client_qol
 import client_startup
+import cobblestone_tuning
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("client-integrated", "dedicated-server")
@@ -253,7 +254,8 @@ def compare(cache):
         require((ROOT / "pack" / name).read_bytes() == raw, "Generated script drift: " + name)
     expected_policy = archive["selected-policy.mca"].replace(
         b"profile=selected-tuning-v1\n",
-        b"profile=selected-tuning-v1\n" + client_startup.POLICY_ADDITION + client_qol.POLICY_ADDITION)
+        b"profile=selected-tuning-v1\n" + cobblestone_tuning.POLICY_ADDITION
+        + client_startup.POLICY_ADDITION + client_qol.POLICY_ADDITION)
     require((ROOT / "pack/selected-policy.mca").read_bytes() == expected_policy,
             "Selected settings policy changed")
     # Independently bind corresponding source archives to their already tracked hosted pins.
@@ -262,7 +264,7 @@ def compare(cache):
             require(any(a["sha256"] == sha(raw) and a["bytes"] == len(raw) for a in hosted_assets()),
                     "Missing matching source obligation pin: " + name)
     print(f"PASS baseline comparison: {components} bundled occurrences replaced by exact hosted references; "
-           "only exact client QoL additions, DH policy and client startup workaround admitted; all baseline content unchanged")
+            "only exact client QoL additions, DH policy, client startup workaround and cobblestone output tuning admitted; all baseline content unchanged")
 
 
 def refresh():

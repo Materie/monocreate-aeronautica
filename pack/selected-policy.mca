@@ -1,5 +1,6 @@
 MCA-POLICY-1
 profile=selected-tuning-v1
+file.cobblestone-output=shared|mixed|config/createcobblestone-common.toml|toml|W2NvbW1vbl0Kb3V0cHV0UGVyU2Vjb25kUGVyUnBtID0gMC4wMwo|-|-
 file.mezz-discovery-default=client-integrated|mixed|config/mezz_config_gui/client/default/mezz_config_gui.ini|mezz-ini|W2ludGVncmF0aW9uc10KZW5hYmxlTmF0aXZlQ29uZmlnRGlzY292ZXJ5ID0gZmFsc2UK|-|-
 file.mezz-discovery-personal=client-integrated|mixed|config/mezz_config_gui/client/mezz_config_gui.ini|mezz-ini|W2ludGVncmF0aW9uc10KZW5hYmxlTmF0aXZlQ29uZmlnRGlzY292ZXJ5ID0gZmFsc2UK|-|-
 file.dh-updater=client-integrated|mixed|config/DistantHorizons.toml|toml|W2NsaWVudC5hZHZhbmNlZC5hdXRvVXBkYXRlcl0KZW5hYmxlQXV0b1VwZGF0ZXIgPSBmYWxzZQplbmFibGVTaWxlbnRVcGRhdGVzID0gZmFsc2UK|-|-
