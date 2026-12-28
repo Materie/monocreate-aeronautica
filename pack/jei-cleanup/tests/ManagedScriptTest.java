@@ -20,11 +20,16 @@ public final class ManagedScriptTest {
         require(PracticalUpdate.payloadName(PracticalUpdate.COCONUT_SCRIPT));
         allowed.invoke(null, PracticalUpdate.SEAMLESS_ORES_SCRIPT);
         require(PracticalUpdate.payloadName(PracticalUpdate.SEAMLESS_ORES_SCRIPT));
+        allowed.invoke(null, PracticalUpdate.TOOL_REPAIR_SCRIPT);
+        require(PracticalUpdate.payloadName(PracticalUpdate.TOOL_REPAIR_SCRIPT));
         for (String bad : List.of("kubejs/server_scripts/a.js", "kubejs/startup_scripts/a.js",
                 "kubejs/client_scripts/personal.js", "kubejs/config/personal.json",
                 "kubejs/server_scripts/monocreate_coconut_milk.js.extra",
                 "kubejs/server_scripts/monocreate_seamless_ores.js.extra",
                 "kubejs/client_scripts/monocreate_seamless_ores.js",
+                "kubejs/startup_scripts/monocreate_tool_repairs.js.extra",
+                "kubejs/server_scripts/monocreate_tool_repairs.js",
+                "kubejs/client_scripts/monocreate_tool_repairs.js",
                 "kubejs/client_scripts/../server_scripts/a.js", "config/personal.toml")) {
             require(!PracticalUpdate.payloadName(bad));
             try { allowed.invoke(null, bad); throw new AssertionError("Accepted " + bad); }
@@ -32,9 +37,11 @@ public final class ManagedScriptTest {
         }
         Path personal = root.resolve("kubejs/client_scripts/personal.js");
         Files.createDirectories(personal.getParent()); Files.writeString(personal, "// personal\n");
+        Path personalStartup = root.resolve("kubejs/startup_scripts/personal.js");
+        Files.createDirectories(personalStartup.getParent()); Files.writeString(personalStartup, "// personal startup\n");
         require(InstallState.observe(root).status() == InstallState.Status.EMPTY);
         for (String selectedScript : List.of(script, PracticalUpdate.COCONUT_SCRIPT,
-                PracticalUpdate.SEAMLESS_ORES_SCRIPT)) {
+                PracticalUpdate.SEAMLESS_ORES_SCRIPT, PracticalUpdate.TOOL_REPAIR_SCRIPT)) {
             Path managed = root.resolve(selectedScript);
             Files.createDirectories(managed.getParent());
             Files.writeString(managed, "// occupied\n");
@@ -55,6 +62,7 @@ public final class ManagedScriptTest {
             PracticalUpdate.update(root, Map.of(selectedScript, pin), Map.of(), false, false, b -> invoked[0] = true);
             require(!invoked[0]); require(!Files.exists(managed));
             require(Files.readString(personal).equals("// personal\n"));
+            require(Files.readString(personalStartup).equals("// personal startup\n"));
         }
         System.out.println("Managed script tests passed: exact path, exclusions, fresh-state collision, read-only preview, personal file preservation.");
     }
