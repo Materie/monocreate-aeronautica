@@ -18,9 +18,13 @@ public final class ManagedScriptTest {
         allowed.invoke(null, script);
         allowed.invoke(null, PracticalUpdate.COCONUT_SCRIPT);
         require(PracticalUpdate.payloadName(PracticalUpdate.COCONUT_SCRIPT));
+        allowed.invoke(null, PracticalUpdate.SEAMLESS_ORES_SCRIPT);
+        require(PracticalUpdate.payloadName(PracticalUpdate.SEAMLESS_ORES_SCRIPT));
         for (String bad : List.of("kubejs/server_scripts/a.js", "kubejs/startup_scripts/a.js",
                 "kubejs/client_scripts/personal.js", "kubejs/config/personal.json",
                 "kubejs/server_scripts/monocreate_coconut_milk.js.extra",
+                "kubejs/server_scripts/monocreate_seamless_ores.js.extra",
+                "kubejs/client_scripts/monocreate_seamless_ores.js",
                 "kubejs/client_scripts/../server_scripts/a.js", "config/personal.toml")) {
             require(!PracticalUpdate.payloadName(bad));
             try { allowed.invoke(null, bad); throw new AssertionError("Accepted " + bad); }
@@ -29,7 +33,8 @@ public final class ManagedScriptTest {
         Path personal = root.resolve("kubejs/client_scripts/personal.js");
         Files.createDirectories(personal.getParent()); Files.writeString(personal, "// personal\n");
         require(InstallState.observe(root).status() == InstallState.Status.EMPTY);
-        for (String selectedScript : List.of(script, PracticalUpdate.COCONUT_SCRIPT)) {
+        for (String selectedScript : List.of(script, PracticalUpdate.COCONUT_SCRIPT,
+                PracticalUpdate.SEAMLESS_ORES_SCRIPT)) {
             Path managed = root.resolve(selectedScript);
             Files.createDirectories(managed.getParent());
             Files.writeString(managed, "// occupied\n");

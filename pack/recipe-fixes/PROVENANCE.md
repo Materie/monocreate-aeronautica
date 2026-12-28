@@ -40,3 +40,34 @@ only these two exact managed script paths are admitted, not personal scripts.
 
 The source overlay is not an assembled release. No live installation/world
 access, remote push, version selection or publication is performed here.
+
+## Seamless Ores processing compatibility
+
+`monocreate_seamless_ores.js`, `tests/seamless-fixture.js`, `tests/seamless.cjs`
+and `tests/RhinoSeamlessTest.java` are original Materie/AI-assisted compatibility
+logic/tests, 2026-12-27, MIT under the same pack customization license.
+
+Inspected unchanged official dependencies: Seamless Ores **5.1.0** (Modrinth
+`oWpIIBJu`, version `oF8jXewA`), Create **6.0.10** (`LNytGWDc`, `UjX6dr61`),
+and KubeJS **2101.7.2-build.381** (`umyGl7zF`, `GDXCpKlp`); exact download hashes
+are in the role graphs. Seamless Ores declares PolyForm-Shield-1.0.0; its rights
+remain separate. No dependency code, extracted recipe resources, artwork or
+binaries are included in this implementation.
+
+The script queries `SeamlessOresContent.variants()` and each variant's `source()`
+using the pinned public API. This excludes retired placeholders and absent
+integrations, and preserves host/source distinctions such as tuff/deepslate and
+nether gold. It snapshots the effective recipe event, retaining existing routes
+(including tag-based cooking and milling), and duplicates only unambiguous
+single item/tag source recipes into missing exact-variant inputs. All other
+recipe fields, including baseline stone byproducts, remain unchanged. It does
+not process the host stone itself or change loot/worldgen. Missing required
+vanilla/zinc baselines, invalid active items, ambiguous baselines or occupied
+compatibility IDs fail validation before additions are applied.
+
+Run `node pack/recipe-fixes/tests/seamless.cjs`. `RhinoSeamlessTest.java` runs the
+same fixture in the pinned Rhino engine with Java collection, record and Gson
+bridges. Both are contract tests, not a full Minecraft/KubeJS runtime acceptance
+claim. The intended installed path is
+`kubejs/server_scripts/monocreate_seamless_ores.js` in both roles; source changes
+alone do not install it or update release inventories.

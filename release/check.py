@@ -147,6 +147,7 @@ def main():
             dest.write_bytes(raw)
         script = candidate / "client-integrated/kubejs/client_scripts/monocreate_jei_cleanup.js"
         command(node, "pack/recipe-fixes/tests/recipe.cjs")
+        command(node, "pack/recipe-fixes/tests/seamless.cjs")
         command(node, "pack/jei-cleanup/tests/viewer.cjs", script, "pack/jei-cleanup/hide-pairs.tsv")
         command(node, "pack/jei-label-fixes/tests/label.cjs", "pack/jei-label-fixes/client-script.js", script)
         classes = work / "classes"
@@ -169,10 +170,12 @@ def main():
         engine_cp = os.pathsep.join(map(str, engines))
         command(javac, "--release", "21", "-encoding", "UTF-8", "-cp", engine_cp, "-d", classes,
                 ROOT / "pack/jei-cleanup/tests/RhinoViewerTest.java",
-                ROOT / "pack/recipe-fixes/tests/RhinoRecipeTest.java")
+                ROOT / "pack/recipe-fixes/tests/RhinoRecipeTest.java",
+                ROOT / "pack/recipe-fixes/tests/RhinoSeamlessTest.java")
         for name, inputs in (
             ("RhinoViewerTest", (script, ROOT / "pack/jei-cleanup/hide-pairs.tsv")),
             ("RhinoRecipeTest", (ROOT / "pack/recipe-fixes",)),
+            ("RhinoSeamlessTest", (ROOT / "pack/recipe-fixes",)),
         ):
             command(java, f"-Djava.io.tmpdir={work}", "-cp", str(classes) + os.pathsep + engine_cp, name, *inputs)
         # BootstrapProbe needs only release-assets, not a generated inventory oracle.
