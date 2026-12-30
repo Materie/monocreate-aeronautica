@@ -6,6 +6,12 @@ No third-party implementation, binary, extracted recipe or texture is
 included. Registry IDs, quantities and public method signatures are compatibility
 facts; the event customization and test doubles are independently authored.
 
+The pinned `EntityKJS.kjs$getLevel()` exposes a mapped `level` object that can
+shadow vanilla `level()`. Refund-side identification uses the native
+`ServerPlayer` class instead of invoking this mapped member. The Rhino fixture
+models that property explicitly through its custom-member API; merely adding a
+Java getter to a plain test double does not reproduce KubeJS's member mapping.
+
 Inspected exact artifacts (official downloads, checked against role metafiles):
 
 - KubeJS `2101.7.2-build.381`, Modrinth version `GDXCpKlp`.

@@ -40,9 +40,12 @@ external cache, retaining acquired public inputs. Child Python/Java temporary
 storage is redirected there. It neither installs Minecraft nor operates a live
 world. No network is needed after acquisition for the default command.
 
-Add `--network-probes` to run both stock-packwiz synthetic slices. This executes
+Add `--network-probes` to run both stock-packwiz synthetic slices of the current
+source role graphs (not the historical v1.2.7 graph). This executes
 the pinned bundled installer/bootstrap, downloads official slice dependencies,
-and tests script update, backups and edited-script refusal; it never launches
+and tests installation, updates, backups and edited-file refusal for coconut,
+Seamless Ores and tool-repair scripts, preserving personal startup/client files;
+it never launches
 Minecraft. Network failure is a failure, not a skip.
 
 ## Portable local reproduction
@@ -133,7 +136,7 @@ negative missing/stale fixtures. No JSON output is generated.
 | Bootstrap exact runtime/source activation and previous-pair retention | [`BootstrapProbe.java`](BootstrapProbe.java), over loopback |
 | Managed-script path scope, read-only previews, fresh collisions, personal-file preservation | [`ManagedScriptTest.java`](../pack/jei-cleanup/tests/ManagedScriptTest.java) |
 | Unreleased explicit client local-file launch warning, no implicit update or normal-Play bypass; two-hook one-launch approval, expiry/replay/stale-file refusal; pending/handoff/receipt/ledger/platform/server refusal | Mandatory [`LocalLaunchProbe.java`](tests/LocalLaunchProbe.java); original strict-Play assertions remain in `BackendProbe.java` |
-| Viewer/labels/recipe event scope and reload | Both pack Python suites, all three Node fixtures and actual pinned Rhino viewer/recipe fixtures |
+| Viewer/labels/recipe/anvil event scope, refund safety and reload | Both pack Python suites, all five Node fixtures and pinned Rhino viewer/coconut/ore/repair fixtures |
 | Failure propagation, optimized-Python refusal, missing/corrupt test-input refusal | [`test_check.py`](tests/test_check.py) |
 | Report-independent top-level/nested pairing, exact baseline/source membership, descriptor graph coverage and identity binding; historical verifier optimized-mode refusal and archive path validation under `-O`/`-OO` | Mandatory discovery of [`test_verification.py`](tests/test_verification.py); direct checks also run in `verify_assembly.py` during complete assembly |
 | Independent role index/payload/descriptor edges and provider bindings; corrupt actual new archives with repinned outer checksums; generated both-role topology and declared predecessor resolution | `verify_contract.py`, `test_verification.py`, and mandatory `test_assembly.py` / `AssemblyProbe.java`; external bodies are explicitly synthetic, not claimed official downloads |

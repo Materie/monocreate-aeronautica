@@ -12,6 +12,8 @@ import pack_source as source
 import client_qol
 import client_sort
 import linear_bearings
+import dh_ae2
+import gameplay_scripts
 import client_startup
 
 
@@ -45,14 +47,39 @@ class PackSourceTests(unittest.TestCase):
         self.assertEqual(tomllib.loads(client_qol.DH_SETTINGS.decode()), {
             "client": {"advanced": {"autoUpdater": {
                 "enableAutoUpdater": False, "enableSilentUpdates": False}}}})
-        for role in source.ROLES:
-            tree = source.read_tree(source.ROOT / "pack" / role)
-            self.assertIn(b'DistantHorizons-3.4.0-', tree["mods/distanthorizons.pw.toml"])
-            self.assertFalse(any("ae2utility" in n for n in tree))
+        # The coordinated DH upgrade does not change settings ownership.
+        self.assertNotIn(b"ae2utility", policy)
 
     def test_generated_scripts_match_authored_sources(self):
         for name, raw in source.generated_scripts().items():
             self.assertEqual(raw, (source.ROOT / "pack" / name).read_bytes(), name)
+
+    def test_both_role_gameplay_scripts_and_scoped_sources(self):
+        import json
+        rules = json.loads((source.ROOT / "release/export-rules.json").read_bytes())
+        self.assertTrue(gameplay_scripts.SOURCE_ADDITIONS <= set(rules["pack_source"]))
+        for role in source.ROLES:
+            tree = source.read_tree(source.ROOT / "pack" / role)
+            entries = {e["file"]: e for e in tomllib.loads(tree["index.toml"].decode())["files"]}
+            for name, raw in gameplay_scripts.definitions().items():
+                self.assertEqual(tree[name], raw)
+                self.assertFalse(entries[name]["metafile"])
+                self.assertEqual(entries[name]["hash"], source.sha(raw))
+            for row in gameplay_scripts.payload_rows():
+                self.assertEqual(tree["payloads.tsv"].splitlines(keepends=True).count(row), 1)
+
+    def test_authored_gameplay_script_drift_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for name, raw in gameplay_scripts.definitions().items():
+                original, _ = gameplay_scripts.SCRIPTS[name]
+                p = root / "pack" / original
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(raw)
+            name, (original, _) = next(iter(gameplay_scripts.SCRIPTS.items()))
+            (root / "pack" / original).write_bytes(b"unreviewed replacement")
+            with self.assertRaisesRegex(ValueError, "Reviewed gameplay script changed"):
+                gameplay_scripts.definitions(root)
 
     def test_exact_clientsort_client_only_and_descriptor_pin(self):
         name, raw = next(iter(client_sort.definitions().items()))
@@ -108,6 +135,43 @@ class PackSourceTests(unittest.TestCase):
         del self.tree[source.SCRIPT]
         with self.assertRaises(ValueError):
             source.graph(self.tree)
+
+    def test_exact_dh_upgrade_and_ae2_utility_in_both_roles(self):
+        import json
+        pins = json.loads((source.ROOT / "release/inputs/payloads.json").read_bytes())
+        self.assertEqual({key: pins[key] for key in dh_ae2.binary_inputs()},
+                         dh_ae2.binary_inputs())
+        self.assertNotIn(source.sha(dh_ae2.OLD_DH_DEFINITION), pins)
+        expected = {
+            "mods/distanthorizons.pw.toml": ("DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+                                           "uCdwusMi", "tEprc6zx"),
+            "mods/ae2utility.pw.toml": ("ae2utility-1.8.1.jar", "kJXRtOkZ", "Ck0YB8pj"),
+        }
+        for role in source.ROLES:
+            tree = source.read_tree(source.ROOT / "pack" / role)
+            for name, raw in dh_ae2.definitions().items():
+                self.assertEqual(tree[name], raw)
+                meta = tomllib.loads(raw.decode())
+                filename, project, version = expected[name]
+                self.assertEqual(meta["filename"], filename)
+                self.assertEqual(meta["side"], "both")
+                self.assertEqual(meta["download"]["hash-format"], "sha512")
+                self.assertEqual(meta["update"]["modrinth"], {
+                    "mod-id": project, "version": version})
+            rows = tree["payloads.tsv"].splitlines(keepends=True)
+            self.assertNotIn(dh_ae2.OLD_DH_ROW, rows)
+            for row in dh_ae2.payload_rows():
+                self.assertEqual(rows.count(row), 1)
+            for name, filename in (
+                ("ae2", "appliedenergistics2-19.2.18.jar"),
+                ("ssrd", "SSRD-1.8.7-1.21.1.jar"),
+            ):
+                self.assertEqual(tomllib.loads(tree[f"mods/{name}.pw.toml"].decode())["filename"],
+                                 filename)
+            self.assertEqual(tomllib.loads(tree["pack.toml"].decode())["versions"]["neoforge"],
+                             "21.1.266")
+        self.assertEqual(tomllib.loads(self.tree["mods/jei.pw.toml"].decode())["filename"],
+                         "jei-1.21.1-neoforge-19.70.0.469.jar")
 
     def test_rehashed_metadata_does_not_hide_payload_change(self):
         name = "mods/kubejs.pw.toml"
@@ -166,6 +230,26 @@ class BaselineComparisonTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "Baseline source changed"):
             source.compare(self.cache)
 
+    def test_rehashed_gameplay_script_drift_is_refused_in_both_roles(self):
+        original = source.read_tree
+        for role in source.ROLES:
+            for name in gameplay_scripts.SCRIPTS:
+                with self.subTest(role=role, name=name):
+                    def changed(path):
+                        tree = original(path)
+                        if path.name == role:
+                            raw = tree[name]
+                            tree[name] += b"\n// unexpected change\n"
+                            tree["payloads.tsv"] = tree["payloads.tsv"].replace(
+                                source.sha(raw).encode(), source.sha(tree[name]).encode())
+                            tree = source.refreshed(tree)
+                            source.graph(tree)
+                        return tree
+                    with patch.object(source, "baseline", return_value=self.archive), \
+                            patch.object(source, "read_tree", side_effect=changed), \
+                            self.assertRaisesRegex(ValueError, "Reviewed .* addition changed"):
+                        source.compare(self.cache)
+
     def test_changed_qol_provider_is_refused_even_with_valid_closure(self):
         original = source.read_tree
         def changed(path):
@@ -218,6 +302,46 @@ class BaselineComparisonTests(unittest.TestCase):
                         patch.object(source, "read_tree", side_effect=changed), \
                         self.assertRaisesRegex(ValueError, "Reviewed .* addition changed"):
                     source.compare(self.cache)
+
+    def test_changed_dh_or_ae2_provider_is_refused_in_either_role(self):
+        original = source.read_tree
+        for role in source.ROLES:
+            for name, version in ((dh_ae2.DH_PATH, b"tEprc6zx"),
+                                  ("mods/ae2utility.pw.toml", b"Ck0YB8pj")):
+                with self.subTest(role=role, name=name):
+                    def changed(path):
+                        tree = original(path)
+                        if path.name == role:
+                            tree[name] = tree[name].replace(version, b"other-id")
+                            tree = source.refreshed(tree)
+                            source.graph(tree)
+                        return tree
+                    with patch.object(source, "baseline", return_value=self.archive), \
+                            patch.object(source, "read_tree", side_effect=changed), \
+                            self.assertRaisesRegex(ValueError, "Reviewed .* changed"):
+                        source.compare(self.cache)
+
+    def test_dh_upgrade_does_not_admit_a_different_baseline(self):
+        baseline = dict(self.archive)
+        baseline["client-integrated/" + dh_ae2.DH_PATH] += b"# drift\n"
+        with patch.object(source, "baseline", return_value=baseline), \
+                self.assertRaisesRegex(ValueError, "Unexpected DH baseline definition"):
+            source.compare(self.cache)
+
+    def test_dh_replacement_preserves_baseline_payload_serialization(self):
+        original = source.read_tree
+        def changed(path):
+            tree = original(path)
+            if path.name == "dedicated-server":
+                rows = tree["payloads.tsv"].splitlines(keepends=True)
+                rows[-1], rows[-2] = rows[-2], rows[-1]
+                tree["payloads.tsv"] = b"".join(rows)
+                source.graph(tree)
+            return tree
+        with patch.object(source, "baseline", return_value=self.archive), \
+                patch.object(source, "read_tree", side_effect=changed), \
+                self.assertRaisesRegex(ValueError, "payload serialization changed"):
+            source.compare(self.cache)
 
     def test_changed_clientsort_provider_is_refused_even_with_valid_closure(self):
         original = source.read_tree

@@ -12,7 +12,8 @@ public final class PackwizScriptTest {
     static boolean client;
     static List<String> names() {
         List<String> names = new ArrayList<>(List.of("mods/kubejs.pw.toml",
-            "mods/rhino.pw.toml", PracticalUpdate.COCONUT_SCRIPT));
+            "mods/rhino.pw.toml", PracticalUpdate.COCONUT_SCRIPT,
+            PracticalUpdate.SEAMLESS_ORES_SCRIPT, PracticalUpdate.TOOL_REPAIR_SCRIPT));
         if (client) names.addAll(List.of("mods/better-advanced-tooltips.pw.toml", PracticalUpdate.JEI_SCRIPT));
         return names;
     }
@@ -51,49 +52,66 @@ public final class PackwizScriptTest {
         for (String name : names())
             put(role.resolve(name), Files.readAllBytes(selected.resolve(name)));
         graph(role);
-        String script = PracticalUpdate.COCONUT_SCRIPT;
+        var scripts = List.of(PracticalUpdate.COCONUT_SCRIPT,
+            PracticalUpdate.SEAMLESS_ORES_SCRIPT, PracticalUpdate.TOOL_REPAIR_SCRIPT);
         Map<String, PracticalUpdate.Pin> next = new TreeMap<>();
         for (var entry : PracticalUpdate.pins(selected.resolve("payloads.tsv")).entrySet()) {
             String name = entry.getKey();
-            if (name.equals(script) || (client && name.equals(PracticalUpdate.JEI_SCRIPT))
+            if (scripts.contains(name) || (client && name.equals(PracticalUpdate.JEI_SCRIPT))
                     || name.startsWith("mods/kubejs-") || name.startsWith("mods/rhino-")
                     || (client && name.startsWith("mods/better-advanced-tooltips-")))
                 next.put(name, entry.getValue());
         }
-        require(next.size() == (client ? 5 : 3));
+        require(next.size() == (client ? 7 : 5));
         Path personal = target.resolve("kubejs/client_scripts/personal.js");
+        Path startup = target.resolve("kubejs/startup_scripts/personal.js");
         Path config = target.resolve("kubejs/config/personal.json");
         put(personal, bytes("// unrelated personal script\n")); put(config, bytes("{\"personal\":true}\n"));
+        put(startup, bytes("// unrelated personal startup script\n"));
         PracticalUpdate.update(target, next, Map.of(), true, false,
             backup -> PracticalUpdate.runPackwiz(target, backup, tools, role, client));
-        require(Arrays.equals(Files.readAllBytes(target.resolve(script)), Files.readAllBytes(role.resolve(script))));
+        for (String script : scripts)
+            require(Arrays.equals(Files.readAllBytes(target.resolve(script)), Files.readAllBytes(role.resolve(script))));
         require(Files.readString(personal).equals("// unrelated personal script\n"));
         require(Files.readString(config).equals("{\"personal\":true}\n"));
-        byte[] old = Files.readAllBytes(target.resolve(script));
-        byte[] revised = bytes(new String(old, StandardCharsets.UTF_8) + "\n// Original private update fixture.\n");
-        put(role.resolve(script), revised); graph(role);
-        next.put(script, new PracticalUpdate.Pin(script, "SHA-256", PracticalUpdate.hash(revised, "SHA-256")));
+        Map<String, byte[]> old = new TreeMap<>(), revised = new TreeMap<>();
+        for (String script : scripts) {
+            old.put(script, Files.readAllBytes(target.resolve(script)));
+            byte[] raw = bytes(new String(old.get(script), StandardCharsets.UTF_8) + "\n// Original private update fixture.\n");
+            revised.put(script, raw);
+            put(role.resolve(script), raw);
+            next.put(script, new PracticalUpdate.Pin(script, "SHA-256", PracticalUpdate.hash(raw, "SHA-256")));
+        }
+        graph(role);
         PracticalUpdate.update(target, next, Map.of(), true, false,
             backup -> PracticalUpdate.runPackwiz(target, backup, tools, role, client));
-        require(Arrays.equals(Files.readAllBytes(target.resolve(script)), revised));
-        boolean backedUp = false;
+        for (String script : scripts)
+            require(Arrays.equals(Files.readAllBytes(target.resolve(script)), revised.get(script)));
+        Set<String> backedUp = new HashSet<>();
         try (var backups = Files.list(target.resolve(PracticalUpdate.STATE))) {
             for (Path backup : backups.toList()) {
-                Path copy = backup.resolve("files").resolve(script);
-                if (Files.isRegularFile(copy) && Arrays.equals(Files.readAllBytes(copy), old)) backedUp = true;
+                for (String script : scripts) {
+                    Path copy = backup.resolve("files").resolve(script);
+                    if (Files.isRegularFile(copy) && Arrays.equals(Files.readAllBytes(copy), old.get(script)))
+                        backedUp.add(script);
+                }
             }
         }
-        require(backedUp);
-        put(target.resolve(script), bytes("// user edited this managed script\n"));
-        boolean[] invoked = {false};
-        try {
-            PracticalUpdate.update(target, next, Map.of(), true, false, backup -> invoked[0] = true);
-            throw new AssertionError("Edited managed script accepted");
-        } catch (java.io.IOException expected) { require(!invoked[0]); }
-        require(Files.readString(target.resolve(script)).equals("// user edited this managed script\n"));
+        require(backedUp.equals(new HashSet<>(scripts)));
+        for (String script : scripts) {
+            put(target.resolve(script), bytes("// user edited this managed script\n"));
+            boolean[] invoked = {false};
+            try {
+                PracticalUpdate.update(target, next, Map.of(), true, false, backup -> invoked[0] = true);
+                throw new AssertionError("Edited managed script accepted");
+            } catch (java.io.IOException expected) { require(!invoked[0]); }
+            require(Files.readString(target.resolve(script)).equals("// user edited this managed script\n"));
+            put(target.resolve(script), revised.get(script));
+        }
         require(Files.readString(personal).equals("// unrelated personal script\n"));
         require(Files.readString(config).equals("{\"personal\":true}\n"));
+        require(Files.readString(startup).equals("// unrelated personal startup script\n"));
         System.out.println("Stock packwiz passed (" + (client ? "client" : "server")
-            + "): exact dependencies/scripts install, coconut-script update, preimage backup, edited-script refusal and unrelated-file preservation. No game executed.");
+            + "): exact dependencies/scripts install, all three gameplay-script updates, preimage backups, edited-script refusals and personal startup/client/config preservation. No game executed.");
     }
 }

@@ -12,6 +12,7 @@ import build as core
 import client_qol
 import client_sort
 import linear_bearings
+import dh_ae2
 from check import verified_assets
 
 
@@ -30,7 +31,9 @@ def capture(cache):
             raw = path.read_bytes().replace(b"\r\n", b"\n")
             meta = tomllib.loads(raw.decode())
             name = role + "/" + path.relative_to(core.ROOT / "pack" / role).as_posix()
-            if name in by_path:
+            if core.sha(raw) in dh_ae2.binary_inputs():
+                pin = dh_ae2.binary_inputs()[core.sha(raw)]
+            elif name in by_path:
                 row = rows[by_path[name][6]]
                 pin = {"sha256": row[1], "bytes": int(row[4]), "locator": row[5]}
             elif core.sha(raw) in (linear_bearings.binary_inputs() | (

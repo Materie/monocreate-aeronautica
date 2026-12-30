@@ -76,9 +76,16 @@ if (typeof bridge === 'undefined') {
     this.containerMenu = new RepairMenu();
     this.abilities = { instabuild: creative };
     this.world = { isClientSide: function () { return clientSide; } };
+    // Match KubeJS/Rhino: the level object shadows vanilla's level() method.
+    this.level = this.world;
   }
   RepairPlayer.prototype.getAbilities = function () { return this.abilities; };
   RepairPlayer.prototype.level = function () { return this.world; };
+  function RepairServerPlayer(levels, creative) {
+    RepairPlayer.call(this, levels, creative, false);
+  }
+  RepairServerPlayer.prototype = Object.create(RepairPlayer.prototype);
+  RepairServerPlayer.prototype.constructor = RepairServerPlayer;
   RepairPlayer.prototype.giveExperienceLevels = function (amount) {
     var event = new RepairLevelChange(this, amount);
     if (amount < 0 && this.cancelCharges) event.canceled = true;
@@ -108,7 +115,7 @@ if (typeof bridge === 'undefined') {
   function RepairEvent(left, right, name, player) {
     this.type = 'AnvilUpdateEvent';
     this.left = left; this.right = right;
-    this.player = player || new RepairPlayer(20, false, false);
+    this.player = player || new RepairServerPlayer(20, false);
     this.name = name === null ? null : new RepairName(name);
     this.output = new RepairStack('fixture:existing_result', 0, 0, 1, '');
     this.cost = 173; this.materialCost = 7; this.canceled = false;
@@ -160,7 +167,9 @@ if (typeof bridge === 'undefined') {
     stack: function (id, max, damage, count, material) { return new RepairStack(id, max, damage, count, material); },
     event: function (left, right, name) { return new RepairEvent(left, right, name); },
     eventForPlayer: function (player, left, right, name) { return new RepairEvent(left, right, name, player); },
-    player: function (levels, creative, clientSide) { return new RepairPlayer(levels, creative, clientSide); },
+    player: function (levels, creative, clientSide) {
+      return clientSide ? new RepairPlayer(levels, creative, true) : new RepairServerPlayer(levels, creative);
+    },
     newMenu: function (player) { player.containerMenu = new RepairMenu(); return player.containerMenu; },
     foreignMenu: function () { return {}; },
     pickup: function (player, left, right, output) { return new RepairPickupEvent(player, left, right, output); },
@@ -177,6 +186,7 @@ if (typeof bridge === 'undefined') {
       if (name === 'net.neoforged.neoforge.event.entity.player.PlayerXpEvent$LevelChange') return 'LevelChange';
       if (name === 'net.neoforged.neoforge.common.NeoForge') return { EVENT_BUS: repairNative };
       if (name === 'net.minecraft.world.inventory.AnvilMenu') return RepairMenu;
+      if (name === 'net.minecraft.server.level.ServerPlayer') return RepairServerPlayer;
       if (name === 'java.util.WeakHashMap') return RepairWeakMap;
       if (name === 'java.util.List') {
         return { of: function (left, right, output) {
@@ -209,6 +219,21 @@ var Item = {
   exists: function (id) { return bridge.exists(id); },
   of: function (id) { return bridge.item(id); }
 };
+
+function checkRepairPlayerMapping() {
+  var assertions = 0;
+  [false, true].forEach(function (clientSide) {
+    var player = bridge.player(20, false, clientSide);
+    repairCheck(typeof player.level === 'object', 'KubeJS level is an object property');
+    var threw = false;
+    try { player.level(); } catch (error) { threw = String(error).indexOf('level') !== -1; }
+    repairCheck(threw, 'calling the mapped level property reproduces the runtime error');
+    var serverPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
+    repairEqual(player instanceof serverPlayer, !clientSide, 'physical side matches native player class');
+    assertions += 3;
+  });
+  return assertions;
+}
 
 function checkToolRepairs() {
   var keys = bridge.keys();
@@ -439,6 +464,32 @@ function checkRepairRefunds() {
     if (!player.getAbilities().instabuild) player.giveExperienceLevels(-event.getCost());
     return success(player, event, output);
   }
+  // Reported crash: putting a wooden hoe into the anvil, before any repair.
+  [false, true].forEach(function (clientSide) {
+    var player = bridge.player(1, false, clientSide);
+    var hoe = bridge.stack('minecraft:wooden_hoe', 59, 0, 1, 'minecraft:oak_planks');
+    var event = preview(player, hoe, empty());
+    repairEqual(event.getCost(), 173, 'wooden hoe insertion leaves earlier preview unchanged');
+    repairEqual(player.refunds, 0, 'wooden hoe insertion cannot grant XP');
+    var renamedHoe = preview(player, hoe, empty(), 'Garden hoe');
+    repairEqual(String(renamedHoe.getOutput().getHoverName().getString()), 'Garden hoe',
+      'wooden hoe client/server rename preview works with mapped level');
+    if (!clientSide) {
+      take(player, renamedHoe);
+      repairEqual(player.experienceLevel, 1, 'wooden hoe rename refunds deposit on server');
+    }
+    var damaged = bridge.stack('minecraft:wooden_hoe', 59, 58, 1, 'minecraft:oak_planks');
+    var repairedHoe = preview(player, damaged, bridge.item('minecraft:oak_planks'));
+    repairEqual(repairedHoe.getOutput().getDamageValue(), 0, 'wooden hoe repairs with one plank');
+    repairEqual(repairedHoe.getMaterialCost(), 1, 'wooden hoe repair consumes one plank');
+    if (!clientSide) {
+      take(player, repairedHoe, empty());
+      repairEqual(player.experienceLevel, 1, 'wooden hoe shift-click repair refunds once');
+    } else {
+      success(player, repairedHoe);
+      repairEqual(player.refunds, 0, 'mapped client player cannot receive a refund');
+    }
+  });
   [1, 2, 30, 100].forEach(function (levels) {
     var player = bridge.player(levels, false, false);
     var event = preview(player, pick(249), ingots(64), 'Refunded repair');

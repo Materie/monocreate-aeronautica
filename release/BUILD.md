@@ -9,7 +9,7 @@ Independent reproducibility qualification is documented below.
 
 Edit `release/release.json` **before** taking a snapshot: enclosing release,
 display name, stable/testing preset and updater version are centralized there.
-The current identity is `v1.2.9`; never replace the already published `v1.2.7`
+The current candidate identity is `v1.3.0`; never replace the published `v1.2.7`
 comparison baseline. Future candidates need their
 own reviewed identity. Historical role names/versions remain intentionally
 unchanged, independently of the enclosing release.
@@ -21,7 +21,9 @@ reproduction or uploadable replacements for v1.2.7.
 The v1.2.9 hotfix also adds a narrowly confined `mezz-ini` boolean merge for the
 MezzConfig GUI default/personal client files, disabling native-config discovery
 without replacing unrelated GUI preferences. No dependency versions change.
-The exact published v1.2.8 descriptor is additionally admitted as a direct start.
+The exact published v1.2.8 and v1.2.9 descriptors are admitted as direct starts.
+Version 1.3.0 additionally admits the two exact gameplay script paths in
+`PracticalUpdate.java`, with a freshly pinned runtime and corresponding source.
 No dependency or pack version change is needed to compile/test the updater locally:
 `python -B updater/build.py --jdk "<JDK 21>" --output "<NEW external directory>"`.
 Do not drop that JAR into a bootstrap-managed entry without pairing source/pins;
@@ -111,9 +113,13 @@ ClientSort's exact client-only addition and verified artifact identity are recor
 in `release/client_sort.py`, using the existing Cloth Config without upgrading it.
 `release/linear_bearings.py` records Linear Bearing 1.3.5 and Linear Bearings Fix
 1.0.3 in both roles, with artifact identities verified against Modrinth SHA-512.
-Both baseline comparison gates admit only these exact dependency additions, the client
-DH updater-policy rule and the exact v1.2.9 MezzConfig GUI policy rules;
-all pre-existing dependency payloads remain unchanged.
+`release/dh_ae2.py` binds the exact both-role DH 3.4.0-to-3.5.0 replacement
+and AE2 Utility 1.8.1 addition, also verified against official Modrinth SHA-512.
+Baseline gates admit only these exact dependency deltas and reviewed policy
+rules; every other pre-existing dependency payload remains unchanged.
+`release/gameplay_scripts.py` binds the two exact both-role script additions
+and their expanded corresponding-source scope. The shared generator-output
+policy is bound by `release/cobblestone_tuning.py`.
 They are not proof that every remote payload is still downloadable.
 
 `curseforge:<project>:<file>` stays a provider metadata locator, never a guessed
@@ -135,8 +141,9 @@ assembly nor this task claims a full payload acquisition/install.
 - `release/inputs/compatibility.json` separately binds supported old identities
   to their exact old descriptor hashes. Construction does not read old pack
   contents. The current reconstruction keeps the published starts; a new
-  identity also admits exact published v1.2.7. No start or older entry route is
-  retired. Existing entry-refresh artifacts remain at their original locations.
+  identity also admits exact published v1.2.7, v1.2.8 and v1.2.9. No start or
+  older entry route is retired. Existing entry-refresh artifacts remain at their
+  original locations.
 - `release/inputs/instance.cfg` and `mmc-pack.json` are the exact published
   launcher defaults/hooks/platform metadata. No personal settings or instances
   are exported. `prism-provenance.json` preserves historical authorship, while
@@ -193,7 +200,7 @@ python -B release/check.py --cache "<baseline regression cache>" --jdk "<pinned 
 The first command is the bounded v1.2.7-baseline comparison gate for this release,
 not a generic future gameplay-change approval. It checks the fixed baseline
 asset inventory, unchanged baseline installed identities/provider definitions,
-the three exact client additions, DH policy rule and client startup rules,
+the exact dependency/script deltas and settings rules documented above,
 complete descriptor reachability, all bundled hashes, setup hooks/source pairing
 and exact corresponding sources. `test_assembly.py` is mandatory in the routine
 suite, builds with only the fourteen cache objects (no predecessor archives), and
@@ -233,7 +240,7 @@ The three builds are intentionally not added to every push/PR.
 The routine local command still mandates one complete build, independently corrupted archive
 fixtures, source/export checks, and `AssemblyProbe.java`. The latter exercises
 the generated full descriptor topology and all bundled bytes through the public
-resolver for both roles, replacing all 465 external bodies/hash/size fields
+resolver for both roles, replacing all 472 external bodies/hash/size fields
 explicitly with tiny original test fixtures. It checks every declared predecessor,
 wrong pins and unsupported starts; the unmodified target must refuse unavailable
 official payloads. The existing synthetic update/recovery suite also runs against
@@ -242,18 +249,19 @@ proof of full official-payload acquisition or actual installation.
 
 Expected differences versus published v1.2.7:
 
-- The task-06 24 body-to-reference conversions and sorted/repinned indexes; 257
-  client and 207 server installed identities remain exact.
+- The 24 body-to-reference conversions and sorted/repinned indexes; all baseline
+  payloads except the exact DH replacement remain unchanged. The candidate has
+  266 client and 212 server payloads, including the new scripts.
 - Descriptor role IDs/order/virtual external paths are derived anew; all original
-  official locator/hash/size/role identities remain, plus the 24 hosted references.
+  official identities except DH remain, plus the hosted references and exact
+  reviewed additions.
   Graph manifest, target/envelope/channel bindings and release checksums change.
 - Full source and pack-customization source archives reflect current source/docs;
-  the scoped pack source allowlist is not expanded. Updater source ZIP stays exact
-  when its allowlisted source is unchanged; runtime stays provenance-pinned.
-   The launch-warning revision changes exactly five production Java
-  sources (controller, window, installed state, tool-maintenance gate and Prism
-  entry). Verification now requires that exact delta and the new runtime/source
-  pins rather than claiming that updater bytes still match the old release.
+  the scoped pack source allowlist adds only the two gameplay scripts and their
+  documentation/tests. Updater runtime and corresponding source stay paired.
+  Verification binds the eight reviewed production Java changes: controller,
+  window, installed state, tool-maintenance gate, Prism entry, config policy,
+  TOML helper and exact payload-path admission.
 - Fresh bootstrap JAR is the current source-built companion, rather than an old
   inherited JAR with historical unrelated classes. Its matching source is bundled.
   Existing hooks/launcher metadata are byte-exact; the bootstrap transport fixture
@@ -264,9 +272,8 @@ Expected differences versus published v1.2.7:
   preserving authorship. ZIP
   serialization of the unchanged tool bundle is canonical, not inherited.
 
-The only mod/settings changes are the three client QoL additions and client DH
-updater-policy rule documented in `pack/README.md`. Dedicated mod payloads and
-gameplay recipes are unchanged. Full remote-payload
+Mod/settings/gameplay changes are documented in `pack/README.md` and
+`docs/players/pack-fixes.md`; client and server must update together. Full remote-payload
 verification and actual Prism/game/server/continuing-world trials remain separate
 from automated packaging proof. See [ACCEPTANCE.md](ACCEPTANCE.md) for recorded
 passes, owner-approved scope and unperformed/deferred scenarios. The owner chose

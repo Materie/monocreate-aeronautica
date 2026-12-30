@@ -10,7 +10,7 @@ overlay based on published v1.2.5, without changing server files or the updater.
 ## Complete role definitions
 
 `client-integrated/` and `dedicated-server/` start from the verified v1.2.7 pack,
-with the exact v1.2.8 client QoL additions documented below. Each role has its own complete `pack.toml`,
+with the exact reviewed additions and DH upgrade documented below. Each role has its own complete `pack.toml`,
 `index.toml`, exact dependency metafiles, scripts and `payloads.tsv`. Role
 membership is explicit; do not derive server membership from a mod's `side`.
 Historical pack names and versions are deliberately preserved (client v1.2.6,
@@ -19,9 +19,10 @@ server v1.2.4); these labels are not the enclosing release version.
 The only representation change from the published graphs is replacing bundled
 component JAR/ZIPs with `.pw.toml` references to their exact existing hosted
 assets. Installed filenames, hashes and role membership are unchanged.
-Indexes are sorted and repinned accordingly. All pre-existing metafiles
-(including provider IDs/versions), scripts and payload manifests remain
-byte-identical. There are no mod JARs or third-party dependency bodies here.
+Indexes are sorted and repinned accordingly. Apart from the explicit DH upgrade,
+pre-existing metafiles (including provider IDs/versions) and scripts remain
+byte-identical; payload manifests additionally bind the reviewed new files.
+There are no mod JARs or third-party dependency bodies here.
 Separately hosted components are **not** consolidated into this repository.
 Keep their exact corresponding-source assets and scoped notices pinned by
 [`HOSTED-COMPONENTS.json`](../HOSTED-COMPONENTS.json) with runtime distribution;
@@ -90,6 +91,36 @@ that breaking a Bubble Gum Block drops it without a server crash.
 
 ## Editable versus generated
 
+### Both-role gameplay scripts
+
+`recipe-fixes/monocreate_seamless_ores.js` and
+`tool-repairs/monocreate_tool_repairs.js` are authored source. Identical installed
+copies in both roles are generated at their server-script and startup-script
+paths respectively. `release/gameplay_scripts.py` binds their exact reviewed
+SHA-256 identities and scoped source additions; source edits require explicit
+review and matching pins, not automatic expectation regeneration.
+The matching updater admits only these exact paths, not personal script folders.
+See [player behavior](../docs/players/pack-fixes.md) and
+[repair implementation](tool-repairs/README.md). Gameplay acceptance is separate.
+
+### Coordinated Distant Horizons and AE2 Utility
+
+Both roles now use Distant Horizons 3.5.0 and AE2 Utility 1.8.1 from Modrinth
+for NeoForge 1.21.1. `release/dh_ae2.py` binds the exact 3.4.0-to-3.5.0
+replacement, AE2 Utility addition and verified artifact identities.
+The existing AE2 19.2.18, client JEI 19.70.0.469 and NeoForge 21.1.266 satisfy
+AE2 Utility's declared requirements; no extra integration mods are added.
+DH excludes SSRD through 1.8.6; the pack retains SSRD 1.8.7 and its existing
+Iris/Sodium versions. Declared requirements are not runtime compatibility proof.
+
+Update client and server together. The selected smoke checks do not individually
+certify distant terrain rendering with/without shaders, LOD delivery, existing
+DH settings/LOD data or every JEI/AE2 transfer and pattern-encoding interaction;
+see the [acceptance record](../release/ACCEPTANCE.md) for scope and limits.
+AE2 Utility's built-in recipe tree was removed upstream; optional
+upload features requiring other addons are not promised by this pack.
+The existing client-only DH updater policy remains unchanged.
+
 ### v1.2.8 client QoL delta
 
 The client graph now adds Xaero's Minimap 26.6.0, Xaero's World Map 1.47.0
@@ -110,10 +141,9 @@ all existing baseline assertions; it permits only the exact added DH policy rule
 and the separately bound v1.2.9 client startup rules.
 No published baseline/checksum expectations are regenerated.
 
-DH 3.5.0 (available 2026-12-27) is deferred to a coordinated client/server patch;
-both roles retain 3.4.0 rather than assuming cross-version LOD compatibility.
-[AE2 Utility](https://modrinth.com/mod/ae2utility) 1.8.1 declares client **and**
-server required and is likewise deferred. This patch needs no server install.
+The original v1.2.8 client-only patch retained DH 3.4.0 and did not include
+AE2 Utility. The coordinated changes above supersede that deferral and require
+both roles to update.
 
 Pending in-game checks: join an unchanged server, open both maps/create a
 waypoint, edit JEI settings through the GUI without restarting, and confirm no

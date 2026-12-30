@@ -9,11 +9,30 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+## [1.3.0] — 2026-12-30
+
 ### Added
 
-- Add [Create: Linear Bearing](https://modrinth.com/mod/linear-bearing) 1.3.5
-  and [Linear Bearings Fix](https://modrinth.com/mod/linear-bearings-fix) 1.0.3
-  to client and server. Update both sides together.
+- **Linear Bearing** and **Linear Bearings Fix** add new Create components.
+- **ClientSort** provides inventory sorting and bulk transfers.
+- Lowered repair costs and added nugget repairs where applicable.
+- **AE2 Utility** improves JEI interactions with AE2.
+
+### Fixed
+
+- Fill missing **Seamless Ores** crushing and smelting recipes while preserving
+  existing processing routes.
+
+### Changed
+
+- Supported tool repairs and item renaming have **no net XP cost**: one level
+  is required, then refunded after pickup.
+- Reduce mechanical cobblestone-generator output to **0.03 blocks per second
+  per RPM**, also affecting stone, basalt, limestone and scoria.
+- Update **Distant Horizons** from 3.4.0 to **3.5.0** on client and server.
+
+Update both client and server together, then fully restart.
+See the [known server-join issue and restart workaround](docs/players/pack-fixes.md#joining-a-server).
 
 ## [1.2.9] — 2026-12-27 — Client startup hotfix
 

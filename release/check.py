@@ -187,7 +187,9 @@ def main():
         probe("BootstrapProbe", stage, cache / "v1.2.6", work / "bootstrap", "v1.2.7")
         if args.network_probes:
             for role, extra in (("client-integrated", ()), ("dedicated-server", ("server",))):
-                probe("PackwizScriptTest", candidate / role, candidate / "tools", work / role, *extra)
+                # Exercise the current source scripts, not the immutable 1.2.7
+                # graphs retained above for historical backend/bootstrap probes.
+                probe("PackwizScriptTest", ROOT / "pack" / role, candidate / "tools", work / role, *extra)
         if args.release_source_map:
             probe("ReleaseProbe", candidate, external(args.release_source_map, "Release source map"),
                   work / "full-preview", args.prism.resolve(strict=True), "v1.2.7", "v1.2.6")

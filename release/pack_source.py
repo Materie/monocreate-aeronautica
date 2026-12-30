@@ -14,8 +14,10 @@ from check import verified_assets
 import client_qol
 import client_sort
 import linear_bearings
+import dh_ae2
 import client_startup
 import cobblestone_tuning
+import gameplay_scripts
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("client-integrated", "dedicated-server")
@@ -53,6 +55,8 @@ def generated_scripts():
     return {
         "client-integrated/" + SCRIPT: cleanup.render_script() + b"\n" + label,
         **{role + "/" + RECIPE: recipe for role in ROLES},
+        **{role + "/" + name: raw for role in ROLES
+           for name, raw in gameplay_scripts.definitions(ROOT).items()},
     }
 
 
@@ -177,7 +181,8 @@ def import_baseline(cache):
         graph(tree)
         output.update({prefix + n: raw for n, raw in tree.items()})
     output["selected-policy.mca"] = archive["selected-policy.mca"]
-    require(all(output[n] == raw for n, raw in generated_scripts().items()), "Customization rendering drift")
+    require(all(output[n] == raw for n, raw in generated_scripts().items()
+                if n.split("/", 1)[1] not in gameplay_scripts.SCRIPTS), "Customization rendering drift")
     inspect(output)
     # Import is deliberately one-shot and cannot overwrite a previous/user import.
     targets = [ROOT / "pack" / role for role in ROLES] + [ROOT / "pack/selected-policy.mca"]
@@ -197,10 +202,11 @@ def compare(cache):
         old = {n.removeprefix(prefix): raw for n, raw in archive.items() if n.startswith(prefix)}
         current = read_tree(ROOT / "pack" / role)
         # Remove only exact reviewed additions before checking every baseline byte.
-        additions = linear_bearings.definitions() | (
+        additions = gameplay_scripts.definitions() | linear_bearings.definitions() | (
+            {n: raw for n, raw in dh_ae2.definitions().items() if n != dh_ae2.DH_PATH}) | (
             client_qol.definitions() | client_sort.definitions()
             if role == "client-integrated" else {})
-        added_rows = linear_bearings.payload_rows() + (
+        added_rows = gameplay_scripts.payload_rows() + linear_bearings.payload_rows() + dh_ae2.payload_rows()[1:] + (
             client_qol.payload_rows() + client_sort.payload_rows()
             if role == "client-integrated" else [])
         for name, raw in additions.items():
@@ -208,6 +214,17 @@ def compare(cache):
             require(current.get(name) == raw, label + name)
         require(current == refreshed(current), role + ": index refresh drift")
         comparison = dict(current)
+        require(current.get(dh_ae2.DH_PATH) == dh_ae2.definitions()[dh_ae2.DH_PATH],
+                "Reviewed DH upgrade changed")
+        require(old.get(dh_ae2.DH_PATH) == dh_ae2.OLD_DH_DEFINITION,
+                "Unexpected DH baseline definition")
+        comparison[dh_ae2.DH_PATH] = dh_ae2.OLD_DH_DEFINITION
+        rows = comparison["payloads.tsv"].splitlines(keepends=True)
+        new_dh_row = dh_ae2.payload_rows()[0]
+        require(rows.count(new_dh_row) == 1 and dh_ae2.OLD_DH_ROW not in rows,
+                "Missing/duplicate reviewed DH replacement")
+        rows[rows.index(new_dh_row)] = dh_ae2.OLD_DH_ROW
+        comparison["payloads.tsv"] = b"".join(rows)
         for name in additions:
             del comparison[name]
         if additions:
@@ -271,7 +288,7 @@ def compare(cache):
             require(any(a["sha256"] == sha(raw) and a["bytes"] == len(raw) for a in hosted_assets()),
                     "Missing matching source obligation pin: " + name)
     print(f"PASS baseline comparison: {components} bundled occurrences replaced by exact hosted references; "
-             "only exact client QoL and both-role Linear Bearing additions, DH policy, client startup workaround and cobblestone output tuning admitted; all baseline content unchanged")
+             "only exact gameplay scripts, client QoL, Linear Bearing and AE2 Utility additions, DH 3.5.0 upgrade, DH policy, client startup workaround and cobblestone output tuning admitted; all other baseline content unchanged")
 
 
 def refresh():

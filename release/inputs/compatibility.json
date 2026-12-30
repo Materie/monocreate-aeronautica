@@ -9,5 +9,6 @@
   "start.v1.2.6": "4123826ec4413f69b180ce3099bcab4d47f8fd8d3cbc6e3134759771359e3075",
   "start.v1.2.7": "4771dc822f41a30b15e96d8013b4c45180c7ba0a1c7770fe36aa25c0669dada5",
   "start.v1.2.8": "f1f3dbd5617246c189daf00cf7c9868adba794f603f1114dd7e19ce1bf242f9d",
-  "starts": "empty,same-target,test-2026.12.06-rc3,v1.2,v1.2.1,v1.2.2,v1.2.3,v1.2.4,v1.2.5,v1.2.6,v1.2.7,v1.2.8"
+  "start.v1.2.9": "3e5abbf01480a5269b53834ae68f632142af818d1455fb8543a5a4b19730da5f",
+  "starts": "empty,same-target,test-2026.12.06-rc3,v1.2,v1.2.1,v1.2.2,v1.2.3,v1.2.4,v1.2.5,v1.2.6,v1.2.7,v1.2.8,v1.2.9"
 }

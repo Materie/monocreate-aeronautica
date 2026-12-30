@@ -26,7 +26,8 @@ change, shell byproduct, or world-generation change is introduced.
 
 ## Build and validation
 
-The existing `../jei-cleanup/build.py` builds the combined pending batch. It puts
+The normal `release/pack_source.py` generator, and the historical
+`../jei-cleanup/build.py` overlay, put
 this exact file at `kubejs/server_scripts/monocreate_coconut_milk.js` in **both**
 role graphs. KubeJS and Rhino are now both-role dependencies; Better Advanced
 Tooltips and the JEI display script remain client-only.
@@ -36,7 +37,8 @@ fixture can run with the pinned Rhino engine via `RhinoRecipeTest.java`. These
 are synthetic event tests, not full Minecraft recipe-deserialization or gameplay
 acceptance. Verify pressing two coconuts yields 500 mB in the eventual owner
 runtime test. The updater must be rebuilt and pinned during release assembly;
-only these two exact managed script paths are admitted, not personal scripts.
+only the exact managed script paths listed in the updater's `INSTALL-STATE.md`
+are admitted, not personal scripts.
 
 The source overlay is not an assembled release. No live installation/world
 access, remote push, version selection or publication is performed here.
@@ -68,6 +70,7 @@ compatibility IDs fail validation before additions are applied.
 Run `node pack/recipe-fixes/tests/seamless.cjs`. `RhinoSeamlessTest.java` runs the
 same fixture in the pinned Rhino engine with Java collection, record and Gson
 bridges. Both are contract tests, not a full Minecraft/KubeJS runtime acceptance
-claim. The intended installed path is
-`kubejs/server_scripts/monocreate_seamless_ores.js` in both roles; source changes
-alone do not install it or update release inventories.
+claim. The generated installed path is
+`kubejs/server_scripts/monocreate_seamless_ores.js` in both roles from 1.3.0.
+`release/gameplay_scripts.py` binds the reviewed bytes; indexes, payload
+manifests and scoped source exports include this script and its tests.

@@ -9,6 +9,66 @@ explicit owner approval and justification.
 
 ## Proportionate scope
 
+### v1.3.0 — selected smoke checks complete; publication held
+
+The requested sequence is single-player testing first, then a separate disposable
+multiplayer server after the single-player result. No publication or existing
+installation/world change is authorized by candidate preparation.
+
+Changed-area scope: both new gameplay scripts (ore processing and anvil
+repair/rename deposit/refund), generator rate, ClientSort, bearing components,
+AE2 Utility's JEI/AE2 interactions, and DH 3.5.0 rendering/LOD delivery.
+Check startup errors, item/components/XP preservation, normal and shift-click
+operations, save/reopen, and matching client/server behavior as applicable.
+**Single-player result — 2026-12-30:** the corrected candidate's anvil behavior
+and the checklist checks selected by the tester work, as reported after testing.
+This is a bounded single-player pass, not a claim that every listed scenario or
+mod interaction was exercised. Dedicated results and limits are recorded below.
+New startup scripts require a full restart. Automated regressions and candidate
+artifact qualification are separate gates.
+
+**Initial anvil trial: FAIL — 2026-12-30.** Inserting a wooden hoe triggered
+a client `Container click` crash in the repair script's server-side check.
+KubeJS exposes `player.level` as an object, so invoking `player.level()` threw
+a repeated TypeError. The log reports an 8 GiB maximum heap and no
+OutOfMemoryError; extra RAM is not a fix. Refund-side identification now uses
+native `ServerPlayer` identity. Node and pinned-Rhino fixtures model the mapped
+property and cover the reported hoe operation. The corrected-client retest
+**PASSED**, as reported by the tester. Do not use the initial test ZIP for
+further acceptance.
+
+**Disposable server trial:** setup and local startup are authorized after that
+single-player result. The tester selected a 12 GiB maximum heap and explicitly
+accepted the Minecraft EULA. Use the same corrected candidate, a new world,
+loopback-only networking and online authentication; no live server or world is
+in scope. Dedicated installation and startup **PASSED**: the exact corrected
+candidate's 212 payloads and native NeoForge platform verified, the server reached
+`Done`, and its loopback-only listener was checked. KubeJS startup and server
+scripts each reported zero errors/warnings. Other mod/resource compatibility
+errors remain in the startup log; startup success is not a clean-log or universal
+compatibility claim. Initial client join **FAILED**: NeoForge rejected the server's
+`create:andesite_encased_large_cogwheel` item key, absent from the client's item
+registry. Shared mod JARs and relevant common configs/startup scripts match.
+After a full client restart, direct multiplayer
+join **PASSED** and the tester confirmed the tuff-iron crushing route in JEI.
+That viewer check does not claim an actual crushing-machine run. The first
+client's frozen startup snapshot already lacked the cogwheel item, and its
+retained registration callbacks had not completed. Three subsequent isolated
+startups (two traced, one fresh without tracing) had matching client/server
+item and block key sets. The original trigger was not reproduced or proven;
+the successful restart is a workaround, not a claimed permanent fix. No
+speculative dependency or gameplay changes were made for this mismatch.
+Dedicated anvil gameplay and save/stop/restart/rejoin are not claimed passed.
+
+The tester considers the performed single-player checks, successful dedicated
+join and JEI tuff-iron crushing check sufficient for this release's gameplay
+scope. Remaining listed scenarios were not performed and are not additional
+blanket release gates. Keep the known startup issue disclosed in the
+[player guidance](../docs/players/pack-fixes.md#joining-a-server).
+Publication is explicitly held until the coordinated live-server update;
+final source review, committed-source assembly and artifact verification remain
+required. No tag, push, upload or live-server operation is authorized yet.
+
 ### v1.2.9 client startup hotfix — 2026-12-27
 
 The owner requested publication after testing the local workaround on their

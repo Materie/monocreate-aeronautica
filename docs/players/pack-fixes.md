@@ -1,4 +1,76 @@
-# Copper Pot JEI label — 1.2.6
+# Pack fixes
+
+## Gameplay and quality of life — 1.3.0
+
+Update both client and server and fully restart; `/reload` alone cannot load
+the tool-repair startup script. Server administrators need the matching new
+Server-Setup tools and the normal stopped-server backup before updating.
+
+### Ore processing
+
+Registered Seamless Ores variants gain missing crushing, smelting and blasting
+routes where their source ore already has one. Cooking routes also enable
+Create's lava-fan bulk processing. Existing routes, yields, chances, cooking
+experience and source-recipe stone byproducts are preserved; tuff ores use the
+appropriate deepslate source. Zinc cooking already covered by tags is not
+duplicated. Mining, Fortune, Silk Touch and world generation are unchanged.
+The fix prevents future processing losses; it cannot recover consumed items.
+
+### Tool repairs and renaming
+
+Supported tools are vanilla tools, Ironworks standard tools and paxels, and
+Deeper and Darker resonarium/warden tools. Only their valid existing repair
+materials are accepted.
+
+| Tool | Whole materials for a nominal full repair | Matching nuggets |
+| --- | --- | --- |
+| Pickaxe | 2 | 18 |
+| Axe | 2 | 18 |
+| Sword | 2 | 14 |
+| Paxel | 3 | 27 |
+| Shovel | 1 | 5 |
+| Hoe | 1 | 9 |
+
+Only enough material for the actual damage is consumed. Durability rounds down
+once per operation, so repairing a batch can waste less than one-at-a-time use.
+Nuggets work for iron, gold, copper, brass, bronze and steel where the matching
+ingot is a valid repair material. No diamond fragments or new nugget items.
+
+Covered material repairs and renaming/clearing names on any item require one
+level, refunded after successful pickup: the net XP cost is zero, but survival
+players at zero levels cannot take the output. The anvil displays a one-level
+cost. Previewing/canceling does not grant XP. Enchantments, names unless changed,
+components and existing prior-work data are preserved; covered operations do
+not increase prior-work penalties. Armor, unlisted tools, item-to-item repairs,
+enchantment application/merging and normal anvil breakage remain unchanged.
+
+### Generators and new mods
+
+Create Cobblestone's mechanical generators produce RPM × 0.03 blocks/second
+at 20 TPS for cobblestone, stone, basalt, limestone and scoria (7.68 at 256 RPM).
+Other settings stay unchanged; custom generator types may override the rate.
+
+Linear Bearing 1.3.5 and Linear Bearings Fix 1.0.3 add Create components.
+ClientSort 3.89.2 adds client-side sorting/restocking/bulk transfers; middle-click
+sorts by default. Keep its special-container exclusions and choose personal
+keybinds/settings as needed. AE2 Utility 1.8.1 improves JEI ingredient transfer
+and pattern encoding with AE2; optional addon-dependent features are not
+promised, and its old built-in recipe tree is not included.
+Distant Horizons is updated to 3.5.0 on both sides; other rendering dependencies
+and the policy disabling its client update checker remain unchanged.
+
+### Joining a server
+
+If joining reports an unknown registry key such as
+`create:andesite_encased_large_cogwheel`, fully quit Minecraft and relaunch it
+before reconnecting. This resolved one observed failure with matching client
+and server mod files; the underlying cause remains unresolved. If it persists,
+keep both logs and check that both sides have been updated.
+
+The managed script list below applies to this release as well as the
+earlier customizations. Personal KubeJS files are not directory-wide managed.
+
+## Copper Pot JEI label — 1.2.6
 
 Original Materie/AI-assisted workaround, 2026-12-08; scoped MIT.
 
@@ -51,6 +123,8 @@ Only these exact script destinations are managed:
 
 - `kubejs/client_scripts/monocreate_jei_cleanup.js` — client only.
 - `kubejs/server_scripts/monocreate_coconut_milk.js` — both roles.
+- `kubejs/server_scripts/monocreate_seamless_ores.js` — both roles, added in 1.3.0.
+- `kubejs/startup_scripts/monocreate_tool_repairs.js` — both roles, added in 1.3.0.
 
 Personal KubeJS files are preserved. An occupied or edited managed script refuses
 updates rather than silently overwriting it. Keep diagnostics and follow the
@@ -72,5 +146,6 @@ Inherited component/tool notices and matching sources remain included unchanged.
 
 Build, actual Rhino-engine fixtures, scoped stock-packwiz install/update/refusal/
 backup checks and read-only role previews are distinct from gameplay acceptance.
-Full in-game acceptance remains pending; automated passes do not establish it.
+The performed gameplay checks and their limits are recorded in the
+[release acceptance record](https://github.com/Materie/monocreate-aeronautica/blob/main/release/ACCEPTANCE.md).
 No live installation, server restart or world edit is authorized by this guide.

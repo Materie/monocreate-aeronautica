@@ -249,6 +249,11 @@
     "locator": "https://cdn.modrinth.com/data/aaRl8GiW/versions/EE1FHDyD/prickle-neoforge-1.21.1-21.1.11.jar",
     "sha256": "ccf46c442ed3c7fe41ad056f0940560829ec4dd88360985dfacd78f4614eb167"
   },
+  "2edc73779aefc0e0d019e5d4e9d60e8f95fe9dd81b020e26bbe0f4bb45799be5": {
+    "bytes": 30336220,
+    "locator": "https://cdn.modrinth.com/data/uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+    "sha256": "527a083f9b5e4a1c80409321ac05274fff4c47a0cd30e33ffb9172d9481e0a81"
+  },
   "3136c7f75d6f594895af78a6bf9770ad740ca331d165db485e653b576330b24c": {
     "bytes": 75804,
     "locator": "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar",
@@ -468,11 +473,6 @@
     "bytes": 10329975,
     "locator": "https://cdn.modrinth.com/data/ofdM7yJE/versions/ReqQpW6c/EclipticSeasons-1.21.1-neoforge-0.15.5.1.jar",
     "sha256": "8dedab797da54560dec2d824d2dce1802d8038151f8905c5dc876dfddb3df3b2"
-  },
-  "5af396a694b3c855875cacca129a9572b1e0c8f32ff8eb65183875c3ccbad0af": {
-    "bytes": 31246038,
-    "locator": "https://cdn.modrinth.com/data/uCdwusMi/versions/NDESCE0g/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar",
-    "sha256": "f7fb18da888cd0cdb7130f7e654a6544ef35f788ccf2279f2cbc280d82596730"
   },
   "5b41d5913190fb0ff7c0743332492a2c9a46a8c3ad1b87e1818792c385dbc0a6": {
     "bytes": 495109,
@@ -733,6 +733,11 @@
     "bytes": 131893,
     "locator": "https://cdn.modrinth.com/data/cl5ec0Qm/versions/7SEGJEQj/addonslib-neoforge-1.21.1-1.14.jar",
     "sha256": "788323e3a19258a073112f3b89161d51f3f9e283eee8d662a8c61c428fea8639"
+  },
+  "8f0ade55d7d9490205e9801744d6179f4efe66b9e45eea7d067ef370ada50eac": {
+    "bytes": 718720,
+    "locator": "https://cdn.modrinth.com/data/kJXRtOkZ/versions/Ck0YB8pj/ae2utility-1.8.1.jar",
+    "sha256": "e54bc2c2093502115d2bc0e72a2100c75a4fa9789e83a97336e643a32a36acca"
   },
   "8f67431cc1130e867dd233467602e7ad23450089b559f04a8957ad1e95177db9": {
     "bytes": 37653,

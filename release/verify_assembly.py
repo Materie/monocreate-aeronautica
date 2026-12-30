@@ -11,7 +11,10 @@ import pack_source
 import client_qol
 import client_sort
 import linear_bearings
+import dh_ae2
 import client_startup
+import cobblestone_tuning
+import gameplay_scripts
 from verify_contract import verify_graphs, fields as strict_fields
 
 # Independent documentation contract, not read from the builder/export mapping.
@@ -66,14 +69,14 @@ def verify_bindings(assets, current, old, delivery):
     require(channel["envelope-sha256"] == sha(assets["envelope.mca"]), "Envelope binding mismatch")
 
 def verify_updater_revision(assets, baseline, delivery):
-    """Local-file launch and client INI fix, with exact source/runtime bounds.
+    """Reviewed launch, INI and exact gameplay-script paths, with source/runtime bounds.
     Keep original baseline pins; never treat arbitrary updater changes as cleanup."""
     source, old_source = (unzip(a["updater-source.zip"]) for a in (assets, baseline))
     changed = {n for n in source if n.endswith(".java") and not n.startswith("tests/")
                and source[n] != old_source.get(n)}
     require(changed == {"CompanionController.java", "CompanionWindow.java", "InstallState.java",
                          "ToolMaintenance.java", "PrismOnboarding.java", "ConfigPolicy.java",
-                         "RequiredToml.java"}, "Unexpected updater source delta")
+                         "RequiredToml.java", "PracticalUpdate.java"}, "Unexpected updater source delta")
     provenance = json.loads(source["PROVENANCE.json"])
     require(set(source) == set(provenance["export_allowlist"]), "Updater source membership mismatch")
     require(sha(assets["updater.jar"]) == provenance["updater_jar_sha256"], "Updater runtime pin mismatch")
@@ -126,6 +129,16 @@ def verify_archives(assets, baseline):
         before = {n[len(role) + 1:]: b for n, b in old.items() if n.startswith(role + "/")}
         payloads = pack_source.graph(graph)[1]
         expected_payloads = pack_source.graph(before)[1]
+        for name, raw in gameplay_scripts.definitions().items():
+            assert graph[name] == raw, name
+            expected_payloads[name] = ("sha256", sha(raw))
+        assert before[dh_ae2.DH_PATH] == dh_ae2.OLD_DH_DEFINITION
+        assert expected_payloads.pop("mods/" + dh_ae2.OLD_DH_FILENAME) == (
+            "sha512", dh_ae2.OLD_DH_SHA512)
+        for _, _, _, _, filename, digest in dh_ae2.MODS:
+            expected_payloads["mods/" + filename] = ("sha512", digest)
+        for name, raw in dh_ae2.definitions().items():
+            assert graph[name] == raw, name
         for _, _, _, _, filename, digest in linear_bearings.MODS:
             expected_payloads["mods/" + filename] = ("sha512", digest)
         for name, raw in linear_bearings.definitions().items():
@@ -143,13 +156,20 @@ def verify_archives(assets, baseline):
         for name, raw in before.items():
             if name == "payloads.tsv":
                 remaining = graph[name].splitlines(keepends=True)
+                new_dh_row = dh_ae2.payload_rows()[0]
+                assert remaining.count(new_dh_row) == 1 and dh_ae2.OLD_DH_ROW not in remaining
+                remaining[remaining.index(new_dh_row)] = dh_ae2.OLD_DH_ROW
                 added_rows = linear_bearings.payload_rows() + (
                     client_qol.payload_rows() + client_sort.payload_rows()
                     if role == "client-integrated" else [])
+                added_rows += dh_ae2.payload_rows()[1:] + gameplay_scripts.payload_rows()
                 for row in added_rows:
                     assert remaining.count(row) == 1
                     remaining.remove(row)
                 assert b"".join(remaining) == raw
+            elif name == dh_ae2.DH_PATH:
+                assert raw == dh_ae2.OLD_DH_DEFINITION
+                assert graph[name] == dh_ae2.definitions()[name]
             elif name not in ("index.toml", "pack.toml") and not name.endswith((".jar", ".zip")):
                 assert graph[name] == raw, name
         old_pack, new_pack = (tomllib.loads(g["pack.toml"].decode()) for g in (before, graph))
@@ -159,11 +179,15 @@ def verify_archives(assets, baseline):
         for root in descriptor[key].split(","):
             walk(root, "shared", set())
     assert reachable == set(rows)
-    # All original remote identities preserved, plus the 24 body-to-reference
-    # occurrences imported in task 06; no restricted body is silently mirrored.
+    # Preserve every remote identity except the exact reviewed DH replacement.
+    # The 24 body-to-reference conversions do not silently mirror dependencies.
     def external(row):
         return tuple(row[i] for i in (1, 2, 3, 4, 5))
     original = {external(r) for r in old_rows.values() if r[5] != "release"}
+    old_dh = dh_ae2.OLD_DH_BINARY
+    for role in ("client-integrated", "dedicated-server"):
+        original.remove((old_dh["sha256"], "payload", role,
+                         str(old_dh["bytes"]), old_dh["locator"]))
     actual = {external(r) for r in rows.values() if r[5] != "release"}
     assert original <= actual
     converted = set()
@@ -178,11 +202,12 @@ def verify_archives(assets, baseline):
                  for p in (client_qol.binary_inputs() | client_sort.binary_inputs()).values()}
     additions.update((p["sha256"], "payload", role, str(p["bytes"]), p["locator"])
                      for role in ("client-integrated", "dedicated-server")
-                     for p in linear_bearings.binary_inputs().values())
+                     for p in (linear_bearings.binary_inputs() | dh_ae2.binary_inputs()).values())
     assert actual == original | converted | additions
     assert current["selected-policy.mca"] == old["selected-policy.mca"].replace(
         b"profile=selected-tuning-v1\n",
-        b"profile=selected-tuning-v1\n" + client_startup.POLICY_ADDITION + client_qol.POLICY_ADDITION)
+        b"profile=selected-tuning-v1\n" + cobblestone_tuning.POLICY_ADDITION
+        + client_startup.POLICY_ADDITION + client_qol.POLICY_ADDITION)
     for name, source in {
         "MAINTENANCE.txt": "updater/MAINTENANCE.txt", "TUNING.md": "updater/TUNING.md",
         "SERVER-ENTRY.md": "updater/SERVER-ENTRY.md", "update-server.cmd": "updater/update-server.cmd",
@@ -215,6 +240,9 @@ def verify_archives(assets, baseline):
     if envelope["release"] not in ("v1.2.7", "v1.2.8"):
         expected_starts["start.v1.2.8"] = "f1f3dbd5617246c189daf00cf7c9868adba794f603f1114dd7e19ce1bf242f9d"
         expected_inventory += ",v1.2.8"
+    if envelope["release"] not in ("v1.2.7", "v1.2.8", "v1.2.9"):
+        expected_starts["start.v1.2.9"] = "3e5abbf01480a5269b53834ae68f632142af818d1455fb8543a5a4b19730da5f"
+        expected_inventory += ",v1.2.9"
     assert {k: v for k, v in envelope.items() if k.startswith("start.")} == expected_starts
     assert envelope["starts"] == expected_inventory
     config = json.loads(delivery["release/release.json"])
@@ -228,7 +256,9 @@ def verify_archives(assets, baseline):
     require(unzip(assets["bundled-tools.zip"]) == tools, "Tool bundle membership/bytes mismatch")
     for name, component in (("pack-customization-source.zip", "pack"), ("updater-source.zip", "updater")):
         source = unzip(assets[name])
-        require(set(source) == set(unzip(baseline[name])), "Component source scope changed: " + name)
+        additions = gameplay_scripts.SOURCE_ADDITIONS if component == "pack" else set()
+        require(set(source) == set(unzip(baseline[name])) | additions,
+                "Component source scope changed: " + name)
         require(all(raw == delivery[component + "/" + n] for n, raw in source.items()),
                 "Component source differs from full source export: " + name)
     prism, old_prism = (unzip(a["Prism-Setup.zip"]) for a in (assets, baseline))

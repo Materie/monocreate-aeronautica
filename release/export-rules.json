@@ -32,6 +32,15 @@
     "jei-label-fixes/tests/test_build.py",
     "recipe-fixes/PROVENANCE.md", "recipe-fixes/monocreate_coconut_milk.js",
     "recipe-fixes/tests/RhinoRecipeTest.java", "recipe-fixes/tests/recipe-fixture.js",
-    "recipe-fixes/tests/recipe.cjs"
+    "recipe-fixes/tests/recipe.cjs",
+    "recipe-fixes/monocreate_seamless_ores.js",
+    "recipe-fixes/tests/seamless-fixture.js",
+    "recipe-fixes/tests/seamless.cjs",
+    "recipe-fixes/tests/RhinoSeamlessTest.java",
+    "tool-repairs/README.md", "tool-repairs/PROVENANCE.md",
+    "tool-repairs/monocreate_tool_repairs.js",
+    "tool-repairs/tests/repair-fixture.js",
+    "tool-repairs/tests/repair.cjs",
+    "tool-repairs/tests/RhinoRepairTest.java"
   ]
 }

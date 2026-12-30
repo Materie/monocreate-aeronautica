@@ -4,7 +4,9 @@
 import dev.latvian.mods.rhino.Context;
 import dev.latvian.mods.rhino.ContextFactory;
 import dev.latvian.mods.rhino.NativeJavaClass;
+import dev.latvian.mods.rhino.NativeJavaObject;
 import dev.latvian.mods.rhino.Scriptable;
+import dev.latvian.mods.rhino.type.TypeInfo;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.Consumer;
@@ -103,7 +105,7 @@ public final class RhinoRepairTest {
         World(boolean clientSide) { this.clientSide = clientSide; }
         public boolean isClientSide() { return clientSide; }
     }
-    public static final class Player {
+    public static class Player {
         public int experienceLevel;
         public double experienceProgress = 0.375;
         public int totalExperience = 1234;
@@ -122,6 +124,8 @@ public final class RhinoRepairTest {
         }
         public Abilities getAbilities() { return abilities; }
         public World level() { return world; }
+        // KubeJS supplies this getter as a mapped level property.
+        public World getLevel() { return world; }
         public void giveExperienceLevels(int amount) {
             var event = new LevelChange(this, amount);
             if (amount < 0 && cancelCharges) event.canceled = true;
@@ -130,6 +134,21 @@ public final class RhinoRepairTest {
             if (event.isCanceled() || (amount < 0 && cancelAfterChargeEvent)) return;
             experienceLevel += event.getLevels();
             if (event.getLevels() > 0) refunds++;
+        }
+    }
+    public static final class ServerPlayer extends Player {
+        ServerPlayer(int levels, boolean creative, Native events) {
+            super(levels, creative, false, events);
+        }
+    }
+    public static final class MappedContext extends Context {
+        MappedContext(ContextFactory factory) { super(factory); }
+        @Override
+        public Scriptable wrapAsJavaObject(Scriptable scope, Object object, TypeInfo type) {
+            Scriptable wrapped = super.wrapAsJavaObject(scope, object, type);
+            if (object instanceof Player player && wrapped instanceof NativeJavaObject nativeObject)
+                nativeObject.addCustomProperty("level", TypeInfo.of(World.class), cx -> player.getLevel());
+            return wrapped;
         }
     }
     public static final class LevelChange {
@@ -228,7 +247,8 @@ public final class RhinoRepairTest {
             return new Event(left, right, name, player);
         }
         public Player player(int levels, boolean creative, boolean clientSide) {
-            return new Player(levels, creative, clientSide, nativeEvents);
+            return clientSide ? new Player(levels, creative, true, nativeEvents)
+                : new ServerPlayer(levels, creative, nativeEvents);
         }
         public Menu newMenu(Player player) {
             Menu menu = new Menu();
@@ -249,6 +269,7 @@ public final class RhinoRepairTest {
                 case "net.neoforged.neoforge.event.entity.player.PlayerXpEvent$LevelChange" -> new NativeJavaClass(cx, scope, LevelChange.class);
                 case "net.neoforged.neoforge.common.NeoForge" -> new Bus(nativeEvents);
                 case "net.minecraft.world.inventory.AnvilMenu" -> new NativeJavaClass(cx, scope, Menu.class);
+                case "net.minecraft.server.level.ServerPlayer" -> new NativeJavaClass(cx, scope, ServerPlayer.class);
                 case "net.minecraft.world.item.ItemStack" -> new NativeJavaClass(cx, scope, Stack.class);
                 case "java.util.WeakHashMap" -> new NativeJavaClass(cx, scope, WeakHashMap.class);
                 case "java.util.List" -> new NativeJavaClass(cx, scope, List.class);
@@ -261,14 +282,18 @@ public final class RhinoRepairTest {
     }
     public static void main(String[] args) throws Exception {
         Path root = Path.of(args[0]);
-        Context cx = new ContextFactory().enter();
+        Context cx = new ContextFactory() {
+            @Override protected Context createContext() { return new MappedContext(this); }
+        }.enter();
         var scope = cx.initStandardObjects();
         cx.addToScope(scope, "bridge", new Bridge(cx, scope));
         cx.evaluateString(scope, Files.readString(root.resolve("tests/repair-fixture.js")), "fixture", 1, null);
+        Object mapping = cx.evaluateString(scope, "checkRepairPlayerMapping()", "mapped player assertions", 1, null);
         cx.evaluateString(scope, Files.readString(root.resolve("monocreate_tool_repairs.js")), "repair", 1, null);
         Object result = cx.evaluateString(scope, "checkToolRepairs()", "assertions", 1, null);
         Object refunds = cx.evaluateString(scope, "checkRepairRefunds()", "refund assertions", 1, null);
         System.out.println("Pinned Rhino passed " + result + " repair + " + refunds +
-                " refund assertions with Java event/stack/component/String/Consumer/WeakHashMap bridges.");
+                " refund assertions and " + mapping +
+                " mapped-player assertions with Java event/stack/component/String/Consumer/WeakHashMap bridges.");
     }
 }

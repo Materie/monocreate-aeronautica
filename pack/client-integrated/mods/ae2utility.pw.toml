@@ -1,0 +1,13 @@
+name = "AE2 Utility"
+filename = "ae2utility-1.8.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "d653d90a3568af5aeb56c2960e68996b0cf35904602dc0ab4c7c42011c5785c0e7ceefaf4120fbdf942a9e687b823257122ece57297cf3f5d3fcc697fa24aac6"
+mode = "url"
+url = "https://cdn.modrinth.com/data/kJXRtOkZ/versions/Ck0YB8pj/ae2utility-1.8.1.jar"
+
+[update.modrinth]
+mod-id = "kJXRtOkZ"
+version = "Ck0YB8pj"

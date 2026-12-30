@@ -6,6 +6,16 @@ hash = "43476c2bd5a766b1b42b869341b2ec408a1e4209c7ef68ff326291fb14dd3cb5"
 metafile = false
 
 [[files]]
+file = "kubejs/server_scripts/monocreate_seamless_ores.js"
+hash = "4ae43d2f11cc6489699292ef672f582af30842de924a472c924d73035a5f6d53"
+metafile = false
+
+[[files]]
+file = "kubejs/startup_scripts/monocreate_tool_repairs.js"
+hash = "8b91a82805a832f403bac9276f235f0e5278774c8651ecb69e9920577c53d28a"
+metafile = false
+
+[[files]]
 file = "mods/addonslib.pw.toml"
 hash = "8dff266098145e66bc53450d67766d6656c97788e118618bb13716c9e0de4015"
 metafile = true
@@ -18,6 +28,11 @@ metafile = true
 [[files]]
 file = "mods/ae2.pw.toml"
 hash = "823ebc824cbd2879cd9be30f9e1e3b90a33e9acf49f95f139dfca7bfb636933c"
+metafile = true
+
+[[files]]
+file = "mods/ae2utility.pw.toml"
+hash = "8f0ade55d7d9490205e9801744d6179f4efe66b9e45eea7d067ef370ada50eac"
 metafile = true
 
 [[files]]
@@ -322,7 +337,7 @@ metafile = true
 
 [[files]]
 file = "mods/distanthorizons.pw.toml"
-hash = "5af396a694b3c855875cacca129a9572b1e0c8f32ff8eb65183875c3ccbad0af"
+hash = "2edc73779aefc0e0d019e5d4e9d60e8f95fe9dd81b020e26bbe0f4bb45799be5"
 metafile = true
 
 [[files]]

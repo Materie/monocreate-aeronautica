@@ -1,6 +1,6 @@
 # Tool repairs and refunded-XP renaming
 
-Pending source overlay, not yet installed in the role graphs or shipped.
+Included in both role graphs from version 1.3.0.
 Original Materie/AI-assisted work, 2026-12-27/28; MIT under
 [the pack customization license](../jei-cleanup/LICENSE).
 
@@ -59,7 +59,7 @@ pack's existing behavior. Ordinary anvil breakage remains unchanged.
 
 ## Runtime integration
 
-Canonical script: `monocreate_tool_repairs.js`. Intended installed path in
+Canonical script: `monocreate_tool_repairs.js`. Generated installed path in
 **both roles**: `kubejs/startup_scripts/monocreate_tool_repairs.js`.
 
 Startup scope gives both physical sides the same anvil event logic without
@@ -67,6 +67,11 @@ depending on an integrated server's server-script lifecycle. It defers all
 item/registry lookups until an event occurs. Changing it requires a full game
 and server restart, not `/reload`. A server/datapack reload does not register
 another listener.
+
+Refund tracking requires a native `ServerPlayer` and an `AnvilMenu`. Do not
+call `player.level()` here: pinned KubeJS maps `level` to an object property,
+shadowing the vanilla method. Client previews still receive the same repair
+results, but cannot create charge/refund tickets or grant XP.
 
 Pinned KubeJS exposes `NativeEvents.onEvent(priority, eventClass, callback)` in
 startup bindings. Its native listener skips canceled events. The script uses
@@ -111,14 +116,15 @@ node pack/tool-repairs/tests/repair.cjs
 event/stack/component-shaped objects, including Java String `isBlank()`, native
 Consumers, immutable Java List snapshots and WeakHashMap menu tracking.
 These tests do not launch Minecraft or prove actual menu synchronization.
-Integrated-client and dedicated-server gameplay acceptance remains required,
-including one-level pickup/refund, zero-level refusal, creative behavior,
-normal/shift-click transfers and actual client XP synchronization.
+The Rhino fixture explicitly models KubeJS's mapped `level` property as well
+as Java methods; both engines check wooden-hoe insertion, rename/repair and
+server-only refunds with that mapping.
+Actual client/server menu and XP synchronization are separate gameplay checks.
+See the [acceptance record](../../release/ACCEPTANCE.md) for the performed scope
+and unperformed cases, including dedicated refunds and transfer behavior.
 
-This source overlay is intentionally separable for a combined future update.
-It does not repin the role graphs, choose a release version, assemble/publish
-an update or change a live instance. Later packaging must admit the exact new
-startup-script path, copy canonical bytes to both roles, update generated
-scripts/baseline deltas/indexes/payload pins and source exports, and rebuild
-the updater with its matching source. See the ignored local handoff for the
-batch-composition checklist.
+`release/pack_source.py` generates both role copies; `release/gameplay_scripts.py`
+binds the reviewed bytes and scoped source export. Both indexes and payload
+manifests include the startup script. The matching rebuilt updater admits only
+this exact startup path, preserving personal scripts and occupied-file refusal.
+These packaging checks do not constitute gameplay acceptance or publication.

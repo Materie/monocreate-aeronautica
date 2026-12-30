@@ -13,8 +13,9 @@ for (const forbidden of ['ServerEvents.', 'ClientEvents.', 'StartupEvents.',
 for (const side of ['integrated startup', 'dedicated startup', 'fresh restart']) {
   const scope = vm.createContext({});
   vm.runInContext(fs.readFileSync(path.join(__dirname, 'repair-fixture.js'), 'utf8'), scope);
+  const mapping = vm.runInContext('checkRepairPlayerMapping()', scope);
   vm.runInContext(source, scope, { filename: 'monocreate_tool_repairs.js' });
   const assertions = vm.runInContext('checkToolRepairs()', scope);
   const refunds = vm.runInContext('checkRepairRefunds()', scope);
-  console.log(`${side}: ${assertions} repair + ${refunds} refund contract assertions passed.`);
+  console.log(`${side}: ${assertions} repair + ${refunds} refund + ${mapping} mapped-player assertions passed.`);
 }

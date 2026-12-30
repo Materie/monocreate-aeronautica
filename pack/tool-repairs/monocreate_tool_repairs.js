@@ -6,6 +6,7 @@
   var anvilUpdate = Java.loadClass('net.neoforged.neoforge.event.AnvilUpdateEvent');
   var anvilRepair = Java.loadClass('net.neoforged.neoforge.event.entity.player.AnvilRepairEvent');
   var anvilMenu = Java.loadClass('net.minecraft.world.inventory.AnvilMenu');
+  var serverPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var itemStack = Java.loadClass('net.minecraft.world.item.ItemStack');
   var weakMap = Java.loadClass('java.util.WeakHashMap');
   var list = Java.loadClass('java.util.List');
@@ -80,7 +81,9 @@
   }
 
   function serverMenu(player) {
-    if (player.level().isClientSide()) return null;
+    // KubeJS exposes level as an object property, shadowing vanilla level().
+    // Native player identity also avoids world/member mapping for the refund gate.
+    if (!(player instanceof serverPlayer)) return null;
     var menu = player.containerMenu;
     return menu instanceof anvilMenu ? menu : null;
   }

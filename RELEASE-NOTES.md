@@ -1,23 +1,31 @@
-# 1.2.9 — Client startup hotfix
+# 1.3.0 — Gameplay and quality of life
+
+## Added
+
+- **Linear Bearing** and **Linear Bearings Fix** add new Create components.
+- **ClientSort** provides inventory sorting and bulk transfers.
+- Lowered repair costs and added nugget repairs where applicable.
+- **AE2 Utility** improves JEI interactions with AE2.
 
 ## Fixed
 
-- Fix the client startup crash introduced in 1.2.8 by disabling MezzConfig GUI's
-  automatic discovery of other mods' native configs. JEI's in-game configuration
-  remains available.
-- Apply the workaround to pack defaults and saved GUI preferences, preserving
-  unrelated settings. Native-config discovery stays disabled while this
-  compatibility workaround is required.
+- Fill missing **Seamless Ores** crushing and smelting recipes while preserving
+  existing processing routes.
+
+## Changed
+
+- Supported tool repairs and item renaming have **no net XP cost**: one level
+  is required, then refunded after pickup.
+- Reduce mechanical cobblestone-generator output to **0.03 blocks per second
+  per RPM**, also affecting stone, basalt, limestone and scoria.
+- Update **Distant Horizons** from 3.4.0 to **3.5.0** on client and server.
 
 ## Updating
 
-**Client-only hotfix; no server patch is needed.** Accept the update through the
-normal pack updater. No manual config edit or mod replacement is required.
+**Update both client and server, then fully restart.** Server administrators
+should use the matching new Server-Setup tools and make the normal coherent
+stopped-server backup before updating. Personal scripts and unrelated settings
+remain preserved; occupied or edited managed scripts require review.
 
-Mod versions, maps, recipes, server files and Distant Horizons' update policy
-are unchanged from 1.2.8.
-
-The owner verified that the local workaround reaches the main menu, joins the
-unchanged server and opens JEI's configuration screen. Automated delivery and
-policy regression results are recorded separately; this is not a claim of
-exhaustive gameplay testing.
+See [pack fixes](docs/players/pack-fixes.md) for repair costs, processing details
+and the [known server-join issue and restart workaround](docs/players/pack-fixes.md#joining-a-server).

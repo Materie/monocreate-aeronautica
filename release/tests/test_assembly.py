@@ -33,6 +33,8 @@ class AssemblyTests(unittest.TestCase):
         for k, v in compatibility.items():
             self.assertEqual(envelope[k], v)
         self.assertIn("v1.2.7", envelope["starts"].split(","))
+        self.assertEqual(envelope["start.v1.2.9"],
+                         "3e5abbf01480a5269b53834ae68f632142af818d1455fb8543a5a4b19730da5f")
         config["release"] = "v1.2.7"
         envelope = assemble.release_envelope(tree, {"target.mca": b"fixture"}, config)
         self.assertNotIn("v1.2.7", envelope["starts"].split(","))
@@ -154,6 +156,10 @@ class AssemblyIntegration(unittest.TestCase):
                 # Preserve the original import, plus the independently reviewed
                 # published 1.2.8 descriptor admitted by this hotfix.
                 current = json.loads(current)
+                self.assertEqual(current.pop("start.v1.2.9"),
+                                 "3e5abbf01480a5269b53834ae68f632142af818d1455fb8543a5a4b19730da5f")
+                self.assertTrue(current["starts"].endswith(",v1.2.9"))
+                current["starts"] = current["starts"].removesuffix(",v1.2.9")
                 self.assertEqual(current.pop("start.v1.2.8"),
                                  "f1f3dbd5617246c189daf00cf7c9868adba794f603f1114dd7e19ce1bf242f9d")
                 self.assertTrue(current["starts"].endswith(",v1.2.8"))
