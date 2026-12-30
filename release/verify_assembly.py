@@ -10,6 +10,7 @@ from verify import fields, sha, unzip, verify_exports
 import pack_source
 import client_qol
 import client_sort
+import linear_bearings
 import client_startup
 from verify_contract import verify_graphs, fields as strict_fields
 
@@ -125,6 +126,10 @@ def verify_archives(assets, baseline):
         before = {n[len(role) + 1:]: b for n, b in old.items() if n.startswith(role + "/")}
         payloads = pack_source.graph(graph)[1]
         expected_payloads = pack_source.graph(before)[1]
+        for _, _, _, _, filename, digest in linear_bearings.MODS:
+            expected_payloads["mods/" + filename] = ("sha512", digest)
+        for name, raw in linear_bearings.definitions().items():
+            assert graph[name] == raw, name
         if role == "client-integrated":
             for _, _, _, _, filename, digest in client_qol.MODS:
                 expected_payloads["mods/" + filename] = ("sha512", digest)
@@ -136,9 +141,12 @@ def verify_archives(assets, baseline):
         assert graph == {n[len("pack/" + role) + 1:]: b for n, b in delivery.items()
                          if n.startswith("pack/" + role + "/")}
         for name, raw in before.items():
-            if name == "payloads.tsv" and role == "client-integrated":
+            if name == "payloads.tsv":
                 remaining = graph[name].splitlines(keepends=True)
-                for row in client_qol.payload_rows() + client_sort.payload_rows():
+                added_rows = linear_bearings.payload_rows() + (
+                    client_qol.payload_rows() + client_sort.payload_rows()
+                    if role == "client-integrated" else [])
+                for row in added_rows:
                     assert remaining.count(row) == 1
                     remaining.remove(row)
                 assert b"".join(remaining) == raw
@@ -168,6 +176,9 @@ def verify_archives(assets, baseline):
                 converted.add(external(matches[0]))
     additions = {(p["sha256"], "payload", "client-integrated", str(p["bytes"]), p["locator"])
                  for p in (client_qol.binary_inputs() | client_sort.binary_inputs()).values()}
+    additions.update((p["sha256"], "payload", role, str(p["bytes"]), p["locator"])
+                     for role in ("client-integrated", "dedicated-server")
+                     for p in linear_bearings.binary_inputs().values())
     assert actual == original | converted | additions
     assert current["selected-policy.mca"] == old["selected-policy.mca"].replace(
         b"profile=selected-tuning-v1\n",

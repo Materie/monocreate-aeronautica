@@ -11,6 +11,7 @@ import tomllib
 import build as core
 import client_qol
 import client_sort
+import linear_bearings
 from check import verified_assets
 
 
@@ -32,9 +33,11 @@ def capture(cache):
             if name in by_path:
                 row = rows[by_path[name][6]]
                 pin = {"sha256": row[1], "bytes": int(row[4]), "locator": row[5]}
-            elif role == "client-integrated" and core.sha(raw) in (
-                    client_qol.binary_inputs() | client_sort.binary_inputs()):
-                pin = (client_qol.binary_inputs() | client_sort.binary_inputs())[core.sha(raw)]
+            elif core.sha(raw) in (linear_bearings.binary_inputs() | (
+                    client_qol.binary_inputs() | client_sort.binary_inputs()
+                    if role == "client-integrated" else {})):
+                pin = (linear_bearings.binary_inputs() | client_qol.binary_inputs()
+                       | client_sort.binary_inputs())[core.sha(raw)]
             else:
                 matches = [a for a in hosted if a["sha256"] == meta["download"]["hash"]]
                 if len(matches) != 1:

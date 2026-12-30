@@ -516,6 +516,16 @@ hash = "f5471633a7fe6b73902230790394f310984ea2e16b95f606faa3500c6316feab"
 metafile = true
 
 [[files]]
+file = "mods/linear-bearing.pw.toml"
+hash = "3dc8b2c9fa10a88687a6c425a914ab6e11a856bcc6ca925fa40c6faae0180c72"
+metafile = true
+
+[[files]]
+file = "mods/linear-bearings-fix.pw.toml"
+hash = "9eedb2aba3585f78e8d32b5c98d321e1b33628e740f5655ea010ff94cdd31b74"
+metafile = true
+
+[[files]]
 file = "mods/lithium.pw.toml"
 hash = "9b06dad7415577b61bec17e8b7d739b1f119b99e3512f463350df32edabad3f8"
 metafile = true

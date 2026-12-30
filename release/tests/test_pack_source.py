@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pack_source as source
 import client_qol
 import client_sort
+import linear_bearings
 import client_startup
 
 
@@ -82,6 +83,24 @@ class PackSourceTests(unittest.TestCase):
         for name in ("index.toml", "payloads.tsv", source.SCRIPT):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 source.graph({**self.tree, name: self.tree[name] + b"\n# damage"})
+
+    def test_exact_linear_bearings_in_both_roles_and_descriptor_pins(self):
+        import json
+        pins = json.loads((source.ROOT / "release/inputs/payloads.json").read_bytes())
+        self.assertEqual({key: pins[key] for key in linear_bearings.binary_inputs()},
+                         linear_bearings.binary_inputs())
+        for role in source.ROLES:
+            tree = source.read_tree(source.ROOT / "pack" / role)
+            for name, raw in linear_bearings.definitions().items():
+                self.assertEqual(tree[name], raw)
+                meta = tomllib.loads(raw.decode())
+                self.assertEqual(meta["side"], "both")
+                self.assertEqual(meta["download"]["hash-format"], "sha512")
+                self.assertIn(meta["update"]["modrinth"], [
+                    {"mod-id": "ZTwCjE7O", "version": "8SJdnoXS"},
+                    {"mod-id": "xLxyRluH", "version": "MQ6XuOMQ"}])
+            for row in linear_bearings.payload_rows():
+                self.assertEqual(tree["payloads.tsv"].splitlines(keepends=True).count(row), 1)
 
     def test_unindexed_and_missing_members_refused(self):
         with self.assertRaises(ValueError):
@@ -182,6 +201,23 @@ class BaselineComparisonTests(unittest.TestCase):
                     patch.object(source, "generated_scripts", return_value=scripts), \
                     self.assertRaisesRegex(ValueError, "settings policy changed"):
                 source.compare(self.cache)
+
+    def test_changed_linear_bearing_provider_is_refused_in_either_role(self):
+        original = source.read_tree
+        for role in source.ROLES:
+            with self.subTest(role=role):
+                def changed(path):
+                    tree = original(path)
+                    if path.name == role:
+                        name = "mods/linear-bearing.pw.toml"
+                        tree[name] = tree[name].replace(b"8SJdnoXS", b"other-id")
+                        tree = source.refreshed(tree)
+                        source.graph(tree)
+                    return tree
+                with patch.object(source, "baseline", return_value=self.archive), \
+                        patch.object(source, "read_tree", side_effect=changed), \
+                        self.assertRaisesRegex(ValueError, "Reviewed .* addition changed"):
+                    source.compare(self.cache)
 
     def test_changed_clientsort_provider_is_refused_even_with_valid_closure(self):
         original = source.read_tree

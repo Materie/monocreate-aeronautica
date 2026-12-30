@@ -13,6 +13,7 @@ from build import inspect, members, safe
 from check import verified_assets
 import client_qol
 import client_sort
+import linear_bearings
 import client_startup
 import cobblestone_tuning
 
@@ -195,12 +196,16 @@ def compare(cache):
         prefix = role + "/"
         old = {n.removeprefix(prefix): raw for n, raw in archive.items() if n.startswith(prefix)}
         current = read_tree(ROOT / "pack" / role)
-        # Admit only the owner's exact client QoL additions. Keep every original
-        # baseline assertion below, including all server bytes and provider IDs.
-        additions = ({**client_qol.definitions(), **client_sort.definitions()}
-                     if role == "client-integrated" else {})
+        # Remove only exact reviewed additions before checking every baseline byte.
+        additions = linear_bearings.definitions() | (
+            client_qol.definitions() | client_sort.definitions()
+            if role == "client-integrated" else {})
+        added_rows = linear_bearings.payload_rows() + (
+            client_qol.payload_rows() + client_sort.payload_rows()
+            if role == "client-integrated" else [])
         for name, raw in additions.items():
-            require(current.get(name) == raw, "Reviewed client addition changed: " + name)
+            label = "Reviewed client addition changed: " if role == "client-integrated" else "Reviewed server addition changed: "
+            require(current.get(name) == raw, label + name)
         require(current == refreshed(current), role + ": index refresh drift")
         comparison = dict(current)
         for name in additions:
@@ -212,8 +217,8 @@ def compare(cache):
                 f'metafile = {str(e["metafile"]).lower()}\n'
                 for e in entries if e["file"] not in additions)).encode()
             rows = comparison["payloads.tsv"].splitlines(keepends=True)
-            for row in client_qol.payload_rows() + client_sort.payload_rows():
-                require(rows.count(row) == 1, "Missing/duplicate reviewed client payload")
+            for row in added_rows:
+                require(rows.count(row) == 1, "Missing/duplicate reviewed payload")
                 rows.remove(row)
             comparison["payloads.tsv"] = b"".join(rows)
             comparison = refreshed(comparison)
@@ -266,7 +271,7 @@ def compare(cache):
             require(any(a["sha256"] == sha(raw) and a["bytes"] == len(raw) for a in hosted_assets()),
                     "Missing matching source obligation pin: " + name)
     print(f"PASS baseline comparison: {components} bundled occurrences replaced by exact hosted references; "
-            "only exact client QoL additions, DH policy, client startup workaround and cobblestone output tuning admitted; all baseline content unchanged")
+             "only exact client QoL and both-role Linear Bearing additions, DH policy, client startup workaround and cobblestone output tuning admitted; all baseline content unchanged")
 
 
 def refresh():

@@ -9,6 +9,12 @@ Upstream dependency licenses are unchanged. -->
 
 ## Unreleased
 
+### Added
+
+- Add [Create: Linear Bearing](https://modrinth.com/mod/linear-bearing) 1.3.5
+  and [Linear Bearings Fix](https://modrinth.com/mod/linear-bearings-fix) 1.0.3
+  to client and server. Update both sides together.
+
 ## [1.2.9] — 2026-12-27 — Client startup hotfix
 
 ### Fixed

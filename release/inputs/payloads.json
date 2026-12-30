@@ -304,6 +304,11 @@
     "locator": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/1vC6z8wV/jei-1.21.1-neoforge-19.70.0.469.jar",
     "sha256": "9ab82d9bdbc8d9a08b80bc2023e1d886f6335b92f937d3afac878c9ea995dc33"
   },
+  "3dc8b2c9fa10a88687a6c425a914ab6e11a856bcc6ca925fa40c6faae0180c72": {
+    "bytes": 203626,
+    "locator": "https://cdn.modrinth.com/data/ZTwCjE7O/versions/8SJdnoXS/linearbearing-1.3.5.jar",
+    "sha256": "29563cdb52a82ac7d8b3aca823cd47a15c443e06314df06ca1a635ae9e91a253"
+  },
   "3fe52dece343c47b9af99356a1d7c6964390221778609a6d270471b45b96b47a": {
     "bytes": 283407,
     "locator": "https://cdn.modrinth.com/data/H1sntfo8/versions/JyXugpy2/guardvillagers-2.4.12-1.21.1.jar",
@@ -793,6 +798,11 @@
     "bytes": 451757,
     "locator": "https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar",
     "sha256": "cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aaedb0c3e6547ae1"
+  },
+  "9eedb2aba3585f78e8d32b5c98d321e1b33628e740f5655ea010ff94cdd31b74": {
+    "bytes": 28688,
+    "locator": "https://cdn.modrinth.com/data/xLxyRluH/versions/MQ6XuOMQ/linearbearingsfix-1.0.3.jar",
+    "sha256": "04afaaaf62951fc4cccfbb4468572fea2a876a6b5e872a6c60545d171fb21976"
   },
   "a09fb132523f151b9c55b8698929203efeb87aee538097de9b314228862f06be": {
     "bytes": 1892119,

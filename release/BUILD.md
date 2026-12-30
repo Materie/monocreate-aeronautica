@@ -109,9 +109,11 @@ are recorded in `release/client_qol.py`: their SHA-256/sizes were measured only
 after verifying the exact Modrinth artifacts against their pinned SHA-512 hashes.
 ClientSort's exact client-only addition and verified artifact identity are recorded
 in `release/client_sort.py`, using the existing Cloth Config without upgrading it.
+`release/linear_bearings.py` records Linear Bearing 1.3.5 and Linear Bearings Fix
+1.0.3 in both roles, with artifact identities verified against Modrinth SHA-512.
 Both baseline comparison gates admit only these exact dependency additions, the client
 DH updater-policy rule and the exact v1.2.9 MezzConfig GUI policy rules;
-dedicated payloads remain unchanged.
+all pre-existing dependency payloads remain unchanged.
 They are not proof that every remote payload is still downloadable.
 
 `curseforge:<project>:<file>` stays a provider metadata locator, never a guessed

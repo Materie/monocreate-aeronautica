@@ -75,6 +75,19 @@ specialized storage. In-game acceptance remains required for normal/double chest
 modded storage, button/keybind interaction with Mouse Tweaks and Applied Sorting,
 and item-count/component preservation in single-player and on an unchanged server.
 
+## Linear Bearing
+
+Both roles include Create: Linear Bearing 1.3.5 and Linear Bearings Fix 1.0.3
+from Modrinth for NeoForge 1.21.1. The existing Create 6.0.10, Sable 2.0.6,
+Aeronautics 1.3.2 (bundling Simulated) and NeoForge 21.1.266 remain pinned.
+`release/linear_bearings.py` binds the exact additions and verified artifact pins.
+The pack references the official downloads rather than redistributing the JARs;
+Modrinth lists Apache-2.0, while both JAR manifests say All Rights Reserved.
+
+In-game acceptance remains required on client and dedicated server: join with
+matching mods, craft/place/use and reload a linear-bearing mechanism, and check
+that breaking a Bubble Gum Block drops it without a server crash.
+
 ## Editable versus generated
 
 ### v1.2.8 client QoL delta
