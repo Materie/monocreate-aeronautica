@@ -22,7 +22,7 @@ The v1.2.9 hotfix also adds a narrowly confined `mezz-ini` boolean merge for the
 MezzConfig GUI default/personal client files, disabling native-config discovery
 without replacing unrelated GUI preferences. No dependency versions change.
 The exact published v1.2.8 and v1.2.9 descriptors are admitted as direct starts.
-Version 1.3.0 additionally admits the two exact gameplay script paths in
+Version 1.3.0 additionally admits the exact gameplay scripts and four hat payloads in
 `PracticalUpdate.java`, with a freshly pinned runtime and corresponding source.
 No dependency or pack version change is needed to compile/test the updater locally:
 `python -B updater/build.py --jdk "<JDK 21>" --output "<NEW external directory>"`.
@@ -120,6 +120,8 @@ rules; every other pre-existing dependency payload remains unchanged.
 `release/gameplay_scripts.py` binds the two exact both-role script additions
 and their expanded corresponding-source scope. The shared generator-output
 policy is bound by `release/cobblestone_tuning.py`.
+`release/red_white_hat.py` binds the four exact both-role hat payloads and their
+scoped sources, including the original PNG bytes without text normalization.
 They are not proof that every remote payload is still downloadable.
 
 `curseforge:<project>:<file>` stays a provider metadata locator, never a guessed
@@ -251,14 +253,14 @@ Expected differences versus published v1.2.7:
 
 - The 24 body-to-reference conversions and sorted/repinned indexes; all baseline
   payloads except the exact DH replacement remain unchanged. The candidate has
-  266 client and 212 server payloads, including the new scripts.
+   270 client and 216 server payloads, including the gameplay and hat additions.
 - Descriptor role IDs/order/virtual external paths are derived anew; all original
   official identities except DH remain, plus the hosted references and exact
   reviewed additions.
   Graph manifest, target/envelope/channel bindings and release checksums change.
 - Full source and pack-customization source archives reflect current source/docs;
-  the scoped pack source allowlist adds only the two gameplay scripts and their
-  documentation/tests. Updater runtime and corresponding source stay paired.
+   the scoped pack source allowlist adds the gameplay scripts, hat assets and their
+   documentation/tests. Updater runtime and corresponding source stay paired.
   Verification binds the eight reviewed production Java changes: controller,
   window, installed state, tool-maintenance gate, Prism entry, config policy,
   TOML helper and exact payload-path admission.

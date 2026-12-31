@@ -72,6 +72,19 @@ class ExportTests(unittest.TestCase):
         for component in ("pack", "updater"):
             self.assertNotIn(name, build.component_source(tree, component))
 
+    def test_png_assets_survive_source_and_archive_export_byte_exactly(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            name = "pack/hats/hat_texture_red.png"
+            raw = (build.ROOT / name).read_bytes()
+            self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
+            path = root / name
+            path.parent.mkdir(parents=True)
+            path.write_bytes(raw)
+            selected = build.select_source([name], root)
+            self.assertEqual(selected[name], raw)
+            self.assertEqual(build.members(build.archive(selected))[name], raw)
+
     def test_git_ignores_even_force_tracked_files(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

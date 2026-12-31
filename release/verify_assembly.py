@@ -15,6 +15,7 @@ import dh_ae2
 import client_startup
 import cobblestone_tuning
 import gameplay_scripts
+import red_white_hat
 from verify_contract import verify_graphs, fields as strict_fields
 
 # Independent documentation contract, not read from the builder/export mapping.
@@ -129,7 +130,7 @@ def verify_archives(assets, baseline):
         before = {n[len(role) + 1:]: b for n, b in old.items() if n.startswith(role + "/")}
         payloads = pack_source.graph(graph)[1]
         expected_payloads = pack_source.graph(before)[1]
-        for name, raw in gameplay_scripts.definitions().items():
+        for name, raw in (gameplay_scripts.definitions() | red_white_hat.definitions()).items():
             assert graph[name] == raw, name
             expected_payloads[name] = ("sha256", sha(raw))
         assert before[dh_ae2.DH_PATH] == dh_ae2.OLD_DH_DEFINITION
@@ -162,7 +163,7 @@ def verify_archives(assets, baseline):
                 added_rows = linear_bearings.payload_rows() + (
                     client_qol.payload_rows() + client_sort.payload_rows()
                     if role == "client-integrated" else [])
-                added_rows += dh_ae2.payload_rows()[1:] + gameplay_scripts.payload_rows()
+                added_rows += dh_ae2.payload_rows()[1:] + gameplay_scripts.payload_rows() + red_white_hat.payload_rows()
                 for row in added_rows:
                     assert remaining.count(row) == 1
                     remaining.remove(row)
@@ -256,7 +257,7 @@ def verify_archives(assets, baseline):
     require(unzip(assets["bundled-tools.zip"]) == tools, "Tool bundle membership/bytes mismatch")
     for name, component in (("pack-customization-source.zip", "pack"), ("updater-source.zip", "updater")):
         source = unzip(assets[name])
-        additions = gameplay_scripts.SOURCE_ADDITIONS if component == "pack" else set()
+        additions = gameplay_scripts.SOURCE_ADDITIONS | red_white_hat.SOURCE_ADDITIONS if component == "pack" else set()
         require(set(source) == set(unzip(baseline[name])) | additions,
                 "Component source scope changed: " + name)
         require(all(raw == delivery[component + "/" + n] for n, raw in source.items()),

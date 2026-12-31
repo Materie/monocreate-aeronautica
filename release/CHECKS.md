@@ -44,7 +44,7 @@ Add `--network-probes` to run both stock-packwiz synthetic slices of the current
 source role graphs (not the historical v1.2.7 graph). This executes
 the pinned bundled installer/bootstrap, downloads official slice dependencies,
 and tests installation, updates, backups and edited-file refusal for coconut,
-Seamless Ores and tool-repair scripts, preserving personal startup/client files;
+Seamless Ores, tool-repair and hat payloads, preserving personal startup/client files;
 it never launches
 Minecraft. Network failure is a failure, not a skip.
 

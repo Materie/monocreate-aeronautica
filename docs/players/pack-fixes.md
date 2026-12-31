@@ -3,8 +3,22 @@
 ## Gameplay and quality of life — 1.3.0
 
 Update both client and server and fully restart; `/reload` alone cannot load
-the tool-repair startup script. Server administrators need the matching new
+the tool-repair and hat startup scripts. Server administrators need the matching new
 Server-Setup tools and the normal stopped-server backup before updating.
+
+### Red & White Hat
+
+Craft the hat with four leather:
+
+```text
+ L
+LLL
+```
+
+Wear it in the Curios head accessory slot or its cosmetic column, alongside
+your helmet. It blocks Ecliptic Seasons heatstroke while worn, with no armor
+or fire-resistance bonus. Carrying it is not enough, and putting it on does not
+remove heatstroke you already have.
 
 ### Ore processing
 
@@ -125,8 +139,12 @@ Only these exact script destinations are managed:
 - `kubejs/server_scripts/monocreate_coconut_milk.js` — both roles.
 - `kubejs/server_scripts/monocreate_seamless_ores.js` — both roles, added in 1.3.0.
 - `kubejs/startup_scripts/monocreate_tool_repairs.js` — both roles, added in 1.3.0.
+- `kubejs/startup_scripts/monocreate_red_white_hat.js` and
+  `kubejs/server_scripts/monocreate_hat_recipe.js` — both roles.
+- `kubejs/assets/kubejs/models/item/red_white_hat_model.json` and
+  `kubejs/assets/kubejs/textures/item/hat_texture_red.png` — both roles.
 
-Personal KubeJS files are preserved. An occupied or edited managed script refuses
+Personal KubeJS files are preserved. An occupied or edited managed payload refuses
 updates rather than silently overwriting it. Keep diagnostics and follow the
 normal maintenance/recovery instructions rather than deleting receipts.
 

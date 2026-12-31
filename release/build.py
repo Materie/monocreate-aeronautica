@@ -122,7 +122,9 @@ def select_source(names, root):
         path = root / name
         if any(p.is_symlink() for p in (path, *path.parents)) or not path.resolve().is_relative_to(root.resolve()):
             raise ValueError("Source symlink/outside root: " + name)
-        result[name] = path.read_bytes().replace(b"\r\n", b"\n")
+        raw = path.read_bytes()
+        # PNG signatures and compressed image data contain meaningful CRLF bytes.
+        result[name] = raw if path.suffix.lower() == ".png" else raw.replace(b"\r\n", b"\n")
     return result
 
 

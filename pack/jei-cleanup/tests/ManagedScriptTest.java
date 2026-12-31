@@ -22,6 +22,10 @@ public final class ManagedScriptTest {
         require(PracticalUpdate.payloadName(PracticalUpdate.SEAMLESS_ORES_SCRIPT));
         allowed.invoke(null, PracticalUpdate.TOOL_REPAIR_SCRIPT);
         require(PracticalUpdate.payloadName(PracticalUpdate.TOOL_REPAIR_SCRIPT));
+        for (String name : PracticalUpdate.HAT_PAYLOADS) {
+            allowed.invoke(null, name);
+            require(PracticalUpdate.payloadName(name));
+        }
         for (String bad : List.of("kubejs/server_scripts/a.js", "kubejs/startup_scripts/a.js",
                 "kubejs/client_scripts/personal.js", "kubejs/config/personal.json",
                 "kubejs/server_scripts/monocreate_coconut_milk.js.extra",
@@ -30,6 +34,12 @@ public final class ManagedScriptTest {
                 "kubejs/startup_scripts/monocreate_tool_repairs.js.extra",
                 "kubejs/server_scripts/monocreate_tool_repairs.js",
                 "kubejs/client_scripts/monocreate_tool_repairs.js",
+                "kubejs/assets/kubejs/models/item/personal.json",
+                "kubejs/assets/kubejs/textures/item/personal.png",
+                "kubejs/startup_scripts/monocreate_red_white_hat.js.extra",
+                "kubejs/client_scripts/monocreate_red_white_hat.js",
+                "kubejs/assets/kubejs/models/item/red_white_hat_model.json.extra",
+                "kubejs/assets/kubejs/textures/item/hat_texture_red.png.extra",
                 "kubejs/client_scripts/../server_scripts/a.js", "config/personal.toml")) {
             require(!PracticalUpdate.payloadName(bad));
             try { allowed.invoke(null, bad); throw new AssertionError("Accepted " + bad); }
@@ -40,8 +50,10 @@ public final class ManagedScriptTest {
         Path personalStartup = root.resolve("kubejs/startup_scripts/personal.js");
         Files.createDirectories(personalStartup.getParent()); Files.writeString(personalStartup, "// personal startup\n");
         require(InstallState.observe(root).status() == InstallState.Status.EMPTY);
-        for (String selectedScript : List.of(script, PracticalUpdate.COCONUT_SCRIPT,
-                PracticalUpdate.SEAMLESS_ORES_SCRIPT, PracticalUpdate.TOOL_REPAIR_SCRIPT)) {
+        var managedPaths = new ArrayList<>(List.of(script, PracticalUpdate.COCONUT_SCRIPT,
+                PracticalUpdate.SEAMLESS_ORES_SCRIPT, PracticalUpdate.TOOL_REPAIR_SCRIPT));
+        managedPaths.addAll(PracticalUpdate.HAT_PAYLOADS);
+        for (String selectedScript : managedPaths) {
             Path managed = root.resolve(selectedScript);
             Files.createDirectories(managed.getParent());
             Files.writeString(managed, "// occupied\n");

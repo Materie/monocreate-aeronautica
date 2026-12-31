@@ -103,6 +103,28 @@ The matching updater admits only these exact paths, not personal script folders.
 See [player behavior](../docs/players/pack-fixes.md) and
 [repair implementation](tool-repairs/README.md). Gameplay acceptance is separate.
 
+### Red & White Hat
+
+`hats/` holds the authored KubeJS registration, Curios head renderer, leather
+recipe and supplied Blockbench model/texture. All four installed payloads are
+generated identically in both roles and pinned by `release/red_white_hat.py`.
+The renderer is registered only on clients during `StartupEvents.postInit`,
+after item registration (`init` is too early in the pinned KubeJS build).
+It uses the model's `head` transform,
+and leaves every exported display setting and UV unchanged.
+The existing Curios `head` slot accepts the hat, including its cosmetic column.
+
+The item has the `eclipticseasons:heat_protective_helmets` tag, but pinned Ecliptic
+Seasons 0.15.5.1 scans armor only. The startup bridge denies just
+`eclipticseasons:heat_stroke` for server players wearing this exact item in an
+active Curios head or cosmetic-head slot. It grants no armor or fire resistance,
+does not cure an already active effect, and stops protecting immediately when
+removed. Holding/carrying the hat does not protect.
+See [asset provenance](hats/PROVENANCE.md) and [player instructions](../docs/players/pack-fixes.md#red--white-hat).
+Run `node pack/hats/tests/hat.cjs`; pinned-Rhino and source/packaging checks are
+included in the routine suite. In-game visuals and heatstroke acceptance remain
+separate in the [acceptance record](../release/ACCEPTANCE.md).
+
 ### Coordinated Distant Horizons and AE2 Utility
 
 Both roles now use Distant Horizons 3.5.0 and AE2 Utility 1.8.1 from Modrinth

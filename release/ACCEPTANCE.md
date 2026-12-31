@@ -9,7 +9,44 @@ explicit owner approval and justification.
 
 ## Proportionate scope
 
-### v1.3.0 — selected smoke checks complete; publication held
+### v1.3.0 — selected single-player and multiplayer hat checks passed; publication held
+
+**Red & White Hat addition — 2026-12-31:** added after the selected smoke checks
+below. Those earlier results do not cover the hat or its updated updater/runtime.
+**First hat import: FAIL.** The tester's startup log reports a missing
+`kubejs:red_white_hat` lookup in `StartupEvents.init`: that hook precedes item
+registration in pinned KubeJS. The renderer now registers in `postInit`.
+The lifecycle fixture reproduces the original failure in Node and pinned Rhino.
+Do not use the first hat test ZIP for further acceptance.
+
+**Corrected hat import: single-player PASS, reported by the tester.** The final
+approved export uses matching third-person hand transforms: translation
+`[0, 3, -0.5]`, scale `[0.5, 0.5, 0.5]`. The tester explicitly confirmed head
+scale `[1.1, 1.1, 1.1]`, with translation `[0, 10, 0]`; that scale is retained.
+The final supplied ground display uses translation `[0, 1.75, 0]` and scale
+`[0.5, 0.5, 0.5]`. Geometry, textures and other display contexts are unchanged.
+The reports do not identify individual checklist steps, so they are not evidence
+that every crafting, slot, effect, removal or display scenario was exercised.
+Natural seasonal heatstroke and reconnect/restart gameplay are not claimed
+passed. Earlier release qualifications predate the final model;
+rebuild and requalify the updated candidate before publication.
+
+**Disposable hat server: installation/startup PASS.** The tester explicitly
+accepted the EULA and authorized a new localhost-only server with a 12 GiB
+maximum heap. The matching client has 270 verified payloads; the fresh dedicated
+server has 216, with the exact candidate receipt, ledger and NeoForge platform
+verified. The server reached `Done`, its listener was verified as
+`127.0.0.1:25566` only, and both KubeJS logs contain zero errors. Other mod/resource
+startup errors remain in `latest.log`; this is not a clean-log or universal
+compatibility claim. Online authentication stays enabled, RCON/query are off,
+and existing instances/worlds are untouched.
+
+**Multiplayer result: PASS, reported by the tester.** The tester confirmed the
+disposable server works, then supplied only the final ground-size/height
+adjustment above. This is a bounded multiplayer pass, not a claim that every
+checklist step was performed. The final ground appearance was not independently
+retested; its geometry, recipe, worn/held transforms and protection logic are
+unchanged from the successful trial.
 
 The requested sequence is single-player testing first, then a separate disposable
 multiplayer server after the single-player result. No publication or existing

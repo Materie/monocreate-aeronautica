@@ -1,6 +1,16 @@
 hash-format = "sha256"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/item/red_white_hat_model.json"
+hash = "a24dd6d0e1892da7acd19bb4ef88e999b6a7ac5b23226eb024da617164818e4f"
+metafile = false
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/hat_texture_red.png"
+hash = "15d06bc6305197a74a4a7316951877fe8a7cc7e2a9ab0209d546a7ff785b4114"
+metafile = false
+
+[[files]]
 file = "kubejs/client_scripts/monocreate_jei_cleanup.js"
 hash = "247a509d84d24f5360c6197bfd07baa2057fefe2d0870808a16a1be4acf3dd16"
 metafile = false
@@ -11,8 +21,18 @@ hash = "43476c2bd5a766b1b42b869341b2ec408a1e4209c7ef68ff326291fb14dd3cb5"
 metafile = false
 
 [[files]]
+file = "kubejs/server_scripts/monocreate_hat_recipe.js"
+hash = "67d46d4d817a05af97d705ddf418a09f29c59b630e86f6699ed291103885244a"
+metafile = false
+
+[[files]]
 file = "kubejs/server_scripts/monocreate_seamless_ores.js"
 hash = "4ae43d2f11cc6489699292ef672f582af30842de924a472c924d73035a5f6d53"
+metafile = false
+
+[[files]]
+file = "kubejs/startup_scripts/monocreate_red_white_hat.js"
+hash = "3aadac5ae6315427a5bf33abd898e788953dfda9c15462e4651714182311b05f"
 metafile = false
 
 [[files]]

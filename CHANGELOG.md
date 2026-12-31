@@ -17,6 +17,8 @@ Upstream dependency licenses are unchanged. -->
 - **ClientSort** provides inventory sorting and bulk transfers.
 - Lowered repair costs and added nugget repairs where applicable.
 - **AE2 Utility** improves JEI interactions with AE2.
+- **Red & White Hat** can be crafted from leather and worn in the cosmetic
+  head slot to block heatstroke without replacing your helmet.
 
 ### Fixed
 

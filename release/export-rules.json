@@ -41,6 +41,14 @@
     "tool-repairs/monocreate_tool_repairs.js",
     "tool-repairs/tests/repair-fixture.js",
     "tool-repairs/tests/repair.cjs",
-    "tool-repairs/tests/RhinoRepairTest.java"
+    "tool-repairs/tests/RhinoRepairTest.java",
+    "hats/PROVENANCE.md",
+    "hats/monocreate_red_white_hat.js",
+    "hats/monocreate_hat_recipe.js",
+    "hats/red_white_hat_model.json",
+    "hats/hat_texture_red.png",
+    "hats/tests/hat.cjs",
+    "hats/tests/hat-fixture.js",
+    "hats/tests/RhinoHatTest.java"
   ]
 }

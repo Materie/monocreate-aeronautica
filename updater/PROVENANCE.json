@@ -9,6 +9,7 @@
   "coconut_script_payload_authorship": "Original Materie/AI-assisted exact-path both-role coconut recipe script ownership extension, 2026-12-07; MIT. No general server/startup-script ownership; personal files remain preserved. No upstream implementation copied.",
   "seamless_ores_script_payload_authorship": "Original Materie/AI-assisted exact-path both-role Seamless Ores recipe script ownership extension, 2026-12-27; MIT. Only kubejs/server_scripts/monocreate_seamless_ores.js is additionally admitted; personal scripts remain unowned. No upstream implementation copied. Included in the 1.3.0 candidate with matching source/runtime pins.",
   "tool_repair_script_payload_authorship": "Original Materie/AI-assisted exact-path both-role tool-repair startup script ownership extension, 2026-12-27; MIT. Only kubejs/startup_scripts/monocreate_tool_repairs.js is additionally admitted; no directory-wide ownership. No upstream implementation copied. Included in the 1.3.0 candidate with matching source/runtime pins.",
+  "hat_payload_authorship": "Original Materie/AI-assisted exact-path both-role hat payload admission, 2026-12-31; MIT. Only the four paths in PracticalUpdate.HAT_PAYLOADS are additionally managed; unrelated scripts/assets remain unowned. No upstream implementation copied.",
   "delivery_authorship": "Original Materie/AI-assisted release guidance, 2026-12-06, MIT; no production Java changes from selected tuning stage",
   "patcher_feedback_authorship": "Original Materie/AI-assisted controller/UI feedback and public synthetic regression tests, 2026-12-08; MIT; no upstream implementation/resources copied.",
   "local_launch_authorship": "Original Materie/AI-assisted client-only explicit local-payload launch warning and two-hook one-launch consent, 2026-12-20; owner-approved unreleased behavior change. No upstream code copied; no dependency or published checksum changes.",
@@ -16,7 +17,7 @@
   "documentation_current_sha256": {
     "BOOTSTRAP.md": "8a05c56851e7bc573466674f936da0fe197ccd88e5222937718a1c4adfd491df",
     "CONFIG-POLICY.md": "bc016afa0b66903a72505c91837ed318bf6c85b6de893306017b1f8a28027e48",
-    "INSTALL-STATE.md": "8b36f5725460d9c3afd856cf40ffc06e5a3960a2ca5f16d9899bd90b950aa9fe",
+    "INSTALL-STATE.md": "143bdfee9a1f132ac67d3c3b5ce839f2862dbb92cbdac22c66b9c0e48d46cdfb",
     "PRISM-ONBOARDING.md": "9d40849a62adf6d706d5853e63f7cf56a2ba74a8ce23a4b39e703130cf7e37f1",
     "COMPANION-CONTROLLER.md": "e5923dcbfdef3d263fb22bb8f33c2567e28de1a657ac69c7c3cdd861ceb175e0",
     "COMPANION-UI.md": "2af86522097db555904feb53443df38b1b7802c824945f8596861b89ab845a94",
@@ -130,7 +131,7 @@
     "InstallState.java": "83e0023a0f25c9c47137838886749d040c742a9f20ae1af91300d4ba96e4bff8",
     "PackwizAdapter.java": "98e0ae489a29824e6957d82524b2c00dacbf63b829af2d402df0ef14c1f44d35",
     "PostReleaseSettings.java": "20d2bde4d008f78bcf298d63ce6f4ad381609e312a6bd6b6a26896205ab5bba9",
-    "PracticalUpdate.java": "19dcb9e5da2668e52c4fab38b5fb7d21cc09023ee298e8946f659926eb275a91",
+    "PracticalUpdate.java": "973256bbb472c39007e999a2af7f40ab9954ab9007336befd96323af3c846699",
     "PrismOnboarding.java": "c026359cdad733b7959e7d13432566b1b87d7491addc1722edd3d370d103fff9",
     "PrismPlatform.java": "330fc1768f686ca8a5439aab95005f9a8d794af52c6712bcc729a296d8455adf",
     "ReleaseTarget.java": "d3b7bd8b934c6f23209f0af0fe47c5d88a30a40036d22ef8c7478e28d9ed6b1e",
@@ -147,5 +148,5 @@
   "license_scope": "MIT for this original updater only; no upstream implementation/resources included",
   "tuning_authorship": "Original Materie/AI-assisted changes, 2026-12-06; MIT; measured interface identifiers only",
   "ui": "JDK Swing/AWT, original vector artwork and logical/system fonts; no bundled fonts/UI libraries",
-  "updater_jar_sha256": "4002fffd126c685bc541e3b07acf658870527cbcad7a563f220e073ba69960fe"
+  "updater_jar_sha256": "a8751f56671789e9b70159e7125373db82ada5c00c1b434e3f14abe2fbdf5ac6"
 }

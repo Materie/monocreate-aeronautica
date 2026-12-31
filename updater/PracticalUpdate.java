@@ -20,11 +20,16 @@ public final class PracticalUpdate {
     static final String COCONUT_SCRIPT = "kubejs/server_scripts/monocreate_coconut_milk.js";
     static final String SEAMLESS_ORES_SCRIPT = "kubejs/server_scripts/monocreate_seamless_ores.js";
     static final String TOOL_REPAIR_SCRIPT = "kubejs/startup_scripts/monocreate_tool_repairs.js";
+    static final Set<String> HAT_PAYLOADS = Set.of(
+            "kubejs/startup_scripts/monocreate_red_white_hat.js",
+            "kubejs/server_scripts/monocreate_hat_recipe.js",
+            "kubejs/assets/kubejs/models/item/red_white_hat_model.json",
+            "kubejs/assets/kubejs/textures/item/hat_texture_red.png");
     static boolean payloadName(String name) {
         return name.startsWith("mods/") || name.startsWith("resourcepacks/")
                 || name.startsWith("shaderpacks/") || name.startsWith("moonlight-global-datapacks/")
                 || name.equals(JEI_SCRIPT) || name.equals(COCONUT_SCRIPT) || name.equals(SEAMLESS_ORES_SCRIPT)
-                || name.equals(TOOL_REPAIR_SCRIPT);
+                || name.equals(TOOL_REPAIR_SCRIPT) || HAT_PAYLOADS.contains(name);
     }
     record Pin(String path, String algorithm, String hash) {}
     interface Backend { void run(Path backup) throws Exception; }

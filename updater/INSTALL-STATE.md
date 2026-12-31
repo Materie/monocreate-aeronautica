@@ -12,11 +12,14 @@ manifests. The additional exact path
 the coconut-milk recipe correction. Version 1.3.0 also admits exactly
 `kubejs/server_scripts/monocreate_seamless_ores.js` and
 `kubejs/startup_scripts/monocreate_tool_repairs.js` in both roles.
-All four paths follow the existing pinned packwiz,
+The four exact hat payloads in `PracticalUpdate.HAT_PAYLOADS` are also admitted
+in both roles: registration/protection/renderer startup script, recipe server
+script, model JSON and original PNG texture. No asset directory is adopted.
+All these paths follow the existing pinned packwiz,
 preimage/collision refusal, backup, postimage verification and recovery rules.
 All other KubeJS files remain
 outside payload ownership. Personal scripts/configuration are preserved, not
-adopted, overwritten or interpreted. An occupied unowned managed-script destination
+adopted, overwritten or interpreted. An occupied unowned managed-payload destination
 refuses setup/update. Trusted adapters cannot claim paths under `kubejs/`.
 This does not change the v1.2.3 relocation fix. Releases carrying these scripts
 must pin an updater built with this extension; the older updater refuses that
